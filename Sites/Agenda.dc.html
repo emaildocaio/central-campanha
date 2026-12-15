@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/pr-campanha-pellizzari-f3d12459-c35e-4f9b-b29b-0a3f1cc08ea1/styles.css">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#f8e8c5;color:#4c241a;font-family:"Aileron",system-ui,sans-serif;line-height:1.55}
+a{color:#c6430f}a:hover{color:#ff6b2d}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #ff6b2d;outline-offset:2px}
+</style>
+</helmet>
+
+<main lang="pt-BR" style="overflow-x:hidden">
+  <dc-import name="Site Header" ativo="agenda" hint-size="100%,72px"></dc-import>
+
+  <section data-screen-label="Agenda" style="background:#f8e8c5;padding:64px 22px 72px;position:relative;overflow:hidden">
+    <img src="assets/sunburst-amarelo.png" alt="" aria-hidden="true" style="position:absolute;right:clamp(-240px,-16vw,-130px);top:-160px;width:clamp(280px,38vw,480px);opacity:.5;pointer-events:none;transform:rotate(10deg)">
+    <div style="max-width:860px;margin:0 auto;position:relative;z-index:1">
+      <span style="font-weight:800;font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:#c6430f">Agenda</span>
+      <h1 style="font-family:'Intro Rust',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.03;margin:.3rem 0 .8rem;color:#4c241a">Onde eu vou estar.</h1>
+      <p style="margin:0 0 2rem;color:#6b3626;max-width:56ch">A pré-campanha acontece na rua, na escola e na roda de conversa. Chega junto.</p>
+
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <sc-for list="{{ eventos }}" as="ev" hint-placeholder-count="5">
+          <article style="background:#fffdf7;border:1px solid #e7d4a8;border-radius:22px;padding:1.1rem 1.3rem;box-shadow:0 6px 18px rgba(74,36,26,.1);display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px">
+            <div style="background:#ffe1d0;color:#c6430f;border-radius:16px;min-width:74px;padding:.5rem .6rem;display:flex;flex-direction:column;align-items:center;line-height:1.05;flex-shrink:0">
+              <span style="font-family:'Intro Rust',sans-serif;font-weight:700;font-size:1.4rem">{{ ev.dia }}</span>
+              <span style="font-weight:800;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em">{{ ev.mes }}</span>
+            </div>
+            <div style="flex:1 1 220px;min-width:200px">
+              <h2 style="font-family:'Intro Rust',sans-serif;font-weight:700;text-transform:uppercase;font-size:1.1rem;line-height:1.12;margin:0 0 .2rem;color:#4c241a">{{ ev.titulo }}</h2>
+              <p style="margin:0;font-size:.9rem;color:#6b3626">{{ ev.local }}</p>
+            </div>
+            <span style="font-weight:700;font-size:.8rem;border-radius:999px;padding:.32rem .9rem;background:#fce185;color:#4c241a;flex-shrink:0">{{ ev.bairro }}</span>
+          </article>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:2.2rem;justify-content:center;text-align:center">
+        <p style="margin:0;font-weight:700;color:#4c241a">Confirme presença pela comunidade:</p>
+        <a href="Participe.dc.html" style="font-family:'Intro Rust',sans-serif;font-weight:700;font-size:1.05rem;background:#ff6b2d;color:#fffdf7;border-radius:999px;padding:.8rem 1.6rem;text-decoration:none;display:inline-flex;box-shadow:4px 4px 0 #4c241a" style-hover="background:#f0561a;color:#fffdf7" style-active="transform:translate(2px,2px);box-shadow:2px 2px 0 #4c241a">Entrar na comunidade</a>
+      </div>
+    </div>
+  </section>
+
+  <dc-import name="Site Footer" hint-size="100%,320px"></dc-import>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      eventos: [
+        { dia: "18", mes: "jul", titulo: "Roda de conversa: escola pública", local: "CIEP da Praça — 18h", bairro: "Tijuca" },
+        { dia: "22", mes: "jul", titulo: "Caminhada com a economia criativa", local: "Feira do Lavradio — 10h", bairro: "Centro" },
+        { dia: "26", mes: "jul", titulo: "Visita ao Planetário com professores", local: "Fundação Planetário — 14h", bairro: "Gávea" },
+        { dia: "01", mes: "ago", titulo: "Encontro da juventude", local: "Lona Cultural — 16h", bairro: "Madureira" },
+        { dia: "08", mes: "ago", titulo: "Balcão de direitos itinerante", local: "Praça do Skate — 9h", bairro: "São Gonçalo" },
+        { dia: "15", mes: "ago", titulo: "Plenária aberta da pré-campanha", local: "Clube local — 18h30", bairro: "Niterói" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+/* =============================================================================
+   COLAGEM & HALFTONE · PRÉ-CAMPANHA PELLIZZARI
+   Camada visual "cartaz recortado / jornal retrô": recortes em meio-tono (halftone)
+   com borda de papel, textura newsprint e marcas desenhadas à mão.
+
+   Importe depois dos tokens:
+     @import "./pellizzari-tokens.css";
+     @import "./pz-collage.css";
+
+   Elementos prontos em design-system/assets/  (marcas/  colagem/  retratos/).
+   ========================================================================== */
+
+/* ---- Recorte "adesivo" -------------------------------------------------
+   Dá a QUALQUER PNG transparente a borda de papel branca + sombra da colagem.
+   <img class="pz-cutout" src="assets/colagem/megafone.png">                    */
+.pz-cutout {
+  --pz-cut-border: #fffdf7;   /* cor da borda de papel (creme-100)   */
+  --pz-cut-size: 4px;         /* espessura da borda                  */
+  filter:
+    drop-shadow( var(--pz-cut-size) 0 0 var(--pz-cut-border))
+    drop-shadow(calc(-1 * var(--pz-cut-size)) 0 0 var(--pz-cut-border))
+    drop-shadow(0  var(--pz-cut-size) 0 var(--pz-cut-border))
+    drop-shadow(0 calc(-1 * var(--pz-cut-size)) 0 var(--pz-cut-border))
+    drop-shadow( 3px  3px 0 var(--pz-cut-border))
+    drop-shadow(-3px  3px 0 var(--pz-cut-border))
+    drop-shadow( 3px -3px 0 var(--pz-cut-border))
+    drop-shadow(-3px -3px 0 var(--pz-cut-border))
+    drop-shadow(0 10px 14px rgba(42, 19, 13, 0.28));
+}
+.pz-cutout--marrom { --pz-cut-border: var(--pz-marrom-900, #2a130d); } /* borda escura p/ fundos claros */
+.pz-cutout--girado { transform: rotate(-4deg); }
+
+/* ---- Tratamento de foto: P&B jornal ------------------------------------
+   Aproxima o tom newsprint em fotos coloridas (não gera pontos — para halftone
+   real de pontos use os recortes prontos em assets/retratos ou o filtro SVG).  */
+.pz-bw { filter: grayscale(1) contrast(1.18) brightness(1.05); }
+
+/* Duotone laranja/creme (sombras laranja-escuro, luzes creme) */
+.pz-duotone { filter: grayscale(1) contrast(1.1) sepia(0.55) saturate(3.2) hue-rotate(-13deg); }
+
+/* ---- Halftone real (pontos) via SVG --------------------------------------
+   Inclua UMA vez no HTML o <svg> abaixo, depois aplique .pz-halftone na foto.
+   Combina bem com .pz-bw. (Aproximação; o resultado ideal continua sendo os
+   recortes prontos exportados do design.)
+
+   <svg width="0" height="0" style="position:absolute">
+     <filter id="pz-halftone">
+       <feColorMatrix type="matrix"
+         values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .33 .33 .33 0 0"/>
+       <feComponentTransfer><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
+     </filter>
+   </svg>
+   .pz-halftone { filter: url(#pz-halftone); }                                   */
+
+/* ---- Textura newsprint (fundo pontilhado) ------------------------------ */
+.pz-newsprint {
+  background-color: var(--pz-creme-200, #fcf3dd);
+  background-image: radial-gradient(rgba(74, 36, 26, 0.16) 1px, transparent 1.4px);
+  background-size: 6px 6px;
+}
+.pz-newsprint--marrom {
+  background-color: var(--pz-marrom-900, #2a130d);
+  background-image: radial-gradient(rgba(248, 232, 197, 0.10) 1px, transparent 1.4px);
+  background-size: 6px 6px;
+}
+
+/* ---- Marcas desenhadas à mão (posicionamento) -------------------------
+   As marcas vivem em assets/marcas/ (seta, aspas, sparkle, sublinhado, traços,
+   tag-tracejada). Use como enfeite absoluto sobre títulos/blocos.             */
+.pz-mark { position: absolute; pointer-events: none; user-select: none; z-index: 2; }
+.pz-mark--sm { width: 48px; }
+.pz-mark--md { width: 96px; }
+.pz-mark--lg { width: 160px; }
+
+/* Sublinhado ondulado sob um trecho de título:
+   <span class="pz-underline">mudança</span>  (assets/marcas/sublinhado-laranja.png) */
+.pz-underline {
+  background-image: url("./assets/marcas/sublinhado-laranja.png");
+  background-repeat: no-repeat;
+  background-position: bottom left;
+  background-size: 100% 0.4em;
+  padding-bottom: 0.35em;
+}
+
+/* ---- Palco de colagem --------------------------------------------------
+   Contêiner para compor banner: fundo (cor/newsprint) + recorte + título + marcas. */
+.pz-collage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--pz-radius-xl, 28px);
+  isolation: isolate;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pz-cutout--girado { transition: transform 0.25s ease; }
+  .pz-cutout--girado:hover { transform: rotate(0deg) scale(1.02); }
+}

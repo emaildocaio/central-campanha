@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Assine o Manifesto · Pellizzari</title>
+<style>
+  @font-face{font-family:"Intro Rust";src:url("fonts/IntroRust-Display.woff2") format("woff2");font-weight:400 900;font-display:swap}
+  @font-face{font-family:"Aileron";src:url("fonts/Aileron-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Aileron";src:url("fonts/Aileron-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+
+  *{box-sizing:border-box}
+  body{margin:0;background:#4c241a;color:#4c241a;font-family:"Aileron",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:#c6430f}a:hover{color:#ff6b2d}
+  input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #ff6b2d;outline-offset:2px}
+  .inp{font-family:"Aileron",sans-serif;font-size:1rem;color:#4c241a;background:#fcf3dd;border:2px solid #e7d4a8;
+    border-radius:14px;padding:.9rem 1rem;min-height:44px;box-sizing:border-box;width:100%;transition:border-color .15s,box-shadow .15s,background .15s}
+  .inp::placeholder{color:#b3a184}
+  .inp:focus{outline:none;border-color:#ff6b2d;background:#fffdf7;box-shadow:0 0 0 3px rgba(255,107,45,.18)}
+  select.inp{min-height:48px;cursor:pointer}
+  .btn{font-family:"Intro Rust",sans-serif;font-weight:700;font-size:1.1rem;text-transform:uppercase;background:#ff6b2d;
+    color:#fffdf7;border:none;border-radius:999px;padding:1rem 1.8rem;min-height:52px;cursor:pointer;box-shadow:4px 4px 0 #4c241a;
+    margin-top:.2rem;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;transition:transform .1s,box-shadow .1s,background .12s;width:100%}
+  .btn:hover{background:#f0561a}
+  .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #4c241a}
+  .btn:disabled{background:#e3d7bd;color:#a4906f;box-shadow:none;cursor:not-allowed}
+  .abtn{background:#fac730;color:#4c241a}
+  .abtn:hover{background:#edb417;color:#4c241a}
+  .err{display:none;color:#c0392b;font-size:.8rem;font-weight:600;margin:.35rem 0 0;text-align:center}
+  .err.show{display:block}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main lang="pt-BR" style="min-height:100vh;background:#4c241a;display:flex;flex-direction:column;align-items:center;overflow-x:hidden">
+  <div style="width:100%;max-width:520px;display:flex;flex-direction:column">
+
+    <!-- HERO -->
+    <section style="position:relative;overflow:hidden;padding:28px 22px 26px;display:flex;flex-direction:column;gap:18px">
+      <img src="img/sunburst-laranja.png" alt="" aria-hidden="true" style="position:absolute;left:-170px;top:-130px;width:460px;opacity:.5;pointer-events:none;transform:rotate(-10deg)">
+      <img src="img/logo-creme.png" alt="Pellizzari — pré-candidato a deputado estadual" style="width:150px;position:relative;z-index:1;align-self:flex-end">
+      <h1 style="font-family:'Intro Rust',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(2rem,9vw,2.7rem);line-height:1.04;margin:0;color:#f8e8c5;position:relative;z-index:1">
+        <span style="position:relative;display:inline-block;color:#fac730">Educação<img src="img/rabisco.png" alt="" aria-hidden="true" style="position:absolute;left:0;bottom:-12px;width:100%;height:12px;object-fit:fill"></span>
+        e futuro para o Rio
+      </h1>
+      <p style="margin:0;color:#f0d9b5;font-size:1rem;max-width:42ch;position:relative;z-index:1">Um manifesto de quem acredita que a escola pública é o caminho — escrito pra ser assinado por muita gente.</p>
+      <div style="position:relative;z-index:1;display:flex;justify-content:center;margin-top:2px">
+        <img src="img/pelli-busto.png" alt="Renato Pellizzari sorrindo, recorte em meio-tom" style="display:block;width:min(70%,290px);margin-bottom:-26px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))">
+      </div>
+    </section>
+
+    <!-- FAIXA COMPROMISSO -->
+    <section style="background:#ff6b2d;padding:30px 22px 34px;position:relative;z-index:1">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <h2 style="font-family:'Intro Rust',sans-serif;font-weight:700;text-transform:uppercase;font-size:1.35rem;line-height:1.08;margin:0;color:#fffdf7">O nosso compromisso</h2>
+        <p style="margin:0;color:#fffdf7;font-size:.97rem;max-width:52ch">Defendemos escola pública com estrutura, professor valorizado e merenda digna em cada canto do estado. Educação não é gasto: é o único projeto de futuro que o Rio ainda não tentou pra valer.</p>
+        <p style="margin:0;color:#fffdf7;font-size:.97rem;max-width:52ch">Este manifesto é uma construção coletiva da pré-campanha. Assinar não é votar — é dizer que você topa pensar, cobrar e caminhar junto pelos próximos meses.</p>
+      </div>
+    </section>
+
+    <!-- FORM CARD -->
+    <section style="position:relative;z-index:2;padding:0 16px 28px;margin-top:-14px">
+      <div style="background:#fffdf7;border:1px solid #e7d4a8;border-radius:24px;box-shadow:0 16px 38px rgba(0,0,0,.35);padding:1.7rem 1.4rem;position:relative">
+        <img src="img/faisca.png" alt="" aria-hidden="true" style="position:absolute;top:-20px;right:22px;height:46px">
+
+        <div id="formBox">
+          <span style="font-weight:800;font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:#c6430f">Pré-campanha · sem pedir voto</span>
+          <h2 style="font-family:'Intro Rust',sans-serif;font-weight:700;text-transform:uppercase;font-size:1.5rem;line-height:1.06;margin:.35rem 0 .5rem;color:#4c241a">Assine o manifesto</h2>
+          <p style="margin:0 0 1.3rem;color:#6b3626;font-size:.93rem">Seu nome fortalece a pauta da educação. Leva menos de um minuto.</p>
+
+          <form id="form" style="display:flex;flex-direction:column;gap:1rem" novalidate>
+            <div style="display:flex;flex-direction:column;gap:.35rem">
+              <label for="nome" style="font-weight:700;font-size:.9rem;color:#4c241a">Nome</label>
+              <input class="inp" id="nome" name="nome" type="text" placeholder="Seu nome completo" autocomplete="name" autocapitalize="words">
+            </div>
+            <div style="display:flex;flex-direction:column;gap:.35rem">
+              <label for="tel" style="font-weight:700;font-size:.9rem;color:#4c241a">WhatsApp</label>
+              <input class="inp" id="tel" name="whatsapp" type="tel" placeholder="(21) 99999-9999" inputmode="numeric" autocomplete="tel">
+              <p class="err" id="errTel" style="text-align:left">Digite um número válido com DDD.</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:.35rem">
+              <label for="email" style="font-weight:700;font-size:.9rem;color:#4c241a">E-mail <span style="font-weight:400;color:#8a503b">(opcional)</span></label>
+              <input class="inp" id="email" name="email" type="email" placeholder="voce@exemplo.com" inputmode="email" autocomplete="email">
+            </div>
+            <div style="display:flex;flex-direction:column;gap:.35rem">
+              <label for="cidade" style="font-weight:700;font-size:.9rem;color:#4c241a">Cidade</label>
+              <select class="inp" id="cidade" name="cidade">
+                <option value="" disabled selected>Escolha sua cidade</option>
+              </select>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:.35rem">
+              <label for="escola" style="font-weight:700;font-size:.9rem;color:#4c241a">Escola ou coletivo <span style="font-weight:400;color:#8a503b">(opcional)</span></label>
+              <input class="inp" id="escola" name="escola" type="text" placeholder="Onde você estuda, ensina ou milita" autocapitalize="words">
+            </div>
+
+            <fieldset style="border:2px solid #e7d4a8;border-radius:18px;padding:1rem 1rem .9rem;margin:0;display:flex;flex-direction:column;gap:.55rem">
+              <legend style="font-weight:700;font-size:.9rem;color:#4c241a;padding:0 .4rem">Como você quer ajudar?</legend>
+              <div id="ajudaGrid" style="display:flex;flex-direction:column;gap:.55rem"></div>
+            </fieldset>
+
+            <label style="display:flex;gap:.7rem;align-items:flex-start;font-size:.87rem;color:#6b3626;cursor:pointer">
+              <input type="checkbox" id="consent" style="width:20px;height:20px;margin-top:2px;accent-color:#ff6b2d;flex-shrink:0">
+              <span>Autorizo o uso dos meus dados para contato da pré-campanha, conforme a LGPD. Posso sair quando quiser.</span>
+            </label>
+
+            <input type="text" id="hp" name="hp_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+            <button class="btn" id="btn" type="submit" disabled>Assinar o manifesto</button>
+            <p class="err" id="errSend">Não consegui enviar agora. Tente de novo.</p>
+            <p style="margin:.15rem 0 0;font-size:.8rem;color:#8a503b;text-align:center">Sem spam. Você escolhe seus temas e sai quando quiser.</p>
+          </form>
+        </div>
+
+        <div id="successBox" style="display:none">
+          <div style="text-align:center;padding:1.2rem 0;display:flex;flex-direction:column;align-items:center;gap:.9rem">
+            <div style="width:64px;height:64px;border-radius:999px;background:#ff6b2d;display:flex;align-items:center;justify-content:center;box-shadow:4px 4px 0 #4c241a">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fffdf7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"></path></svg>
+            </div>
+            <h2 style="font-family:'Intro Rust',sans-serif;font-weight:700;text-transform:uppercase;font-size:1.5rem;line-height:1.06;margin:0;color:#c6430f">Manifesto assinado!</h2>
+            <p style="margin:0;color:#6b3626;max-width:36ch;font-size:.95rem">Valeu, <span id="okName">companheiro</span>. Agora entra na Comunidade do Pelli pra acompanhar os próximos passos da caminhada.</p>
+            <a id="btnComunidade" href="#" target="_blank" rel="noopener" class="btn abtn" style="text-decoration:none;max-width:none">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1.1 2.6c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3Z"></path></svg>
+              Entrar na Comunidade do Pelli
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer style="padding:6px 22px 34px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+      <img src="img/tracos.png" alt="" aria-hidden="true" style="height:26px;opacity:.7">
+      <p style="margin:0;color:#cbb08f;font-size:.82rem;max-width:36ch">Renato Pellizzari · pré-candidato a Deputado Estadual · RJ. Isto é pré-campanha: aqui a gente não pede voto, pede companhia.</p>
+    </footer>
+
+  </div>
+</main>
+
+<script>
+  // ===== CONFIGURAÇÃO =====
+  const FN_URL = "https://puihfdsshfpianxbjneg.supabase.co/functions/v1/manifesto";
+  const COMUNIDADE_URL = "https://chat.whatsapp.com/GhcEBOG2gbYBqSLrL5Hl3r?mode=gi_t";
+  const CIDADES = ["Rio de Janeiro","Niterói","São Gonçalo","Duque de Caxias","Nova Iguaçu",
+    "Belford Roxo","São João de Meriti","Magé","Itaboraí","Maricá","Petrópolis",
+    "Campos dos Goytacazes","Volta Redonda","Angra dos Reis","Cabo Frio","Outra cidade do RJ"];
+  const AJUDAS = ["Divulgar nas redes sociais","Conversar com amigos e vizinhos",
+    "Levar o manifesto pra minha escola","Organizar uma roda de conversa",
+    "Produzir conteúdo (foto, vídeo, arte)","Receber e distribuir materiais",
+    "Participar de caminhadas e eventos","Ser ponto de contato no meu bairro",
+    "Contribuir com ideias e propostas","Ainda não sei — me chamem!"];
+
+  const $ = (id) => document.getElementById(id);
+  const nome=$('nome'), tel=$('tel'), email=$('email'), cidade=$('cidade'), escola=$('escola'),
+        consent=$('consent'), btn=$('btn'), errTel=$('errTel'), errSend=$('errSend'),
+        hp=$('hp'), form=$('form'), grid=$('ajudaGrid');
+  $('btnComunidade').href = COMUNIDADE_URL;
+
+  CIDADES.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;cidade.appendChild(o);});
+  AJUDAS.forEach(txt=>{
+    const lbl=document.createElement('label');
+    lbl.style.cssText='display:flex;gap:.65rem;align-items:flex-start;font-size:.9rem;color:#6b3626;cursor:pointer;padding:.15rem 0';
+    lbl.innerHTML=`<input type="checkbox" name="ajuda" value="${txt.replace(/"/g,'&quot;')}" style="width:20px;height:20px;margin-top:1px;accent-color:#ff6b2d;flex-shrink:0"><span>${txt}</span>`;
+    grid.appendChild(lbl);
+  });
+
+  const digitos=s=>s.replace(/\D/g,'');
+  const telValido=()=>[10,11].includes(digitos(tel.value).length);
+
+  tel.addEventListener('input',()=>{
+    let v=tel.value.replace(/\D/g,'');
+    if(v.length>11 && v.startsWith('55')) v=v.slice(2);
+    v=v.slice(0,11);
+    if(v.length>6) v=`(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+    else if(v.length>2) v=`(${v.slice(0,2)}) ${v.slice(2)}`;
+    else if(v.length>0) v=`(${v}`;
+    tel.value=v; validar();
+  });
+  nome.addEventListener('input',validar);
+  cidade.addEventListener('change',validar);
+  consent.addEventListener('change',validar);
+
+  function validar(){
+    btn.disabled=!(nome.value.trim().length>=2 && telValido() && cidade.value && consent.checked);
+    errTel.classList.toggle('show', tel.value.length>0 && !telValido());
+  }
+
+  form.addEventListener('submit',async(e)=>{
+    e.preventDefault();
+    if(btn.disabled) return;
+    errSend.classList.remove('show');
+    btn.disabled=true; const orig=btn.textContent; btn.textContent='Enviando…';
+    const como=[...document.querySelectorAll('input[name="ajuda"]:checked')].map(c=>c.value);
+    const payload={
+      nome:nome.value.trim(), telefone:digitos(tel.value),
+      email:email.value.trim(), cidade:cidade.value.trim(), instituicao:escola.value.trim(),
+      como_ajudar:como, consentimento:true, origem:'manifesto', website:hp?hp.value:''
+    };
+    try{
+      const r=await fetch(FN_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok && j.ok){
+        $('okName').textContent = nome.value.trim().split(' ')[0] || 'companheiro';
+        $('formBox').style.display='none';
+        $('successBox').style.display='block';
+        window.scrollTo({top:0,behavior:'smooth'});
+        return;
+      }
+      throw new Error(j.error||'falha');
+    }catch(err){
+      errSend.classList.add('show'); btn.disabled=false; btn.textContent=orig;
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peça seu material de campanha · Pellizzari</title>
+<meta name="description" content="Quer espalhar a campanha 40004 no seu bairro? Peça adesivo, bandeira, santinho e mais. A equipe do Pelli entra em contato pelo WhatsApp para combinar a entrega.">
+<meta name="theme-color" content="#2D5659">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://renatopellizzari.com.br/material/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Peça seu material de campanha · Pellizzari">
+<meta property="og:description" content="Diga o que você precisa e a nossa equipe combina a entrega pelo WhatsApp.">
+<meta property="og:image" content="https://renatopellizzari.com.br/material/assets/pelli-mosaico.jpg">
+<meta property="og:url" content="https://renatopellizzari.com.br/material/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232D5659'/><text x='50' y='62' font-family='sans-serif' font-size='30' font-weight='bold' fill='%23EFB14A' text-anchor='middle'>40</text></svg>">
+<link rel="preload" href="assets/fonts/blockberthold.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="assets/fonts/Poppins-Medium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preconnect" href="https://viacep.com.br">
+<link rel="preconnect" href="https://puihfdsshfpianxbjneg.supabase.co">
+<style>
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins-Medium.ttf') format('truetype');font-weight:400 500;font-display:swap}
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins-Bold.ttf') format('truetype');font-weight:600 700;font-display:swap}
+@font-face{font-family:'Monument';src:url('assets/fonts/MonumentExtended-Regular.otf') format('opentype');font-display:swap}
+@font-face{font-family:'Block';src:url('assets/fonts/blockberthold.otf') format('opentype');font-display:swap}
+
+:root{
+  --creme:#FEFCF3; --petroleo:#2D5659; --vermelho:#D4472A; --oliva:#829255; --oliva-hover:#6f7d47;
+  --amarelo:#EFB14A; --campo:#EFD98B; --texto:#2B2B2B; --texto-2:#5a5a50; --texto-3:#8a8a80;
+  --placeholder:#8a7a3f; --branco:#FFFFFF;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--branco);font-family:'Poppins',system-ui,sans-serif;color:var(--texto);line-height:1.55}
+a{color:var(--vermelho)}
+a:hover{color:var(--petroleo)}
+img{display:block;max-width:100%}
+input::placeholder,textarea::placeholder{color:var(--placeholder);opacity:.75}
+[hidden]{display:none!important}
+
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+.wrap{width:100%;max-width:440px;display:flex;flex-direction:column;gap:18px;padding:22px 20px 30px}
+h1{font-family:'Block','Poppins',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.8rem,8vw,2.3rem);line-height:1.08;margin:0;color:var(--petroleo)}
+h1 .destaque{position:relative;display:inline-block;color:var(--vermelho)}
+h1 .destaque img{position:absolute;left:0;bottom:-11px;width:100%;height:11px;object-fit:fill}
+.lead{margin:0;color:var(--texto-2);font-size:1rem;max-width:38ch}
+.legal{margin:0;color:var(--texto-3);font-size:.78rem;text-align:center}
+.mosaico{width:100%;border-radius:16px}
+
+.card{background:var(--creme);border:1px solid var(--campo);border-radius:24px;box-shadow:0 16px 38px rgba(45,86,89,.18);padding:1.7rem 1.4rem;position:relative}
+.faisca{position:absolute;top:-20px;right:22px;height:46px;width:auto}
+form{display:flex;flex-direction:column;gap:1rem}
+
+.campo{display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.9rem;color:var(--texto)}
+.op{font-weight:400;color:var(--texto-3)}
+.rot{display:block}
+.dica{font-weight:400;font-size:.78rem;color:var(--texto-3);margin:0}
+input[type=text],input[type=tel],input[type=email],textarea,select{
+  font-family:'Poppins',sans-serif;font-size:1rem;color:var(--texto);background:var(--campo);
+  border:none;border-radius:14px;padding:.9rem 1rem;width:100%;
+}
+textarea{resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--petroleo);outline-offset:2px}
+select{
+  padding-right:2.6rem;appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5 6 6.5 11 1.5' stroke='%232B2B2B' stroke-width='2' fill='none' stroke-linecap='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 16px center
+}
+.erro{color:var(--vermelho);font-size:.82rem;font-weight:600}
+.linha{display:flex;gap:.7rem;align-items:flex-end}
+.linha>*{flex:1;min-width:0}
+.linha .curto{flex:0 0 38%}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+fieldset{border:2px solid var(--campo);border-radius:18px;padding:1rem 1rem .9rem;margin:0;display:flex;flex-direction:column;gap:.55rem}
+legend{font-weight:600;font-size:.9rem;color:var(--texto);padding:0 .4rem}
+
+.item{display:flex;flex-direction:column;gap:.4rem;padding:.15rem 0}
+.item-topo{display:flex;gap:.65rem;align-items:center;font-size:.92rem;color:var(--texto-2);cursor:pointer;font-weight:500}
+.item input[type=checkbox]{width:20px;height:20px;accent-color:var(--vermelho);flex-shrink:0;margin:0}
+.qtd{display:flex;align-items:center;gap:.5rem;margin-left:calc(20px + .65rem)}
+.qtd span{font-size:.78rem;color:var(--texto-3)}
+.qtd button{
+  width:34px;height:34px;border-radius:999px;border:2px solid var(--campo);background:var(--creme);
+  color:var(--petroleo);font-size:1.15rem;line-height:1;cursor:pointer;flex-shrink:0;font-family:inherit
+}
+.qtd button:hover{background:var(--campo)}
+.qtd input{width:74px;text-align:center;padding:.5rem .4rem;font-weight:600}
+
+.escolha{display:flex;flex-direction:column;gap:.5rem}
+.opcao{
+  display:flex;gap:.65rem;align-items:flex-start;background:var(--branco);border:2px solid var(--campo);
+  border-radius:14px;padding:.75rem .85rem;cursor:pointer;font-size:.9rem;color:var(--texto-2);font-weight:500
+}
+.opcao:has(input:checked){border-color:var(--oliva);background:#f5f8ee}
+.opcao input{width:20px;height:20px;accent-color:var(--vermelho);flex-shrink:0;margin:2px 0 0}
+.opcao b{display:block;color:var(--texto);font-weight:600}
+
+.cep-status{font-size:.8rem;font-weight:500;color:var(--texto-2)}
+.cep-status.ok{color:var(--oliva-hover)}
+.cep-status.ruim{color:var(--vermelho)}
+.link-btn{background:none;border:none;padding:0;font:inherit;font-size:.8rem;font-weight:600;color:var(--vermelho);text-decoration:underline;cursor:pointer;align-self:flex-start}
+
+.consent{display:flex;gap:.7rem;align-items:flex-start;font-size:.85rem;color:var(--texto-2);cursor:pointer;font-weight:400}
+.consent input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--vermelho);flex-shrink:0}
+.aviso{background:var(--vermelho);color:var(--creme);border-radius:12px;padding:10px 16px;font-size:.85rem}
+.btn{
+  font-family:'Monument','Poppins',sans-serif;font-size:.95rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--creme);background:var(--oliva);border:none;border-radius:999px;padding:1.1rem 1.2rem;width:100%;
+  min-height:60px;cursor:pointer
+}
+.btn:hover{background:var(--oliva-hover)}
+.btn[disabled]{opacity:.7;cursor:progress}
+.microcopy{margin:0;font-size:.78rem;color:var(--texto-3);text-align:center}
+
+.ok-card{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.9rem;padding:2rem 1.4rem}
+.ok-check{width:64px;height:64px;border-radius:999px;background:var(--oliva);display:flex;align-items:center;justify-content:center}
+.ok-card h2{font-family:'Block','Poppins',sans-serif;font-weight:400;text-transform:uppercase;font-size:1.6rem;line-height:1.06;margin:0;color:var(--vermelho)}
+.ok-card p{margin:0;color:var(--texto-2);max-width:36ch;font-size:.95rem}
+.ok-card .resumo{background:var(--branco);border:1px solid var(--campo);border-radius:14px;padding:.8rem 1rem;font-size:.85rem;color:var(--texto-2);width:100%;text-align:left}
+.ok-card .resumo b{color:var(--texto)}
+.ok-card a{
+  font-family:'Monument','Poppins',sans-serif;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;
+  background:var(--amarelo);color:var(--texto);border-radius:999px;padding:1rem 1.7rem;text-decoration:none
+}
+.ok-card a:hover{color:var(--texto);background:#e5a53a}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="wrap">
+    <img src="assets/logo-lockup.png" alt="Pellizzari 40004, Deputado Estadual" width="880" height="240" style="height:auto">
+
+    <h1>Peça seu <span class="destaque">material<img src="assets/rabisco.png" alt="" aria-hidden="true"></span> de campanha</h1>
+    <p class="lead">Quer espalhar a campanha 40004 no seu bairro? Diga o que você precisa e a nossa equipe entra em contato para combinar a entrega.</p>
+
+    <section class="card" id="cardForm">
+      <img class="faisca" src="assets/faisca.png" alt="" aria-hidden="true">
+      <form id="form" novalidate>
+        <label class="campo">Nome
+          <input type="text" name="nome" required placeholder="Seu nome" autocomplete="name" maxlength="120">
+          <span class="erro" data-erro="nome" hidden>Digite seu nome.</span>
+        </label>
+
+        <label class="campo">WhatsApp
+          <input type="tel" name="whatsapp" required placeholder="(21) 99999-9999" inputmode="numeric" autocomplete="tel" maxlength="16">
+          <span class="erro" data-erro="whatsapp" hidden>Digite um WhatsApp válido com DDD.</span>
+        </label>
+
+        <label class="campo"><span class="rot">E-mail <span class="op">(opcional)</span></span>
+          <input type="email" name="email" placeholder="voce@exemplo.com" autocomplete="email" maxlength="160">
+        </label>
+
+        <label class="campo">Como você participa da campanha?
+          <select name="perfil" required>
+            <option value="">Selecione</option>
+            <option>Sou apoiador(a)</option>
+            <option>Sou mobilizador(a) do Pelli</option>
+            <option>Lidero um grupo, coletivo ou associação</option>
+            <option>Tenho comércio ou ponto de apoio</option>
+          </select>
+          <span class="erro" data-erro="perfil" hidden>Escolha uma opção.</span>
+        </label>
+
+        <fieldset>
+          <legend>Qual material você quer? *</legend>
+          <div id="listaMateriais"></div>
+          <p class="dica">Marque os itens e ajuste a quantidade. A equipe confirma o que é possível entregar.</p>
+          <span class="erro" data-erro="materiais" hidden>Escolha pelo menos um material.</span>
+        </fieldset>
+
+        <fieldset id="blocoEntrega" hidden>
+          <legend>Como você prefere receber? *</legend>
+          <div class="escolha">
+            <label class="opcao"><input type="radio" name="entrega" value="Receber no endereço"><span><b>Receber no meu endereço</b>A equipe combina o dia da entrega.</span></label>
+            <label class="opcao"><input type="radio" name="entrega" value="Retirar em ponto de apoio"><span><b>Retirar num ponto de apoio</b>A gente indica o ponto mais perto de você.</span></label>
+          </div>
+          <span class="erro" data-erro="entrega" hidden>Escolha como quer receber.</span>
+        </fieldset>
+
+        <label class="campo" id="campoCep" hidden>CEP
+          <input type="text" name="cep" placeholder="00000-000" inputmode="numeric" autocomplete="postal-code" maxlength="9">
+          <span class="cep-status" id="cepStatus" role="status" aria-live="polite"></span>
+        </label>
+
+        <label class="campo" id="campoMunicipio">Município
+          <select name="municipio" required>
+            <option value="">Selecione seu município</option>
+          </select>
+          <span class="erro" data-erro="municipio" hidden>Selecione seu município.</span>
+        </label>
+
+        <label class="campo" id="campoBairroRio" hidden>Bairro
+          <select name="bairroRio">
+            <option value="">Selecione seu bairro</option>
+          </select>
+          <span class="erro" data-erro="bairro" hidden>Selecione seu bairro.</span>
+        </label>
+
+        <label class="campo" id="campoBairroTexto" hidden>Bairro
+          <input type="text" name="bairroTexto" placeholder="Seu bairro" maxlength="80" autocomplete="address-level3">
+        </label>
+
+        <div id="blocoEndereco" hidden style="display:flex;flex-direction:column;gap:1rem">
+          <label class="campo">Endereço
+            <input type="text" name="endereco" placeholder="Rua, avenida, travessa…" maxlength="200" autocomplete="address-line1">
+            <span class="erro" data-erro="endereco" hidden>Informe a rua da entrega.</span>
+          </label>
+          <div class="linha">
+            <label class="campo curto">Número
+              <input type="text" name="numero" placeholder="123" maxlength="20" inputmode="numeric">
+            </label>
+            <label class="campo">Complemento
+              <input type="text" name="complemento" placeholder="Apto, bloco" maxlength="120">
+            </label>
+          </div>
+        </div>
+
+        <label class="campo"><span class="rot">Observação <span class="op">(opcional)</span></span>
+          <textarea name="observacao" rows="3" placeholder="Ponto de retirada, evento, tamanho de camisa…" maxlength="500"></textarea>
+        </label>
+
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span>Autorizo a equipe do Pelli a falar comigo pelo WhatsApp e concordo com a <a href="https://renatopellizzari.com.br/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+        </label>
+        <span class="erro" data-erro="consent" hidden>Precisamos da sua autorização para entrar em contato.</span>
+
+        <div class="hp" aria-hidden="true"><label>Deixe em branco<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <div class="aviso" id="avisoEnvio" hidden>Não consegui enviar agora. Tente de novo.</div>
+
+        <button type="submit" class="btn" id="btnEnviar">Pedir material</button>
+        <p class="microcopy">Material gratuito. A entrega é combinada pelo WhatsApp.</p>
+      </form>
+    </section>
+
+    <section class="card ok-card" id="cardOk" hidden>
+      <div class="ok-check">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FEFCF3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"></path></svg>
+      </div>
+      <h2>Pedido recebido!</h2>
+      <p id="okTexto"></p>
+      <div class="resumo" id="okResumo"></div>
+      <a href="https://chat.whatsapp.com/GhcEBOG2gbYBqSLrL5Hl3r" target="_blank" rel="noopener">Entrar na Comunidade</a>
+    </section>
+
+    <img class="mosaico" src="assets/pelli-mosaico.jpg" alt="Renato Pellizzari sobre mosaico de ícones do Rio de Janeiro" width="900" height="900" style="height:auto" loading="lazy">
+    <p class="legal">ELEIÇÃO 2026 RENATO DA COSTA PELLIZZARI DEPUTADO ESTADUAL · CNPJ 68.415.449/0001-54</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var ENDPOINT = 'https://puihfdsshfpianxbjneg.supabase.co/functions/v1/pedir-material';
+  var CHAVE = 'sb_publishable_wOd0D1ghQK35MpXXIpiPxQ_pS_3J-lO';
+
+  var MATERIAIS = [
+    { label: 'Adesivo',                            qtd: 50,  passo: 10,  max: 1000 },
+    { label: 'Bandeira',                           qtd: 1,   passo: 1,   max: 50 },
+    { label: 'Santinho',                           qtd: 100, passo: 50,  max: 5000 },
+    { label: 'Colante de carro',                   qtd: 1,   passo: 1,   max: 50 },
+    { label: 'Camisa',                             qtd: 1,   passo: 1,   max: 50 },
+    { label: 'Material digital (artes pra redes)', digital: true }
+  ];
+
+  var MUNICIPIOS = ["Angra dos Reis","Aperibé","Araruama","Areal","Armação dos Búzios","Arraial do Cabo","Barra do Piraí","Barra Mansa","Belford Roxo","Bom Jardim","Bom Jesus do Itabapoana","Cabo Frio","Cachoeiras de Macacu","Cambuci","Campos dos Goytacazes","Cantagalo","Carapebus","Cardoso Moreira","Carmo","Casimiro de Abreu","Comendador Levy Gasparian","Conceição de Macabu","Cordeiro","Duas Barras","Duque de Caxias","Engenheiro Paulo de Frontin","Guapimirim","Iguaba Grande","Itaboraí","Itaguaí","Italva","Itaocara","Itaperuna","Itatiaia","Japeri","Laje do Muriaé","Macaé","Macuco","Magé","Mangaratiba","Maricá","Mendes","Mesquita","Miguel Pereira","Miracema","Natividade","Nilópolis","Niterói","Nova Friburgo","Nova Iguaçu","Paracambi","Paraíba do Sul","Paraty","Paty do Alferes","Petrópolis","Pinheiral","Piraí","Porciúncula","Porto Real","Quatis","Queimados","Quissamã","Resende","Rio Bonito","Rio Claro","Rio das Flores","Rio das Ostras","Rio de Janeiro","Santa Maria Madalena","Santo Antônio de Pádua","São Fidélis","São Francisco de Itabapoana","São Gonçalo","São João da Barra","São João de Meriti","São José de Ubá","São José do Vale do Rio Preto","São Pedro da Aldeia","São Sebastião do Alto","Sapucaia","Saquarema","Seropédica","Silva Jardim","Sumidouro","Tanguá","Teresópolis","Trajano de Moraes","Três Rios","Valença","Varre-Sai","Vassouras","Volta Redonda"];
+
+  var BAIRROS_RIO = ["Abolição","Acari","Água Santa","Alto da Boa Vista","Anchieta","Andaraí","Anil","Bancários","Bangu","Barra da Tijuca","Barra de Guaratiba","Barros Filho","Benfica","Bento Ribeiro","Bonsucesso","Botafogo","Brás de Pina","Cachambi","Cacuia","Caju","Camorim","Campinho","Campo dos Afonsos","Campo Grande","Cascadura","Catete","Catumbi","Cavalcanti","Centro","Cidade de Deus","Cidade Nova","Cidade Universitária","Cocotá","Coelho Neto","Colégio","Complexo do Alemão","Copacabana","Cordovil","Cosme Velho","Cosmos","Costa Barros","Curicica","Del Castilho","Deodoro","Encantado","Engenheiro Leal","Engenho da Rainha","Engenho de Dentro","Engenho Novo","Estácio","Flamengo","Freguesia (Ilha do Governador)","Freguesia (Jacarepaguá)","Galeão","Gamboa","Gardênia Azul","Gávea","Gericinó","Glória","Grajaú","Grumari","Guadalupe","Guaratiba","Higienópolis","Honório Gurgel","Humaitá","Inhaúma","Inhoaíba","Ipanema","Irajá","Itanhangá","Jacaré","Jacarepaguá","Jacarezinho","Jardim América","Jardim Botânico","Jardim Carioca","Jardim Guanabara","Jardim Sulacap","Joá","Lagoa","Lapa","Laranjeiras","Leblon","Leme","Lins de Vasconcelos","Madureira","Magalhães Bastos","Mangueira","Manguinhos","Maracanã","Maré","Marechal Hermes","Maria da Graça","Méier","Moneró","Olaria","Oswaldo Cruz","Paciência","Padre Miguel","Paquetá","Parada de Lucas","Parque Anchieta","Parque Columbia","Pavuna","Pechincha","Pedra de Guaratiba","Penha","Penha Circular","Piedade","Pilares","Pitangueiras","Portuguesa","Praça da Bandeira","Praça Seca","Praia da Bandeira","Quintino Bocaiúva","Ramos","Realengo","Recreio dos Bandeirantes","Riachuelo","Ribeira","Ricardo de Albuquerque","Rio Comprido","Rocha","Rocha Miranda","Rocinha","Sampaio","Santa Cruz","Santa Teresa","Santíssimo","Santo Cristo","São Conrado","São Cristóvão","São Francisco Xavier","Saúde","Senador Camará","Senador Vasconcelos","Sepetiba","Tanque","Taquara","Tauá","Tijuca","Todos os Santos","Tomás Coelho","Turiaçu","Urca","Vargem Grande","Vargem Pequena","Vaz Lobo","Vicente de Carvalho","Vidigal","Vigário Geral","Vila da Penha","Vila Isabel","Vila Kosmos","Vila Militar","Vila Valqueire","Vista Alegre","Zumbi"];
+
+  var $ = function (sel) { return document.querySelector(sel); };
+  var form = $('#form');
+  var campoMunicipio = form.municipio;
+  var campoBairroRio = form.bairroRio;
+  var campoBairroTexto = form.bairroTexto;
+  var blocoEntrega = $('#blocoEntrega');
+  var blocoEndereco = $('#blocoEndereco');
+  var campoCep = $('#campoCep');
+  var cepStatus = $('#cepStatus');
+
+  // ---------- monta as listas ----------
+  function opcoes(select, lista) {
+    var frag = document.createDocumentFragment();
+    lista.forEach(function (v) {
+      var o = document.createElement('option');
+      o.value = v; o.textContent = v;
+      frag.appendChild(o);
+    });
+    select.appendChild(frag);
+  }
+  opcoes(campoMunicipio, MUNICIPIOS);
+  opcoes(campoBairroRio, BAIRROS_RIO);
+
+  var lista = $('#listaMateriais');
+  MATERIAIS.forEach(function (mat, i) {
+    var div = document.createElement('div');
+    div.className = 'item';
+    var idQtd = 'qtd' + i;
+    div.innerHTML =
+      '<label class="item-topo"><input type="checkbox" name="material" value="' + mat.label + '" data-i="' + i + '"><span>' + mat.label + '</span></label>' +
+      (mat.digital ? '' :
+        '<div class="qtd" hidden data-qtd="' + i + '">' +
+          '<button type="button" data-passo="-1" aria-label="Diminuir quantidade de ' + mat.label + '">−</button>' +
+          '<input type="text" inputmode="numeric" id="' + idQtd + '" value="' + mat.qtd + '" aria-label="Quantidade de ' + mat.label + '">' +
+          '<button type="button" data-passo="1" aria-label="Aumentar quantidade de ' + mat.label + '">+</button>' +
+          '<span>unidades</span>' +
+        '</div>');
+    lista.appendChild(div);
+  });
+
+  lista.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-passo]');
+    if (!btn) return;
+    var caixa = btn.parentNode;
+    var i = +caixa.dataset.qtd;
+    var input = caixa.querySelector('input');
+    var mat = MATERIAIS[i];
+    var v = parseInt(input.value, 10) || 0;
+    v += (+btn.dataset.passo) * mat.passo;
+    input.value = Math.min(mat.max, Math.max(1, v));
+  });
+
+  lista.addEventListener('input', function (e) {
+    if (e.target.type === 'text') e.target.value = e.target.value.replace(/\D/g, '').slice(0, 5);
+  });
+
+  // ---------- visibilidade condicional ----------
+  function materiaisMarcados() {
+    return [].slice.call(form.querySelectorAll('input[name=material]:checked'));
+  }
+  function temFisico() {
+    return materiaisMarcados().some(function (c) { return !MATERIAIS[+c.dataset.i].digital; });
+  }
+  function entregaEscolhida() {
+    var r = form.querySelector('input[name=entrega]:checked');
+    return r ? r.value : '';
+  }
+  function querEndereco() {
+    return temFisico() && entregaEscolhida() === 'Receber no endereço';
+  }
+
+  function atualizar() {
+    materiaisMarcados();
+    MATERIAIS.forEach(function (mat, i) {
+      var caixa = lista.querySelector('[data-qtd="' + i + '"]');
+      if (!caixa) return;
+      caixa.hidden = !lista.querySelector('input[data-i="' + i + '"]').checked;
+    });
+
+    var fisico = temFisico();
+    blocoEntrega.hidden = !fisico;
+    if (!fisico) {
+      var marcado = form.querySelector('input[name=entrega]:checked');
+      if (marcado) marcado.checked = false;
+    }
+
+    var end = querEndereco();
+    campoCep.hidden = !end;
+    blocoEndereco.hidden = !end;
+
+    var ehRio = campoMunicipio.value === 'Rio de Janeiro';
+    $('#campoBairroRio').hidden = !ehRio;
+    $('#campoBairroTexto').hidden = ehRio || !campoMunicipio.value;
+  }
+
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'material' || e.target.name === 'entrega' || e.target.name === 'municipio') {
+      esconderErros();
+      atualizar();
+    }
+  });
+  atualizar();
+
+  // ---------- máscaras ----------
+  var tel = form.whatsapp;
+  tel.addEventListener('input', function () {
+    var v = tel.value.replace(/\D/g, '');
+    if (v.length > 11 && v.indexOf('55') === 0) v = v.slice(2);
+    v = v.slice(0, 11);
+    tel.value = v.length > 6 ? '(' + v.slice(0, 2) + ') ' + v.slice(2, 7) + '-' + v.slice(7)
+              : v.length > 2 ? '(' + v.slice(0, 2) + ') ' + v.slice(2)
+              : v.length ? '(' + v : '';
+  });
+
+  // ---------- CEP (ViaCEP) ----------
+  var cep = form.cep;
+  var ultimoCep = '';
+  cep.addEventListener('input', function () {
+    var v = cep.value.replace(/\D/g, '').slice(0, 8);
+    cep.value = v.length > 5 ? v.slice(0, 5) + '-' + v.slice(5) : v;
+    if (v.length === 8 && v !== ultimoCep) { ultimoCep = v; buscarCep(v); }
+  });
+
+  function statusCep(texto, classe) {
+    cepStatus.textContent = texto;
+    cepStatus.className = 'cep-status' + (classe ? ' ' + classe : '');
+  }
+
+  function buscarCep(v) {
+    statusCep('Buscando endereço…');
+    fetch('https://viacep.com.br/ws/' + v + '/json/')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || d.erro) { statusCep('CEP não encontrado. Preencha o endereço abaixo.', 'ruim'); return; }
+        if (d.uf && d.uf !== 'RJ') {
+          statusCep('Esse CEP é de ' + d.uf + '. A entrega de material impresso é só no Rio de Janeiro, mas você pode pedir o material digital.', 'ruim');
+          return;
+        }
+        if (d.logradouro) form.endereco.value = d.logradouro;
+        var mun = (d.localidade || '').trim();
+        if (mun && MUNICIPIOS.indexOf(mun) >= 0) campoMunicipio.value = mun;
+        atualizar();
+        if (d.bairro) {
+          if (campoMunicipio.value === 'Rio de Janeiro' && BAIRROS_RIO.indexOf(d.bairro) >= 0) campoBairroRio.value = d.bairro;
+          else campoBairroTexto.value = d.bairro;
+        }
+        statusCep('Endereço encontrado. Falta só o número.', 'ok');
+        if (form.numero.value === '') form.numero.focus();
+      })
+      .catch(function () { statusCep('Não consegui buscar o CEP agora. Preencha o endereço abaixo.', 'ruim'); });
+  }
+
+  // ---------- validação ----------
+  function erro(nome, mostrar) {
+    var el = form.querySelector('[data-erro="' + nome + '"]');
+    if (el) el.hidden = !mostrar;
+  }
+  function esconderErros() {
+    [].forEach.call(form.querySelectorAll('.erro'), function (el) { el.hidden = true; });
+    $('#avisoEnvio').hidden = true;
+  }
+
+  function bairroAtual() {
+    return campoMunicipio.value === 'Rio de Janeiro' ? campoBairroRio.value.trim() : campoBairroTexto.value.trim();
+  }
+
+  function validar() {
+    esconderErros();
+    var falhas = [];
+    if (!form.nome.value.trim()) { erro('nome', true); falhas.push(form.nome); }
+
+    var digitos = tel.value.replace(/\D/g, '');
+    if (digitos.length < 10 || digitos.length > 11) { erro('whatsapp', true); falhas.push(tel); }
+
+    if (!form.perfil.value) { erro('perfil', true); falhas.push(form.perfil); }
+    if (!materiaisMarcados().length) { erro('materiais', true); falhas.push(lista); }
+    if (temFisico() && !entregaEscolhida()) { erro('entrega', true); falhas.push(blocoEntrega); }
+    if (!campoMunicipio.value) { erro('municipio', true); falhas.push(campoMunicipio); }
+    if (campoMunicipio.value === 'Rio de Janeiro' && !campoBairroRio.value) { erro('bairro', true); falhas.push(campoBairroRio); }
+    if (querEndereco() && !form.endereco.value.trim()) { erro('endereco', true); falhas.push(form.endereco); }
+    if (!form.consent.checked) { erro('consent', true); falhas.push(form.consent); }
+
+    if (falhas.length) {
+      falhas[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (falhas[0].focus) { try { falhas[0].focus({ preventScroll: true }); } catch (e) {} }
+      return false;
+    }
+    return true;
+  }
+
+  // ---------- envio ----------
+  var enviando = false;
+  var btn = $('#btnEnviar');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (enviando || !validar()) return;
+
+    var marcados = materiaisMarcados();
+    var materiais = marcados.map(function (c) { return c.value; });
+    var quantidades = {};
+    marcados.forEach(function (c) {
+      var i = +c.dataset.i;
+      if (MATERIAIS[i].digital) return;
+      var input = lista.querySelector('[data-qtd="' + i + '"] input');
+      quantidades[c.value] = Math.min(MATERIAIS[i].max, Math.max(1, parseInt(input.value, 10) || 1));
+    });
+
+    var end = querEndereco();
+    var payload = {
+      nome: form.nome.value.trim(),
+      telefone: tel.value.replace(/\D/g, ''),
+      email: form.email.value.trim(),
+      perfil: form.perfil.value,
+      municipio: campoMunicipio.value,
+      bairro: bairroAtual(),
+      entrega: temFisico() ? entregaEscolhida() : 'Somente material digital',
+      cep: end ? cep.value.replace(/\D/g, '') : '',
+      endereco: end ? form.endereco.value.trim() : '',
+      numero: end ? form.numero.value.trim() : '',
+      complemento: end ? form.complemento.value.trim() : '',
+      materiais: materiais,
+      materiais_qtd: quantidades,
+      observacao: form.observacao.value.trim(),
+      origem: 'lp-pedir-material',
+      website: form.website.value
+    };
+
+    enviando = true;
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': CHAVE, 'Authorization': 'Bearer ' + CHAVE },
+      body: JSON.stringify(payload)
+    })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok || !res.j.ok) throw new Error('falha');
+        mostrarSucesso(payload);
+      })
+      .catch(function () {
+        enviando = false;
+        btn.disabled = false;
+        btn.textContent = 'Pedir material';
+        $('#avisoEnvio').hidden = false;
+        $('#avisoEnvio').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+  });
+
+  function mostrarSucesso(p) {
+    var primeiro = p.nome.split(' ')[0];
+    $('#okTexto').textContent = 'Valeu, ' + primeiro + '! A equipe vai te chamar no WhatsApp pra combinar a entrega do material.';
+
+    var itens = p.materiais.map(function (m) {
+      return p.materiais_qtd[m] ? m + ' (' + p.materiais_qtd[m] + ')' : m;
+    }).join(', ');
+    var linhas = ['<b>Material:</b> ' + itens, '<b>Entrega:</b> ' + p.entrega];
+    var local = [p.endereco, p.numero].filter(Boolean).join(', ');
+    if (p.complemento) local += ' (' + p.complemento + ')';
+    var regiao = [p.bairro, p.municipio].filter(Boolean).join(' · ');
+    if (local) linhas.push('<b>Endereço:</b> ' + local);
+    if (regiao) linhas.push('<b>Onde:</b> ' + regiao);
+    $('#okResumo').innerHTML = linhas.join('<br>');
+
+    $('#cardForm').hidden = true;
+    $('#cardOk').hidden = false;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+})();
+</script>
+</body>
+</html>

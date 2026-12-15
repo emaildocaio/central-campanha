@@ -1,0 +1,238 @@
+========================================================================
+CATÁLOGO DE ELEMENTOS VISUAIS — PRÉ CAMPANHA / RENATO PELLIZZARI
+========================================================================
+Pasta: Identidade Visual Pré Campanha / Elementos
+Objetivo: descrição de cada elemento para agilizar a escolha na criação
+de publicações para redes sociais.
+Última atualização: 16/07/2026 (14 elementos catalogados)
+Arquivos renomeados com nomes descritivos (o nome já resume a imagem).
+
+COMO USAR ESTE ARQUIVO
+- Consulte a lista para achar o elemento certo pelo tipo e pela cor.
+- Todos os arquivos têm fundo TRANSPARENTE (PNG/RGBA) — prontos para
+  sobrepor em qualquer arte.
+- Sempre que entrarem novas imagens, acrescente uma nova ficha ao final,
+  seguindo o mesmo formato.
+
+PADRÃO DE NOMEAÇÃO ADOTADO (REGRA FIXA — vale para toda imagem nova)
+- tudo minúsculo, sem acento, palavras separadas por hífen "-"
+- "_" separa blocos de informação (assunto _ estilo _ cor)
+- estrutura: assunto/tema _ estilo (halftone-pb, pontilhado, colorido...) _ cor
+- ex.: renato-busto_halftone-pb_camisa-clara.png
+- ex.: selo-estrela-explosao_laranja.png
+- ex.: megafone_linhas-som-amarelas.png
+
+TODA IMAGEM NOVA QUE ENTRAR NA PASTA DEVE:
+1) ser renomeada seguindo o padrão acima (nome já resume o que é);
+2) ganhar uma ficha nova ao final deste catálogo (use o modelo no fim);
+3) ter a data de atualização e a contagem de elementos revisadas no topo.
+
+PALETA IDENTIFICADA NOS ELEMENTOS
+- Preto & branco (meio-tom / halftone) — base da maioria dos retratos
+- Laranja (selo/manchas/detalhes)
+- Amarelo mostarda / amarelo (camisa, rabiscos, linhas de som, selo)
+- Verde escuro (linhas e rabiscos decorativos)
+
+RESUMO RÁPIDO (índice)
+1.  mao-segurando-caneta_pb.png ................... Mão segurando caneta/marcador (P&B)
+2.  renato-rosto-close_halftone-pb.png ........... Rosto Renato, halftone P&B (close)
+3.  renato-busto_halftone-pb_camisa-clara.png .... Renato busto, halftone, camisa clara
+4.  renato-busto_camisa-amarela.png .............. Renato busto, camisa AMARELA
+5.  renato-rosto_pontilhado_rabisco-amarelo.png .. Renato pontilhado + rabisco amarelo
+6.  renato-busto_halftone-pb_sorriso.png ......... Renato busto, halftone P&B (sorriso aberto)
+7.  renato-corpo-inteiro_microfone-evento.png .... Renato corpo inteiro c/ microfone (evento)
+8.  punho-cerrado-erguido_colorido.png ........... Punho cerrado erguido (colorido)
+9.  selo-estrela-explosao_laranja.png ............ Selo estrela/explosão LARANJA
+10. selo-estrela-explosao_amarelo.png ............ Selo estrela/explosão AMARELO
+11. silhueta-clara_para-fundo-escuro.png ......... Silhueta clara/desbotada (p/ fundo escuro)
+12. colagem-rosto_detalhes-verde-laranja.png ..... Close rosto + detalhes verde/laranja
+13. megafone_linhas-som-amarelas.png ............. Megafone com linhas de som amarelas
+14. renato-elias-jabbour_abraco_halftone.png ..... Renato e Elias Jabbour abraçados (halftone)
+
+========================================================================
+FICHAS DETALHADAS
+========================================================================
+
+------------------------------------------------------------------------
+[01] mao-segurando-caneta_pb.png
+------------------------------------------------------------------------
+Dimensões: 1414 x 2000 px (vertical) | Fundo: transparente
+Tipo: recorte / elemento gráfico (não é o Renato)
+Descrição: Mão em preto e branco, com textura de meio-tom (halftone),
+segurando um marcador/caneta branca (ponta para a esquerda), num gesto
+delicado entre os dedos. Recorte estilo colagem com fina borda branca.
+Cores: preto e branco.
+Uso sugerido: reforçar ideias de escrever, anotar, "tomar nota", assinar,
+destacar um dado. Bom para acompanhar frases de destaque ou apontar para
+um texto/número na arte.
+
+------------------------------------------------------------------------
+[02] renato-rosto-close_halftone-pb.png
+------------------------------------------------------------------------
+Dimensões: 1414 x 2000 px | Fundo: transparente
+Tipo: retrato do Renato (close do rosto)
+Descrição: Rosto do Renato em meio-tom (halftone) preto e branco, alto
+contraste. Homem com óculos, barba e cabelo, sorrindo levemente. Enquadra
+só a cabeça, com borda branca de recorte. Bem gráfico/impactante.
+Cores: preto e branco.
+Uso sugerido: peças de rosto grande / cabeça de série. Ideal para posts
+onde ele "fala com a câmera", capas, avatar de campanha, destaque de fala.
+
+------------------------------------------------------------------------
+[03] renato-busto_halftone-pb_camisa-clara.png
+------------------------------------------------------------------------
+Dimensões: 1414 x 2000 px | Fundo: transparente
+Tipo: retrato do Renato (busto — cabeça e ombros)
+Descrição: Renato de frente, sorrindo, óculos e barba, camisa social clara
+(quase branca), em meio-tom preto e branco. Recorte com borda branca.
+Cores: preto e branco.
+Uso sugerido: versão "corpo/busto" neutra. Boa para compor ao lado de
+textos, cards de citação, layouts mais sóbrios em P&B.
+
+------------------------------------------------------------------------
+[04] renato-busto_camisa-amarela.png
+------------------------------------------------------------------------
+Dimensões: 1414 x 2000 px | Fundo: transparente
+Tipo: retrato do Renato (busto) COM COR
+Descrição: Mesmo enquadramento de busto, mas com a CAMISA em amarelo
+mostarda (colorida), enquanto o rosto continua em meio-tom P&B. Borda
+branca de recorte. Traz cor à composição sem perder o estilo gráfico.
+Cores: preto e branco + amarelo mostarda.
+Uso sugerido: quando a arte precisar de um ponto de cor quente puxando
+para a paleta mostarda/laranja. Bom para fundos neutros que pedem contraste.
+
+------------------------------------------------------------------------
+[05] renato-rosto_pontilhado_rabisco-amarelo.png
+------------------------------------------------------------------------
+Dimensões: 1414 x 2000 px | Fundo: transparente (tom creme claro)
+Tipo: retrato do Renato — estilo pontilhado (stipple/dotwork)
+Descrição: Rosto do Renato em estilo pontilhado/gravura (pontinhos pretos),
+mais artístico e texturizado que o halftone comum. Tem um RABISCO/scribble
+amarelo desenhado à mão ao redor do pescoço/gola, dando um toque editorial.
+Cores: preto sobre creme + rabisco amarelo.
+Uso sugerido: peça de assinatura visual / conceito mais "autoral". Ótimo
+para editoriais, aberturas de campanha, quando quiser destacar personalidade.
+
+------------------------------------------------------------------------
+[06] renato-busto_halftone-pb_sorriso.png
+------------------------------------------------------------------------
+Dimensões: 1414 x 2000 px | Fundo: transparente
+Tipo: retrato do Renato (busto — cabeça e ombros)
+Descrição: Renato de frente, sorrindo largamente, óculos e barba, camisa
+clara, em meio-tom preto e branco. Muito parecido com o [03], porém
+com sorriso mais aberto. Borda branca de recorte.
+Cores: preto e branco.
+Uso sugerido: alternativa de busto com expressão mais alegre/próxima.
+Boa para mensagens positivas, agradecimentos, convites.
+
+------------------------------------------------------------------------
+[07] renato-corpo-inteiro_microfone-evento.png
+------------------------------------------------------------------------
+Dimensões: 1414 x 2000 px | Fundo: transparente
+Tipo: Renato de CORPO INTEIRO (cena de evento)
+Descrição: Renato em pé, de camisa e bermuda claras, segurando um microfone
+e gesticulando (apontando), como quem apresenta/fala num evento. Ao fundo,
+uma segunda pessoa de costas. Tudo em meio-tom preto e branco.
+Cores: preto e branco.
+Uso sugerido: comunicar ação, palco, apresentação, "ao vivo", eventos,
+convocação. Bom para posts de agenda, participação em encontros, chamadas.
+
+------------------------------------------------------------------------
+[08] punho-cerrado-erguido_colorido.png
+------------------------------------------------------------------------
+Dimensões: 1414 x 2000 px | Fundo: transparente
+Tipo: elemento simbólico — punho cerrado
+Descrição: Braço e mão fechada (punho) erguido, pele morena, em FOTO
+REALISTA COLORIDA (não é halftone). Bem detalhado, luz dramática sobre
+fundo transparente. Símbolo forte de força, luta, união, empoderamento.
+Cores: tons realistas de pele/marrom.
+Uso sugerido: mensagens de força, mobilização, causa, "vamos juntos",
+chamadas de ação intensas. Atenção: estilo difere dos retratos (é colorido
+realista), então combina melhor com layouts de maior impacto.
+
+------------------------------------------------------------------------
+[09] selo-estrela-explosao_laranja.png
+------------------------------------------------------------------------
+Dimensões: 1414 x 2000 px | Fundo: transparente
+Tipo: selo / badge (forma de estrela/explosão)
+Descrição: Selo em forma de estrela/explosão (starburst) de ~15 pontas,
+na cor LARANJA, com textura levemente desgastada (grunge). Área central
+vazia, pronta para receber texto por cima.
+Cores: laranja.
+Uso sugerido: destacar preço, oferta, "novo", "grátis", data ou chamada
+curta. Colocar um texto centralizado dentro do selo.
+
+------------------------------------------------------------------------
+[10] selo-estrela-explosao_amarelo.png
+------------------------------------------------------------------------
+Dimensões: 1414 x 2000 px | Fundo: transparente
+Tipo: selo / badge (forma de estrela/explosão)
+Descrição: Mesmo selo de estrela/explosão do [09], porém na cor AMARELA
+(mais clara/suave), com a mesma textura desgastada. Centro livre para texto.
+Cores: amarelo.
+Uso sugerido: igual ao [09], como alternativa de cor quando o laranja não
+contrastar bem com o fundo. Ideal para selos de chamada/preço/destaque.
+
+------------------------------------------------------------------------
+[11] silhueta-clara_para-fundo-escuro.png
+------------------------------------------------------------------------
+Dimensões: 1237 x 1749 px | Fundo: transparente
+Tipo: silhueta em meio-tom (MUITO CLARA / baixo contraste)
+Descrição: Silhueta de uma pessoa (aparenta ser criança/jovem segurando
+algo) em meio-tom cinza CLARÍSSIMO, quase branca. Praticamente invisível
+sobre fundo branco — foi feita para ser usada sobre FUNDO ESCURO.
+Cores: cinza muito claro / branco.
+Uso sugerido: textura/silhueta sutil sobre fundos escuros (preto, laranja
+forte, verde escuro). Elemento de camada de fundo, não protagonista.
+OBS: se precisar de contraste, aumentar opacidade/escurecer, ou usar só
+em artes de fundo escuro.
+
+------------------------------------------------------------------------
+[12] colagem-rosto_detalhes-verde-laranja.png
+------------------------------------------------------------------------
+Dimensões: 1237 x 1749 px | Fundo: transparente
+Tipo: colagem artística — close de rosto + grafismos
+Descrição: Close recortado de um rosto (nariz, boca e queixo) em meio-tom
+preto e branco, combinado com grafismos desenhados à mão: uma linha curva
+verde escura, um rabisco em onda verde e manchas/pinceladas laranjas.
+Estilo colagem editorial moderna.
+Cores: preto e branco + verde escuro + laranja.
+Uso sugerido: peça de conceito/estética, aberturas, fundos com atitude
+"revista/colagem". Traz movimento e cor. Combina com a paleta laranja/verde.
+
+------------------------------------------------------------------------
+[13] megafone_linhas-som-amarelas.png
+------------------------------------------------------------------------
+Dimensões: 1237 x 1749 px | Fundo: transparente
+Tipo: elemento simbólico — megafone
+Descrição: Mão segurando um megafone/alto-falante apontado para cima-esquerda,
+em meio-tom preto e branco (recorte com borda branca), com linhas AMARELAS
+estilizadas saindo da boca do megafone (representando som/anúncio).
+Cores: preto e branco + amarelo.
+Uso sugerido: anúncios, avisos, "atenção", chamadas, novidades, convocação,
+divulgação. Excelente para posts de comunicado ou lançamento.
+
+------------------------------------------------------------------------
+[14] renato-elias-jabbour_abraco_halftone.png
+------------------------------------------------------------------------
+Dimensões: 1329 x 1772 px | Fundo: transparente
+Tipo: retrato duplo — Renato Pellizzari + Elias Jabbour
+Descrição: Renato e Elias Jabbour lado a lado, abraçados, em meio-tom
+(halftone) com leve tom sépia/quente. Renato à esquerda (mais alto, óculos,
+camisa social clara) com o braço sobre o ombro de Elias, à direita, que usa
+blusa listrada preta e branca e sorri. Recorte estilo colagem com borda
+branca rasgada.
+Cores: meio-tom preto e branco com tom sépia/quente.
+Uso sugerido: posts de parceria, apoio, aliança, encontro entre os dois,
+"juntos", endosso/apadrinhamento. Ideal quando a mensagem envolver a dupla.
+
+========================================================================
+MODELO PARA NOVAS ENTRADAS (copie e preencha)
+========================================================================
+[NN] nome-descritivo-do-arquivo.png
+Dimensões: ___ x ___ px | Fundo: ___
+Tipo: ___
+Descrição: ___
+Cores: ___
+Uso sugerido: ___
+========================================================================

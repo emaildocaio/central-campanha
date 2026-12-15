@@ -1,0 +1,53 @@
+{
+  "_meta": {
+    "descricao": "Mapa dos grupos VIVOS da Comunidade do Pelli no WhatsApp (fonte: prints enviados pelo comitê, jul/2026), enriquecido com o doc oficial 'Comunidade-do-Pelli-grupos' e o dossiê de personas. Usado pelo agente da Pauta da Semana para segmentar cada ideia (Todos / grupos específicos).",
+    "regra_targeting": "Uma ideia vai para 'todos' quando é posicionamento/valor estadual. Vai para grupo(s) específico(s) quando o assunto tem recorte geográfico (região/zona) ou temático (persona/eixo). Pode combinar grupos.",
+    "personas": {
+      "professor_gestor": "Tronco/voz-base: educação e gestão pública. Bandeira-mãe.",
+      "cultura": "Economia criativa, juventude, periferia, patrimônio.",
+      "construtor": "Trabalho, emprego, tecnologia, futuro, anel metropolitano.",
+      "defensor": "Direitos, justiça social, segurança que respeita as pessoas."
+    },
+    "observacao_personas_sem_grupo": "As personas 'construtor' (Futuro) e 'defensor' (Direitos) NÃO têm grupo temático vivo ainda. Ideias desses temas vão para 'todos' ou para os grupos regionais pertinentes até que os grupos sejam criados."
+  },
+  "internos_nao_publico": [
+    { "id": "avisos", "nome": "Avisos", "papel": "Canal oficial de broadcast. Uma ideia marcada 'Todos' é publicada aqui." },
+    { "id": "politburo", "nome": "Politburo Pelli 2026", "papel": "Coordenação/comitê. É ONDE o agente ENTREGA as 10 ideias para revisão. Nunca é público-alvo de conteúdo." }
+  ],
+  "grupos_causa": [
+    { "id": "educacao", "nome": "Educação com o Pelli", "persona": "professor_gestor", "eixo": "Educação",
+      "publico": "Professores, profissionais da educação, quem defende a escola pública.",
+      "quando_usar": "Pautas de escola pública, valorização do professor, ciência, universidade, educação profissional." },
+    { "id": "cultura", "nome": "Cultura com o Pelli", "persona": "cultura", "eixo": "Cultura",
+      "publico": "Artistas, produtores, amantes da cultura fluminense.",
+      "quando_usar": "Pautas de economia criativa, patrimônio, música/teatro/audiovisual, cultura de rua, fomento." }
+  ],
+  "grupos_territorio_capital": [
+    { "id": "tijuca-praca", "nome": "Tijuca e Praça da Bandeira", "abrangencia_indicativa": ["Tijuca","Praça da Bandeira","Vila Isabel","Grajaú","Maracanã","Andaraí"],
+      "nota": "Reduto histórico: onde o Renato é mais votado.", "quando_usar": "Assuntos da Grande Tijuca; obras/serviços locais; agenda no reduto." },
+    { "id": "zona-norte", "nome": "Zona Norte", "abrangencia_indicativa": ["Méier","Madureira","Penha","Ilha do Governador","Irajá","Pavuna"],
+      "quando_usar": "Assuntos da Zona Norte da capital fora da Grande Tijuca." },
+    { "id": "zona-sul-centro", "nome": "Zona Sul e Centro", "abrangencia_indicativa": ["Copacabana","Ipanema","Botafogo","Flamengo","Centro","Lapa","Glória"],
+      "quando_usar": "Assuntos da Zona Sul e do Centro; cultura no Centro; mobilidade." },
+    { "id": "zona-oeste", "nome": "Zona Oeste", "abrangencia_indicativa": ["Campo Grande","Bangu","Santa Cruz","Realengo","Jacarepaguá","Taquara"],
+      "nota": "Base real: Campo Grande e Bangu entre os bairros que mais votam nele.", "quando_usar": "Assuntos da Zona Oeste; a maior região da cidade." },
+    { "id": "barra-recreio", "nome": "Barra e Recreio", "abrangencia_indicativa": ["Barra da Tijuca","Recreio","Vargem Grande","Vargem Pequena"],
+      "quando_usar": "Assuntos da Barra e Recreio." }
+  ],
+  "grupos_territorio_estado": [
+    { "id": "baixada", "nome": "Baixada Fluminense", "abrangencia_indicativa": ["Nova Iguaçu","Duque de Caxias","Belford Roxo","São João de Meriti","Nilópolis","Mesquita","Queimados","Japeri"],
+      "quando_usar": "Frente de expansão metropolitana; pautas da Baixada." },
+    { "id": "leste-fluminense", "nome": "Leste Fluminense", "abrangencia_indicativa": ["Niterói","São Gonçalo","Maricá","Itaboraí","Rio Bonito"],
+      "quando_usar": "Assuntos do leste metropolitano (Niterói/SG e entorno)." },
+    { "id": "costa-verde", "nome": "Costa Verde", "abrangencia_indicativa": ["Angra dos Reis","Paraty","Mangaratiba","Itaguaí","Seropédica"],
+      "quando_usar": "Assuntos da Costa Verde; turismo, litoral, portos." },
+    { "id": "medio-paraiba-centro-sul", "nome": "Médio Paraíba e Centro-Sul", "abrangencia_indicativa": ["Volta Redonda","Barra Mansa","Resende","Vassouras","Três Rios","Barra do Piraí"],
+      "quando_usar": "Assuntos do Sul Fluminense (indústria, siderurgia, interior)." },
+    { "id": "regiao-lagos", "nome": "Região dos Lagos", "abrangencia_indicativa": ["Cabo Frio","Búzios","Araruama","São Pedro da Aldeia","Saquarema","Iguaba"],
+      "quando_usar": "Assuntos da Região dos Lagos; turismo, litoral." },
+    { "id": "regiao-serrana", "nome": "Região Serrana", "abrangencia_indicativa": ["Petrópolis","Teresópolis","Nova Friburgo","Guapimirim","Cachoeiras de Macacu"],
+      "quando_usar": "Assuntos da Serra; clima/chuvas, turismo, agricultura." },
+    { "id": "norte-noroeste", "nome": "Norte e Noroeste Fluminense", "abrangencia_indicativa": ["Campos dos Goytacazes","Macaé","Itaperuna","São Fidélis","Bom Jesus do Itabapoana"],
+      "quando_usar": "Assuntos do Norte/Noroeste; petróleo/royalties, interior." }
+  ]
+}

@@ -1,0 +1,38 @@
+/* Pré-Campanha Pellizzari — fontes da marca (auto-hospedadas em /fonts) */
+
+/* Display */
+@font-face{font-family:"Intro Rust";src:url("fonts/IntroRustG-Base2Line.otf") format("opentype");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Intro Head";src:url("fonts/IntroHeadR-Base.otf") format("opentype");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Intro Script";src:url("fonts/IntroScriptR-H2Base.otf") format("opentype");font-weight:100 900;font-style:normal;font-display:swap}
+
+/* Corpo — Aileron */
+@font-face{font-family:"Aileron";src:url("fonts/Aileron-Thin.otf") format("opentype");font-weight:100;font-style:normal;font-display:swap}
+@font-face{font-family:"Aileron";src:url("fonts/Aileron-ThinItalic.otf") format("opentype");font-weight:100;font-style:italic;font-display:swap}
+@font-face{font-family:"Aileron";src:url("fonts/Aileron-UltraLight.otf") format("opentype");font-weight:200;font-style:normal;font-display:swap}
+@font-face{font-family:"Aileron";src:url("fonts/Aileron-UltraLightItalic.otf") format("opentype");font-weight:200;font-style:italic;font-display:swap}
+@font-face{font-family:"Aileron";src:url("fonts/Aileron-Light.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Aileron";src:url("fonts/Aileron-LightItalic.otf") format("opentype");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"Aileron";src:url("fonts/Aileron-Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Aileron";src:url("fonts/Aileron-Italic.otf") format("opentype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Aileron";src:url("fonts/Aileron-SemiBold.otf") format("opentype");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Aileron";src:url("fonts/Aileron-SemiBoldItalic.otf") format("opentype");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"Aileron";src:url("fonts/Aileron-Bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Aileron";src:url("fonts/Aileron-BoldItalic.otf") format("opentype");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"Aileron";src:url("fonts/Aileron-Heavy.otf") format("opentype");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Aileron";src:url("fonts/Aileron-HeavyItalic.otf") format("opentype");font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:"Aileron";src:url("fonts/Aileron-Black.otf") format("opentype");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:"Aileron";src:url("fonts/Aileron-BlackItalic.otf") format("opentype");font-weight:900;font-style:italic;font-display:swap}
+
+/* Assinatura — TT Backwards Script (trial) */
+@font-face{font-family:"TT Backwards Script";src:url("fonts/TT_Backwards_Script_Trial_Thin.otf") format("opentype");font-weight:100;font-style:normal;font-display:swap}
+@font-face{font-family:"TT Backwards Script";src:url("fonts/TT_Backwards_Script_Trial_Light.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"TT Backwards Script";src:url("fonts/TT_Backwards_Script_Trial_Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"TT Backwards Script";src:url("fonts/TT_Backwards_Script_Trial_Bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"TT Backwards Script";src:url("fonts/TT_Backwards_Script_Trial_Black.otf") format("opentype");font-weight:900;font-style:normal;font-display:swap}
+
+/* TT Backwards Sans (trial) */
+@font-face{font-family:"TT Backwards Sans";src:url("fonts/TT_Backwards_Sans_Trial_Thin.otf") format("opentype");font-weight:100;font-style:normal;font-display:swap}
+@font-face{font-family:"TT Backwards Sans";src:url("fonts/TT_Backwards_Sans_Trial_Light.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"TT Backwards Sans";src:url("fonts/TT_Backwards_Sans_Trial_Regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"TT Backwards Sans";src:url("fonts/TT_Backwards_Sans_Trial_Bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"TT Backwards Sans";src:url("fonts/TT_Backwards_Sans_Trial_Black.otf") format("opentype");font-weight:900;font-style:normal;font-display:swap}

@@ -11,6 +11,7 @@ import {
   Newspaper,
   CalendarDays,
   Wallet,
+  ClipboardList,
   type LucideIcon,
 } from "lucide-react";
 
@@ -25,6 +26,7 @@ export interface NavItem {
 
 export const navItems: NavItem[] = [
   { href: "/", label: "Visão Geral", icon: LayoutDashboard, emConstrucao: true },
+  { href: "/plano", label: "Plano de Campanha", icon: ClipboardList },
   {
     href: "/kpis",
     label: "KPIs",

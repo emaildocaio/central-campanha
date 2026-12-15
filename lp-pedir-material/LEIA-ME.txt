@@ -1,0 +1,38 @@
+LP "Peça seu material de campanha" — pacote para subir na hospedagem (HostGator)
+================================================================================
+
+O QUE SUBIR
+-----------
+Suba TODO o conteúdo desta pasta (menos este LEIA-ME.txt) para a pasta pública
+do site, dentro de um diretório chamado "material":
+
+  public_html/material/index.html
+  public_html/material/.htaccess
+  public_html/material/assets/...
+
+A página fica em:  https://renatopellizzari.com.br/material/
+
+COMO SUBIR (cPanel da HostGator)
+--------------------------------
+1. cPanel > Gerenciador de Arquivos > public_html
+2. Criar pasta: material
+3. Entrar na pasta e usar "Carregar" para enviar index.html, .htaccess e a pasta assets
+   (o jeito mais fácil é enviar o .zip e usar "Extrair" dentro de public_html/material)
+4. Conferir se o arquivo .htaccess subiu: no Gerenciador de Arquivos, marque
+   "Configurações > Mostrar arquivos ocultos (dotfiles)".
+
+ATENÇÃO
+-------
+- O .htaccess já cuida de: página inicial do diretório, tipos das fontes,
+  compressão, cache e redirecionamento para HTTPS.
+- Se o site já tiver um .htaccess na raiz forçando HTTPS, não tem problema:
+  este vale só dentro de /material/.
+- Nada mais precisa ser configurado no servidor. O formulário envia direto para
+  a função "pedir-material" do Supabase (não usa PHP nem banco da HostGator).
+
+ONDE OS PEDIDOS CAEM
+--------------------
+Projeto Supabase "Devolver" > tabela public.pedidos_material
+Cada pedido também dispara um email de aviso, desde que os segredos
+GMAIL_USER, GMAIL_APP_PASSWORD e NOTIFY_TO estejam configurados na função.
+Sem eles o pedido é salvo do mesmo jeito, só não sai o email.

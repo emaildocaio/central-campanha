@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de WhatsApp · Pellizzari 40004</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F1E8; --paper-2:#ECE8DC; --board:#15302A; --board-2:#1E3F36;
+    --ink:#211E18; --muted:#6C675C; --line:#D9D3C5; --chalk:#F2F0E3;
+    --wa:#1FA855; --wa-d:#137E3D; --wa-s:#E2F3E8;
+    /* personas */
+    --prof:#1E5A45; --cult:#C2335C; --cons:#13899C; --def:#A82D2D;
+    --prof-s:#E6EFE9; --cult-s:#F7E6EC; --cons-s:#E1F0F2; --def-s:#F4E3E1;
+    /* fases */
+    --f1:#3E7A53; --f2:#1F6F8B; --f3:#BE8A2C; --f4:#A82D2D;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase}
+  h1,h2,h3{font-family:"Newsreader",serif;font-weight:600;line-height:1.08;letter-spacing:-.01em}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:40;background:rgba(244,241,232,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:12px}
+  .nav-brand{font-weight:600;letter-spacing:.04em;margin-right:auto}
+  .nav-brand b{color:var(--wa-d)}
+  .nav a{text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:999px;border:1px solid transparent;transition:.15s}
+  .nav a:hover,.nav a.on{color:var(--ink);border-color:var(--line);background:var(--paper-2)}
+  @media(max-width:760px){.nav a{font-size:11px;padding:5px 7px}.nav-brand{font-size:11px}}
+
+  /* hero */
+  .hero{background:var(--board);color:var(--chalk);border-bottom:6px solid #0E211C;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 80% 0%,rgba(31,168,85,.10),transparent 60%),radial-gradient(60% 50% at 10% 100%,rgba(255,255,255,.04),transparent 70%);mix-blend-mode:screen}
+  .hero-inner{max-width:var(--maxw);margin:0 auto;padding:64px 28px 56px;position:relative;z-index:1}
+  .hero .eyebrow{color:#7FD3A0}
+  .hero h1{font-size:clamp(34px,5.6vw,64px);margin:16px 0 0;color:#F3F1E3}
+  .hero .lede{font-family:"Newsreader",serif;font-style:italic;font-weight:400;font-size:clamp(18px,2.3vw,24px);color:#CFE0D7;max-width:48ch;margin:20px 0 0;line-height:1.4}
+  .hero-meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 16px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.06em;color:#7FD3A0}
+  .hero-meta span{display:inline-flex;align-items:center;gap:8px}
+  .hero-meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--wa)}
+  .chalknote{font-family:"Caveat",cursive;font-size:26px;color:#9FE2B8;transform:rotate(-2deg);margin-top:26px;display:inline-block}
+  .chalknote::before{content:"↳ "}
+
+  section{padding:54px 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+  .sec-head .eyebrow{color:var(--muted)}
+  h2.sec-title{font-size:clamp(26px,3.8vw,38px);margin:6px 0 0}
+  .sec-sub{color:var(--muted);max-width:68ch;margin:13px 0 0;font-size:15.5px}
+
+  /* arquitetura / funil */
+  .arch{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tier-lab{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:24px 0 10px;text-align:center}
+  .entradas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:680px){.entradas{grid-template-columns:1fr}}
+  .ent{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:3px solid var(--wa)}
+  .ent .et{font-family:"Newsreader",serif;font-weight:600;font-size:16px}
+  .ent .ed{font-size:13px;color:var(--muted);line-height:1.45;margin-top:4px}
+  .arrow{text-align:center;font-size:22px;color:var(--wa-d);margin:10px 0}
+  .community{background:#fff;border:2px solid var(--wa);border-radius:18px;padding:8px 18px 20px;box-shadow:0 6px 22px rgba(19,126,61,.08)}
+  .ch-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 4px;border-bottom:1px dashed var(--line)}
+  .ch-top .ct-lab{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--wa-d);font-weight:600}
+  .ch-top h3{margin:0;font-size:22px}
+  .canal-pin{display:flex;align-items:center;gap:12px;background:var(--wa-s);border:1px solid #BCE3CB;border-radius:12px;padding:13px 16px;margin-top:16px}
+  .canal-pin .cp-ico{font-size:20px}
+  .canal-pin .cp-t{font-weight:600;font-size:15px}
+  .canal-pin .cp-d{font-size:13px;color:var(--muted);line-height:1.4}
+  .avisos{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-top:12px}
+  .avisos .av-t{font-weight:600;font-size:14.5px}
+  .avisos .av-d{font-size:13px;color:var(--muted);margin-top:3px}
+  .grupos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  @media(max-width:640px){.grupos{grid-template-columns:1fr}}
+  .grp{border:1px solid var(--line);border-radius:12px;padding:13px 15px;border-left:5px solid var(--gc);background:#fff}
+  .grp .gt{display:flex;align-items:center;gap:8px;font-family:"Newsreader",serif;font-weight:600;font-size:16px}
+  .grp .gp{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--gc);margin-top:2px}
+  .grp .gd{font-size:13px;color:var(--muted);line-height:1.45;margin-top:6px}
+
+  /* generic cards grid */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .card h4{margin:0 0 8px;font-size:17px;font-family:"Newsreader",serif}
+  .card ul{margin:6px 0 0;padding-left:18px} .card li{font-size:14px;line-height:1.5;margin-bottom:4px}
+  .card p{font-size:14px;line-height:1.55;color:var(--ink);margin:0}
+
+  /* régua table */
+  .vol-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:24px}
+  .voltbl{width:100%;border-collapse:collapse;font-size:14px}
+  @media(max-width:680px){.voltbl{min-width:680px}}
+  .voltbl th,.voltbl td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}
+  .voltbl thead th{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--paper-2)}
+  .voltbl tbody tr:hover{background:var(--paper-2)}
+  .voltbl td.ph{font-family:"Newsreader",serif;font-weight:600;font-size:15px}
+  .voltbl td.num,.voltbl th.num{text-align:center;font-variant-numeric:tabular-nums}
+
+  /* message bubbles */
+  .msgs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  @media(max-width:760px){.msgs{grid-template-columns:1fr}}
+  .msg{display:flex;flex-direction:column}
+  .msg .ml{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;display:flex;align-items:center;gap:7px}
+  .msg .ml .md{width:10px;height:10px;border-radius:50%;background:var(--mc,var(--wa))}
+  .bubble{background:var(--wa-s);border:1px solid #C6E6D2;border-radius:4px 14px 14px 14px;padding:13px 15px;font-size:14px;line-height:1.5;position:relative}
+  .bubble::before{content:"";position:absolute;left:-7px;top:0;border-width:0 8px 8px 0;border-style:solid;border-color:transparent var(--wa-s) transparent transparent}
+  .bubble b{font-weight:600}
+  .bubble .meta{display:block;text-align:right;font-size:10px;color:#8Fae9c;font-family:"IBM Plex Mono",monospace;margin-top:6px}
+
+  /* pontes */
+  .pontes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  @media(max-width:720px){.pontes{grid-template-columns:1fr}}
+  .pcard{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff}
+  .pcard.r2w{border-top:4px solid #C77DBA} .pcard.w2r{border-top:4px solid var(--wa)}
+  .pcard h4{margin:0 0 4px;font-size:18px}
+  .pcard .dir{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .pcard ul{margin:10px 0 0;padding-left:18px}
+  .pcard li{font-size:14px;line-height:1.5;margin-bottom:6px}
+
+  .tse{background:#f5e9d8;border:1px solid #e7d4b6;border-radius:10px;padding:14px 16px;margin-top:18px;font-size:13.5px;line-height:1.55;color:#7a5320}
+  .tse b{color:#7a5320}
+  .guards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+  @media(max-width:760px){.guards{grid-template-columns:1fr}}
+  .gcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px;border-top:3px solid var(--def)}
+  .gcard h4{margin:0 0 6px;font-size:15px}
+  .gcard p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
+
+  /* footer */
+  .foot{background:var(--board);color:#CFE0D7;margin-top:30px}
+  .foot-inner{max-width:var(--maxw);margin:0 auto;padding:48px 28px}
+  .foot h2{color:#F3F1E3;font-size:clamp(22px,3.2vw,30px);margin:0 0 12px}
+  .foot p{max-width:66ch;color:#B6CDC2;font-size:15px}
+  .foot-tag{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#7E9C90;letter-spacing:.07em;margin-top:26px;border-top:1px solid #2C5046;padding-top:16px}
+
+  @media print{.nav{display:none}.hero,.foot{background:#fff;color:#000;border:none}.card,.grp,.msg{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-brand">WHATSAPP · PELLIZZARI <b>40004</b></span>
+    <a href="#arq">Arquitetura</a>
+    <a href="#comunidade">Comunidade</a>
+    <a href="#canal">Canal</a>
+    <a href="#regua">Régua</a>
+    <a href="#modelos">Modelos</a>
+    <a href="#pontes">Pontes</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Plano de Comunicação · WhatsApp</div>
+    <h1>A audiência que é<br>só nossa.</h1>
+    <p class="lede">As redes sociais alcançam; o WhatsApp <em>retém</em>. Aqui está como capturar o eleitor, organizá-lo numa comunidade por temas e falar com ele em primeira mão — sem depender de algoritmo.</p>
+    <div class="hero-meta">
+      <span>Renato Pellizzari · 40004</span>
+      <span>Comunidade + Canal + 1:1 + Base</span>
+      <span>Audiência própria</span>
+    </div>
+    <div class="chalknote">algoritmo não manda recado; o WhatsApp sim</div>
+  </div>
+</header>
+
+<!-- ARQUITETURA -->
+<section class="arch" id="arq">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">A arquitetura</span></div>
+    <h2 class="sec-title">O funil do WhatsApp</h2>
+    <p class="sec-sub">Três portas de entrada levam o eleitor para um único hub — a Comunidade do Pelli. Lá dentro, ele escolhe os grupos do seu interesse (por persona) e tem fixado o Canal, nosso megafone oficial. O 1:1 com o Renato fecha o fundo do funil.</p>
+
+    <div class="tier-lab">— 1 · Captação (as 3 portas de entrada) —</div>
+    <div class="entradas">
+      <div class="ent"><div class="et">📇 Agenda do Renato</div><div class="ed">Contatos que ele já tem. Convite pessoal para a Comunidade e para o Canal.</div></div>
+      <div class="ent"><div class="et">🔗 Landing "Quero Participar"</div><div class="ed">Captura nome + WhatsApp com consentimento. Ao tocar, o eleitor entra automaticamente na Comunidade.</div></div>
+      <div class="ent"><div class="et">📢 Base de WhatsApp</div><div class="ed">Disparo segmentado (pela máquina/API). Função: empurrar todo mundo para a audiência própria.</div></div>
+    </div>
+
+    <div class="arrow">↓ &nbsp; entram na &nbsp; ↓</div>
+
+    <div class="tier-lab">— 2 · A Comunidade do Pelli (o hub) —</div>
+    <div class="community">
+      <div class="ch-top"><span class="ct-lab">Comunidade</span><h3>Comunidade do Pelli</h3></div>
+
+      <div class="canal-pin">
+        <span class="cp-ico">📌</span>
+        <div><div class="cp-t">Canal do Pelli — fixado no topo</div><div class="cp-d">Broadcast oficial (1→muitos): notícias, agenda, apoios e temas relevantes em primeira mão.</div></div>
+      </div>
+
+      <div class="avisos">
+        <div class="av-t">📢 Grupo de Avisos gerais — só a equipe posta</div>
+        <div class="av-d">Porta de entrada de quem chega pela landing. Boas-vindas, convocações, agenda. Sem ruído: ninguém é spammado.</div>
+      </div>
+
+      <div class="tier-lab" style="margin:16px 0 8px">grupos por tema — o eleitor escolhe (baseados nas personas)</div>
+      <div class="grupos">
+        <div class="grp" style="--gc:var(--prof)"><div class="gt">📚 Educação e Escola Pública</div><div class="gp">Persona: Professor-Gestor</div><div class="gd">Valorização do professor, rede estadual, UERJ/UENF/FAETEC, merenda. O coração da campanha.</div></div>
+        <div class="grp" style="--gc:var(--cult)"><div class="gt">🎭 Cultura e Economia Criativa</div><div class="gp">Persona: Cultura</div><div class="gd">Editais, fomento, roda de samba, lona, grafite, circo. Cultura como emprego e renda.</div></div>
+        <div class="grp" style="--gc:var(--cons)"><div class="gt">🚀 Juventude e Oportunidades</div><div class="gp">Persona: Construtor</div><div class="gd">Primeiro emprego, qualificação, tecnologia, o Rio que dá futuro. Forte no metrô e na Zona Oeste.</div></div>
+        <div class="grp" style="--gc:var(--def)"><div class="gt">✊ Direitos e Comunidade</div><div class="gp">Persona: Defensor</div><div class="gd">Periferia, mulheres, juventude, LGBTQIA+, segurança inteligente. Morro e asfalto, lado a lado.</div></div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+    <div class="tier-lab">— 3 · Relacionamento (fundo do funil) —</div>
+    <div class="entradas">
+      <div class="ent" style="border-top-color:var(--prof)"><div class="et">💬 WhatsApp pessoal do Renato</div><div class="ed">1:1 com lideranças e apoiadores-chave + Status diário (espelha os melhores Reels e Stories).</div></div>
+      <div class="ent" style="border-top-color:var(--prof)"><div class="et">🤝 Lideranças multiplicadoras</div><div class="ed">Recebem o conteúdo da semana para reenviar nos seus próprios grupos — alcance orgânico em rede.</div></div>
+      <div class="ent" style="border-top-color:var(--prof)"><div class="et">📊 Dados (Supabase)</div><div class="ed">Cada contato captado é segmentado por município e por tema, alimentando disparos certeiros.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- A COMUNIDADE (regras) -->
+<section id="comunidade">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">O hub</span></div>
+    <h2 class="sec-title">Como a Comunidade funciona</h2>
+    <p class="sec-sub">A Comunidade resolve o maior problema do WhatsApp em campanha: organizar muita gente sem virar bagunça nem spam. Cada espaço tem uma função e uma regra clara.</p>
+    <div class="grid2">
+      <div class="card"><h4>📌 Canal (fixado)</h4><p>Só a equipe publica. É o broadcast — a fonte oficial. Todo mundo da Comunidade vê o link fixado no topo e é convidado a seguir. É aqui que a notícia sai em primeira mão.</p></div>
+      <div class="card"><h4>📢 Avisos gerais</h4><p>Grupo de entrada, só-admin. Quem chega pela landing cai aqui. Recebe boas-vindas, agenda e convocações. Ninguém conversa — evita o caos e o silenciamento.</p></div>
+      <div class="card"><h4>🧩 Grupos por tema</h4><p>Abertos à conversa, mas moderados. O eleitor entra só nos temas que quer (educação, cultura, oportunidades, direitos). É onde a persona ganha vida e o apoiador se sente em casa.</p></div>
+      <div class="card"><h4>🛡️ Moderação</h4><p>Cada grupo temático tem um moderador da equipe (a aba "Equipe e papéis" do BSC). Regras fixadas: respeito, foco no tema, nada de fake news. Tom da persona correspondente.</p></div>
+    </div>
+    <div class="tse">💡 <b>Por que Comunidade e não só grupos soltos:</b> a Comunidade do WhatsApp permite um aviso central que chega a todos os grupos, mantém o Canal fixo e deixa o eleitor escolher seus temas — exatamente o que as quatro personas pedem. Um apoiador de cultura não é incomodado com pauta que não é dele, e mesmo assim recebe os avisos importantes.</div>
+  </div>
+</section>
+
+<!-- O CANAL -->
+<section id="canal" style="background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">O megafone</span></div>
+    <h2 class="sec-title">O Canal do Pelli</h2>
+    <p class="sec-sub">É a audiência própria — quem segue o Canal optou de fato por ouvir o Renato. Diferente do feed, aqui não tem algoritmo: o que a equipe posta, todo seguidor recebe. Por isso o Canal é o destino de todo o funil.</p>
+    <div class="grid2">
+      <div class="card"><h4>O que vai no Canal</h4><ul>
+        <li><b>Notícias:</b> o que sai na imprensa sobre o Renato/educação, traduzido em 1 frase.</li>
+        <li><b>Agenda:</b> onde ele vai estar, com convite pra acompanhar/comparecer.</li>
+        <li><b>Apoios:</b> declarações de apoiadores e parceiros (Molon, Ferreirinha, etc.).</li>
+        <li><b>Temas relevantes:</b> o melhor conteúdo da semana e os ganchos de atualidade.</li>
+        <li><b>Bastidor:</b> o que ninguém viu — exclusividade pra quem segue.</li>
+      </ul></div>
+      <div class="card"><h4>Como o Canal fala</h4><ul>
+        <li><b>1ª mão e sem ruído:</b> a promessa é exclusividade, não volume.</li>
+        <li><b>Curto:</b> gancho + 1 informação + 1 CTA. Direto.</li>
+        <li><b>Combinado de frequência:</b> 2–3 mensagens/semana (pré e lançamento), subindo até diário no GOTV.</li>
+        <li><b>Sempre com a voz da fase:</b> apresentar → apoiar → pedir voto → mobilizar.</li>
+        <li><b>Enquetes</b> pra engajar e gerar pauta ("qual o maior desafio da escola na sua cidade?").</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- RÉGUA POR FASE -->
+<section id="regua">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Quanto e quando</span></div>
+    <h2 class="sec-title">Régua de WhatsApp por fase</h2>
+    <p class="sec-sub">O ritmo do WhatsApp acompanha as fases do plano de redes e compõe a coluna "Canal + Base" do volume semanal (15–20 peças). A intensidade sobe rumo à urna; o Status espelha o feed todo dia.</p>
+    <div class="vol-wrap">
+      <table class="voltbl">
+        <thead>
+          <tr><th>Fase</th><th class="num">Canal</th><th class="num">Grupos temáticos</th><th class="num">Disparo (Base)</th><th class="num">Status</th><th>1:1 lideranças</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="ph">Pré-campanha</td><td class="num">2–3 / sem</td><td class="num">2–3 / sem</td><td class="num">≤ 1 / sem</td><td class="num">diário</td><td>contínuo</td></tr>
+          <tr><td class="ph">Lançamento</td><td class="num">3 / sem</td><td class="num">3–4 / sem</td><td class="num">1 / sem</td><td class="num">diário</td><td>+ confirmar presença</td></tr>
+          <tr><td class="ph">Conversão</td><td class="num">3–4 / sem</td><td class="num">diário</td><td class="num">1–2 / sem</td><td class="num">diário</td><td>puxar voto</td></tr>
+          <tr><td class="ph">GOTV</td><td class="num">diário</td><td class="num">diário</td><td class="num">diário (final)</td><td class="num">1–2 / dia</td><td>mobilização total</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tse">⚠ <b>TSE / anti-banimento:</b> disparo em massa só pela máquina/API oficial — <b>nunca</b> pelo número pessoal do Renato (risco de banimento e problema legal). Nada de pedido de voto antes de 16/08. Tudo identificado, segmentado por município e sem desinformação.</div>
+  </div>
+</section>
+
+<!-- MODELOS DE MENSAGEM -->
+<section id="modelos" style="background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Prontos pra colar</span></div>
+    <h2 class="sec-title">Modelos de mensagem</h2>
+    <p class="sec-sub">Textos-base para os momentos-chave. Onde houver [colchete], preencher com o dado real. A boas-vindas é fixada; cada grupo tem sua apresentação na voz da persona.</p>
+
+    <div class="msgs">
+      <div class="msg">
+        <div class="ml"><span class="md" style="background:var(--wa)"></span>Boas-vindas da Comunidade (fixar)</div>
+        <div class="bubble">Que bom ter você aqui! 🙌 Esta é a comunidade do <b>Renato Pellizzari</b>, professor de História. Aqui você acompanha em primeira mão o trabalho pela educação e pelo Rio.<br><br>👉 Escolha os grupos que mais combinam com você: <b>Educação, Cultura, Oportunidades ou Direitos</b> — entra só nos que quiser.<br>📌 E segue o nosso Canal oficial (fixado no topo): é lá que solto as notícias mais importantes.<br><br>Combinado: conteúdo que vale o seu tempo, e você pode sair quando quiser. 💚<span class="meta">Avisos gerais · fixada</span></div>
+      </div>
+
+      <div class="msg">
+        <div class="ml"><span class="md" style="background:var(--wa)"></span>Recado-tipo do Canal (broadcast)</div>
+        <div class="bubble">📰 <b>Saiu na imprensa:</b> [manchete curta].<br>Resumindo: [1 frase do que aconteceu].<br>Por que importa pra você: [1 frase de impacto].<br><br>👉 Quer acompanhar de perto? Tá tudo aqui no Canal. <span class="meta">Canal · 1ª mão</span></div>
+      </div>
+
+      <div class="msg">
+        <div class="ml"><span class="md" style="background:var(--prof)"></span>Apresentação · grupo Educação</div>
+        <div class="bubble">Bem-vindo ao grupo de <b>Educação e Escola Pública</b>! 📚 Aqui a gente fala de valorização do professor, escola digna e o futuro da rede estadual. Sou professor há 20 anos — esse é o grupo mais perto do meu coração. Manda sua dúvida, sua pauta, sua escola.<span class="meta">Professor-Gestor</span></div>
+      </div>
+
+      <div class="msg">
+        <div class="ml"><span class="md" style="background:var(--cult)"></span>Apresentação · grupo Cultura</div>
+        <div class="bubble">Salve! 🎭 Esse é o grupo de <b>Cultura e Economia Criativa</b>. Aqui cultura é o que ela é de verdade: emprego, renda e identidade. Roda de samba, lona, grafite, circo, cineclube — todo mundo cabe. De cada R$1 em cultura, R$13 voltam. Bora fortalecer a cena?<span class="meta">Cultura</span></div>
+      </div>
+
+      <div class="msg">
+        <div class="ml"><span class="md" style="background:var(--cons)"></span>Apresentação · grupo Oportunidades</div>
+        <div class="bubble">Esse é o grupo de <b>Juventude e Oportunidades</b>! 🚀 A conversa aqui é sobre primeiro emprego, qualificação, tecnologia e o Rio que dá futuro pra quem é daqui. Se você quer trabalho de verdade e perspectiva, é nesse grupo. Chega junto.<span class="meta">Construtor</span></div>
+      </div>
+
+      <div class="msg">
+        <div class="ml"><span class="md" style="background:var(--def)"></span>Apresentação · grupo Direitos</div>
+        <div class="bubble">Esse é o grupo de <b>Direitos e Comunidade</b>. ✊ Aqui a gente defende quem o Estado costuma esquecer: periferia, mulheres, juventude, LGBTQIA+ — a dignidade que não se negocia. Morro e asfalto, lado a lado. Sua voz importa aqui.<span class="meta">Defensor</span></div>
+      </div>
+
+      <div class="msg">
+        <div class="ml"><span class="md" style="background:var(--f1)"></span>Disparo da Base · Pré-campanha</div>
+        <div class="bubble">Oi! Aqui é da equipe do <b>Renato Pellizzari</b>, professor de História. 💚 A gente quer te convidar pra acompanhar o trabalho dele pela educação e pelo Rio. Entra na nossa comunidade: [link].<br><br><i>Se não quiser receber, é só responder SAIR.</i><span class="meta">Base · ≤1/sem · com opt-out</span></div>
+      </div>
+
+      <div class="msg">
+        <div class="ml"><span class="md" style="background:var(--f3)"></span>Disparo da Base · Conversão</div>
+        <div class="bubble">Faltam poucos dias pra eleição! 🗳️ O <b>Renato Pellizzari</b> é professor, gestor do Planetário e candidato a deputado estadual. No dia 4 de outubro, <b>vote 40004</b> — pela educação e pelo Rio.<br><br>Chama um amigo pra votar com a gente. 💚<br><i>Para sair, responda SAIR.</i><span class="meta">Base · 1–2/sem · identificado</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PONTES -->
+<section id="pontes">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Como conversam</span></div>
+    <h2 class="sec-title">Redes ⇄ WhatsApp</h2>
+    <p class="sec-sub">Os dois planos não são paralelos: são um funil só. A rede social <b>descobre</b> gente nova; o WhatsApp <b>retém e aprofunda</b>. O tráfego corre nos dois sentidos.</p>
+    <div class="pontes">
+      <div class="pcard r2w">
+        <div class="dir">Da rede → para o WhatsApp</div>
+        <h4>Capturar e reter</h4>
+        <ul>
+          <li>Todo Reel/carrossel termina com CTA "link na bio" → <b>landing</b> → entra na Comunidade.</li>
+          <li>O <b>Status</b> espelha os melhores Reels e Stories do dia (mesmo conteúdo, audiência própria).</li>
+          <li>O melhor conteúdo da semana vira <b>recado do Canal</b> ("olha o que postei, corre lá").</li>
+          <li>Enquetes do feed reaparecem nos <b>grupos temáticos</b>, aprofundando por persona.</li>
+        </ul>
+      </div>
+      <div class="pcard w2r">
+        <div class="dir">Do WhatsApp → para a rede</div>
+        <h4>Amplificar e pautar</h4>
+        <ul>
+          <li>As <b>lideranças</b> (1:1) reenviam o conteúdo nos seus grupos — alcance orgânico que o algoritmo não dá.</li>
+          <li>Dúvidas e respostas dos <b>grupos temáticos</b> viram pauta dos próximos Reels/carrosséis.</li>
+          <li>Prints de engajamento da Comunidade viram <b>prova social</b> no feed ("nossa comunidade já tem X pessoas").</li>
+          <li>O <b>disparo da Base</b> empurra a massa de volta pro topo: seguir o perfil e entrar na Comunidade.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tse" style="margin-top:22px">🔁 <b>A regra de ouro do funil:</b> Instagram/Facebook capturam → a <b>Comunidade</b> organiza → o <b>Canal</b> retém → o <b>WhatsApp pessoal</b> aproxima → a <b>Base</b> amplifica. Cada peça de rede deve ter um destino no WhatsApp; cada ação de WhatsApp deve ter uma origem ou um eco na rede.</div>
+  </div>
+</section>
+
+<!-- GUARDRAILS -->
+<section style="background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Regras inegociáveis</span></div>
+    <h2 class="sec-title">Guardrails de WhatsApp</h2>
+    <div class="guards">
+      <div class="gcard"><h4>🔒 LGPD</h4><p>A landing já registra consentimento + data/hora. Manter o opt-out fácil ("responda SAIR" / sair do grupo). Dados usados só para o contato autorizado. Validar a base legal com o Jurídico.</p></div>
+      <div class="gcard"><h4>🚫 Anti-banimento</h4><p>Disparo em massa só pela máquina/API oficial, nunca pelo número pessoal. Remetente identificado, ritmo controlado. WhatsApp pessoal é para 1:1 e Status — jamais para disparo.</p></div>
+      <div class="gcard"><h4>⚖️ TSE</h4><p>Nada de pedir voto antes de 16/08. "Disparo em massa" é tema sensível na Justiça Eleitoral: mensagem identificada, sem desinformação. Segmentar por município para não torrar a lista.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="eyebrow" style="color:#7FD3A0">Em uma frase</div>
+    <h2>A rede traz; o WhatsApp segura.</h2>
+    <p>O Instagram e o Facebook fazem o eleitor descobrir o Renato; a Comunidade e o Canal fazem ele ficar. Sem o WhatsApp, a campanha aluga audiência do algoritmo a cada post. Com ele, a campanha é dona da própria audiência — e fala com ela quando quiser, em primeira mão.</p>
+    <div class="foot-tag">Plano de WhatsApp · Renato Pellizzari 40004 · Comunidade + grupos por tema (personas) + Canal + 1:1 + Base · derivado do Plano de Comunicação, do guia de personas, do BSC e do plano de redes · documento de trabalho da campanha</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var ids=["arq","comunidade","canal","regua","modelos","pontes"],links={};
+    document.querySelectorAll(".nav a").forEach(function(a){links[a.getAttribute("href").slice(1)]=a});
+    if(!("IntersectionObserver" in window))return;
+    var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.values(links).forEach(function(l){l.classList.remove("on")});var l=links[e.target.id];if(l)l.classList.add("on")}})},{rootMargin:"-45% 0px -50% 0px"});
+    ids.forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el)});
+  })();
+</script>
+</body>
+</html>

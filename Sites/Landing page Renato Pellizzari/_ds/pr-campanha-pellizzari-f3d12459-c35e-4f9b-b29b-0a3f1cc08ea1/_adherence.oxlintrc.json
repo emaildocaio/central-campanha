@@ -1,0 +1,50 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": []
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Intro Rust|Intro Head|Intro Script|Aileron|TT Backwards Script|TT Backwards Sans))/i]",
+        "message": "Font not provided by the design system. Available: Intro Rust, Intro Head, Intro Script, Aileron, TT Backwards Script, TT Backwards Sans."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {},
+    "tokens": [],
+    "tokenKinds": {},
+    "fontFamilies": [
+      "Aileron",
+      "Intro Head",
+      "Intro Rust",
+      "Intro Script",
+      "TT Backwards Sans",
+      "TT Backwards Script"
+    ]
+  }
+}

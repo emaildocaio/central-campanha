@@ -104,3 +104,43 @@ export interface Campanha {
   metaVotos: number;
   limiteGastoTSE: number;
 }
+
+// ---------------------------------------------------------------------------
+// Plano de Campanha — atribuições (lista mestra de tarefas) e marcos legais.
+// Fonte: docs/Plano_Consolidado_Pellizzari_2026.xlsx (aba Atribuições).
+// ---------------------------------------------------------------------------
+
+export type FaseCampanha = "Pré-campanha" | "Campanha" | "Prestação / Pós";
+export type StatusTarefa = "A fazer" | "Fazendo" | "Feito" | "Bloqueado";
+export type PrioridadeTarefa = "Alta" | "Média" | "Baixa";
+
+export interface Tarefa {
+  id: string;
+  /** Frente de trabalho (ex.: "Captação de recursos", "Redes sociais"). */
+  frente: string;
+  tarefa: string;
+  fase: FaseCampanha;
+  responsavel: string;
+  /** Prazo em texto livre, como na planilha (ex.: "Até 20/07", "Contínuo"). */
+  prazo: string;
+  /** Data ISO derivada do prazo, quando há uma data explícita; senão null. */
+  prazoData: string | null;
+  prioridade: PrioridadeTarefa;
+  status: StatusTarefa;
+  dependeDe: string | null;
+  observacao: string | null;
+  /** Anotação do coordenador (João / JP) na planilha. */
+  observacaoJP: string | null;
+  /** Derivado: tarefa a cargo do partido/contador (fica fora do dia a dia). */
+  delegadoPartido: boolean;
+  /** Derivado: tarefa que a campanha decidiu não executar. */
+  foraEscopo: boolean;
+}
+
+export interface MarcoLegal {
+  data: string;
+  marco: string;
+  observacao: string | null;
+  /** Prazo fatal / crítico do calendário do TSE. */
+  critico: boolean;
+}

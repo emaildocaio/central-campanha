@@ -1,0 +1,60 @@
+/* =============================================================================
+   FONTES DE MARCA · PRÉ-CAMPANHA PELLIZZARI  (auto-hospedadas, woff2 subset PT-BR)
+   Importe ANTES de pellizzari-tokens.css:
+     @import "./fonts.css";
+     @import "./pellizzari-tokens.css";
+   Arquivos em ./fonts/ (subset Latin + acentos PT, gerados dos originais oficiais).
+
+   Licenças (ver originais em Identidade Visual Pré Campanha/):
+   · Intro Rust / Intro Head — Fontfabric, EULA "Free Font" incluída. OK usar.
+   · Aileron — TipoType, gratuita. OK usar.
+   · TT Backwards Script — TypeType, arquivos "TRIAL". ⚠ NÃO usar em produção sem
+     licença. Enquanto não licenciar, o fallback "Pacifico" assume. Uso é raro.
+   ========================================================================== */
+
+/* Display — Intro Rust (versão texturizada; é a fonte do logotipo) */
+@font-face {
+  font-family: "Intro Rust";
+  src: url("./fonts/IntroRust-Display.woff2") format("woff2");
+  font-weight: 400 900;   /* fonte de peso único; usada em tamanhos grandes */
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Display alternativa, mais leve e limpa — Intro Head (para títulos de UI menores) */
+@font-face {
+  font-family: "Intro Head";
+  src: url("./fonts/IntroHead-Regular.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Corpo — Aileron (Regular / SemiBold / Bold / Black) */
+@font-face {
+  font-family: "Aileron";
+  src: url("./fonts/Aileron-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Aileron";
+  src: url("./fonts/Aileron-SemiBold.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Aileron";
+  src: url("./fonts/Aileron-Bold.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Aileron";
+  src: url("./fonts/Aileron-Black.woff2") format("woff2");
+  font-weight: 800 900; font-style: normal; font-display: swap;
+}
+
+/* Assinatura — TT Backwards Script (TRIAL — ver aviso de licença acima) */
+@font-face {
+  font-family: "TT Backwards Script";
+  src: url("./fonts/TTBackwardsScript-Bold.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}

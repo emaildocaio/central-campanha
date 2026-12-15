@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quatro Personas · Renato Pellizzari 40004</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F1E8;
+    --paper-2:#ECE8DC;
+    --board:#15302A;
+    --board-2:#1E3F36;
+    --ink:#211E18;
+    --muted:#6C675C;
+    --line:#D9D3C5;
+    --chalk:#F2F0E3;
+
+    --c-prof:#1E5A45;
+    --c-cult:#C2335C;
+    --c-cons:#13899C;
+    --c-def:#A82D2D;
+
+    --c-prof-soft:#E6EFE9;
+    --c-cult-soft:#F7E6EC;
+    --c-cons-soft:#E1F0F2;
+    --c-def-soft:#F4E3E1;
+
+    --maxw:1080px;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    font-weight:600;
+    font-size:11.5px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+  }
+
+  h1,h2,h3{font-family:"Newsreader",serif;font-weight:600;line-height:1.08;letter-spacing:-.01em}
+
+  /* ---------- top nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:40;
+    background:rgba(244,241,232,.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:10px 28px;
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    font-family:"IBM Plex Mono",monospace;font-size:12px;
+  }
+  .nav-brand{font-weight:600;letter-spacing:.04em;margin-right:auto}
+  .nav-brand b{color:var(--c-prof)}
+  .nav a{
+    text-decoration:none;color:var(--muted);
+    padding:5px 10px;border-radius:999px;border:1px solid transparent;
+    display:inline-flex;align-items:center;gap:7px;transition:.15s;
+  }
+  .nav a:hover,.nav a.on{color:var(--ink);border-color:var(--line);background:var(--paper-2)}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .d1{background:var(--c-prof)} .d2{background:var(--c-cult)}
+  .d3{background:var(--c-cons)} .d4{background:var(--c-def)}
+  .nav a.cmp{color:var(--ink)}
+  @media(max-width:720px){.nav a span{display:none}.nav a{padding:6px}.nav-brand{font-size:11px}}
+
+  /* ---------- hero / blackboard ---------- */
+  .hero{
+    background:var(--board);
+    color:var(--chalk);
+    border-bottom:6px solid #0E211C;
+    position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(120% 80% at 80% 0%,rgba(255,255,255,.05),transparent 60%),
+      radial-gradient(60% 50% at 10% 100%,rgba(255,255,255,.04),transparent 70%);
+    mix-blend-mode:screen;
+  }
+  .hero-inner{max-width:var(--maxw);margin:0 auto;padding:70px 28px 64px;position:relative;z-index:1}
+  .hero .eyebrow{color:#9FC4B4}
+  .hero h1{
+    font-size:clamp(38px,6.4vw,76px);
+    margin:18px 0 0;color:#F3F1E3;
+    text-shadow:0 1px 0 rgba(0,0,0,.25);
+  }
+  .hero h1 .u{position:relative;white-space:nowrap}
+  .hero h1 .u svg{position:absolute;left:-2%;bottom:-.18em;width:104%;height:.4em}
+  .hero .lede{
+    font-family:"Newsreader",serif;font-style:italic;font-weight:400;
+    font-size:clamp(19px,2.4vw,25px);color:#CFE0D7;
+    max-width:40ch;margin:22px 0 0;line-height:1.4;
+  }
+  .hero-meta{
+    margin-top:34px;display:flex;flex-wrap:wrap;gap:10px 16px;
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.06em;
+    color:#9FC4B4;
+  }
+  .hero-meta span{display:inline-flex;align-items:center;gap:8px}
+  .hero-meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:#5C8576}
+  .chalknote{
+    font-family:"Caveat",cursive;font-size:27px;color:#EBD9A0;
+    transform:rotate(-2.2deg);margin-top:30px;display:inline-block;
+  }
+  .chalknote::before{content:"↳ ";font-family:inherit}
+
+  /* ---------- generic section ---------- */
+  section{padding:64px 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .sec-head .eyebrow{color:var(--muted)}
+  h2.sec-title{font-size:clamp(27px,4vw,40px);margin:6px 0 0}
+  .sec-sub{color:var(--muted);max-width:62ch;margin:14px 0 0;font-size:16px}
+
+  /* ---------- intro / tree ---------- */
+  .intro{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .tree{margin:40px auto 6px;max-width:860px;text-align:center}
+  .node{
+    display:inline-block;border-radius:12px;padding:14px 20px;text-align:left;
+    background:#fff;border:1px solid var(--line);
+    box-shadow:0 1px 0 rgba(0,0,0,.03);
+  }
+  .node .nlab{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .node .nname{font-family:"Newsreader",serif;font-size:21px;font-weight:600;line-height:1.1;margin-top:3px}
+  .node .ndesc{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+  .trunk{border-top:4px solid var(--c-prof);max-width:340px}
+  .trunk .nname{color:var(--c-prof)}
+  .stem{width:2px;height:34px;background:var(--line);margin:0 auto}
+  .branchrow{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:0}
+  .branchrow .node{flex:1 1 200px;max-width:250px;min-width:180px}
+  .b1{border-top:4px solid var(--c-cult)} .b1 .nname{color:var(--c-cult)}
+  .b2{border-top:4px solid var(--c-cons)} .b2 .nname{color:var(--c-cons)}
+  .b3{border-top:4px solid var(--c-def)}  .b3 .nname{color:var(--c-def)}
+  .tree-note{font-family:"Caveat",cursive;font-size:22px;color:var(--muted);transform:rotate(-1.5deg);margin-top:26px}
+
+  /* ---------- comparison ---------- */
+  .cmp-scroll{overflow-x:auto;margin-top:30px;border:1px solid var(--line);border-radius:14px;background:#fff}
+  .cmp{display:grid;grid-template-columns:148px repeat(4,minmax(212px,1fr));min-width:920px}
+  .cmp > div{padding:16px 16px;border-bottom:1px solid var(--line)}
+  .cmp .corner{position:sticky;left:0;background:#fff;z-index:2;border-right:1px solid var(--line)}
+  .cmp .rl{
+    position:sticky;left:0;background:var(--paper-2);z-index:2;border-right:1px solid var(--line);
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);display:flex;align-items:flex-start;
+  }
+  .cmp .phead{border-bottom:2px solid currentColor}
+  .cmp .phead .pnum{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em}
+  .cmp .phead .pname{font-family:"Newsreader",serif;font-size:19px;font-weight:600;line-height:1.1;margin-top:2px}
+  .cmp .phead .ptag{font-style:italic;font-family:"Newsreader",serif;font-size:13px;color:var(--muted);margin-top:3px}
+  .col-prof{color:var(--c-prof)} .col-cult{color:var(--c-cult)}
+  .col-cons{color:var(--c-cons)} .col-def{color:var(--c-def)}
+  .cmp .cell{font-size:14px;line-height:1.5;color:var(--ink)}
+  .cmp .cell.q{font-family:"Newsreader",serif;font-style:italic;color:#3a352c}
+  .cmp .cell.risk{color:#7a3030}
+  .cmp-hint{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);margin-top:10px;text-align:right}
+  @media(max-width:720px){.cmp-hint{text-align:left}}
+
+  /* ---------- persona deep dive ---------- */
+  .persona{border-top:1px solid var(--line)}
+  .p-hero{padding:54px 0 8px}
+  .p-kicker{display:flex;align-items:center;gap:12px}
+  .p-num{font-family:"Newsreader",serif;font-size:clamp(44px,7vw,78px);font-weight:600;line-height:.8}
+  .p-role{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .p-name{font-size:clamp(30px,5vw,52px);margin:10px 0 0}
+  .p-tag{font-family:"Newsreader",serif;font-style:italic;font-size:clamp(18px,2.4vw,24px);color:var(--muted);margin:6px 0 0}
+  .p-lead{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;margin-top:26px}
+  @media(max-width:680px){.p-lead{grid-template-columns:1fr}}
+  .p-lead .li-lab{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .p-lead .li-val{font-size:15.5px;line-height:1.5}
+  .promise{font-family:"Newsreader",serif;font-style:italic;font-size:18px;line-height:1.45}
+
+  .block{margin-top:40px}
+  .block-lab{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .block-lab .bl-no{font-family:"IBM Plex Mono",monospace;font-size:11px;padding:3px 8px;border-radius:6px;color:#fff}
+  .block-lab h3{font-size:22px;margin:0}
+  .voice{font-size:16px;line-height:1.66;max-width:68ch}
+  .voice b{font-weight:600}
+
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+  @media(max-width:640px){.twocol{grid-template-columns:1fr}}
+  .vbox{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+  .vbox h4{margin:0 0 10px;font-family:"IBM Plex Sans",sans-serif;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  .vbox.good h4 .mk{color:var(--accent)} .vbox.bad h4 .mk{color:#b23b3b}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line);line-height:1.2}
+  .vbox.good .chip{background:var(--soft);border-color:transparent}
+  .dlist{list-style:none;margin:0;padding:0}
+  .dlist li{font-size:14.5px;line-height:1.5;padding:7px 0 7px 26px;position:relative;border-bottom:1px dashed var(--line)}
+  .dlist li:last-child{border-bottom:none}
+  .dlist li::before{position:absolute;left:0;top:6px;font-weight:700}
+  .dlist.do li::before{content:"✓";color:var(--accent)}
+  .dlist.dont li::before{content:"✕";color:#b23b3b}
+
+  .formats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:640px){.formats{grid-template-columns:1fr}}
+  .fmt{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+  .fmt .ft{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--accent);display:inline-block;padding:3px 9px;border-radius:6px;margin-bottom:8px}
+  .fmt .fd{font-size:14.5px;line-height:1.5}
+  .fmt .fd b{font-weight:600}
+
+  /* calendar example cards */
+  .cal{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+  .cal-card{
+    display:grid;grid-template-columns:74px 1fr;gap:0;border:1px solid var(--line);
+    border-radius:12px;overflow:hidden;background:#fff;
+  }
+  .cal-day{
+    background:var(--accent);color:#fff;padding:14px 10px;text-align:center;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .cal-day .dd{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13px;letter-spacing:.1em}
+  .cal-day .df{font-size:10px;opacity:.85;margin-top:3px;line-height:1.2}
+  .cal-body{padding:13px 16px}
+  .cal-body .ctag{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .cal-body .ctxt{font-size:14.5px;line-height:1.5;margin-top:4px}
+  .cal-body .ctxt b{font-weight:600;color:var(--accent)}
+  .phase{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+
+  .bordoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+  .bordao{
+    font-family:"Newsreader",serif;font-style:italic;font-size:19px;line-height:1.2;
+    border-left:3px solid var(--accent);padding:6px 0 6px 14px;color:#34302a;
+  }
+  .marginnote{font-family:"Caveat",cursive;font-size:21px;color:var(--accent);transform:rotate(-1deg);margin-top:18px}
+  .marginnote::before{content:"✎ ";font-size:16px}
+
+  .pill-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .pill-strip .ps{font-family:"IBM Plex Mono",monospace;font-size:11px;background:var(--soft);color:var(--accent);border-radius:999px;padding:4px 11px}
+
+  /* footer */
+  .foot{background:var(--board);color:#CFE0D7;margin-top:30px}
+  .foot-inner{max-width:var(--maxw);margin:0 auto;padding:54px 28px}
+  .foot h2{color:#F3F1E3;font-size:clamp(24px,3.5vw,34px);margin:0 0 12px}
+  .foot p{max-width:64ch;color:#B6CDC2;font-size:15.5px}
+  .tension{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin:30px 0 6px;max-width:760px}
+  @media(max-width:640px){.tension{grid-template-columns:1fr;text-align:center}}
+  .tcard{background:var(--board-2);border:1px solid #2C5046;border-radius:12px;padding:16px 18px}
+  .tcard .th{font-family:"Newsreader",serif;font-size:18px;font-weight:600}
+  .tcard.t-cons .th{color:#7FD6E2} .tcard.t-def .th{color:#E89B9B}
+  .tcard p{font-size:13.5px;margin:6px 0 0;color:#A9C4B9}
+  .tvs{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#7E9C90;text-align:center}
+  .foot-tag{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#7E9C90;letter-spacing:.08em;margin-top:34px;border-top:1px solid #2C5046;padding-top:18px}
+
+  /* trajetória / viabilidade */
+  .traj{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}
+  @media(max-width:760px){.traj{grid-template-columns:1fr 1fr}}
+  @media(max-width:430px){.traj{grid-template-columns:1fr}}
+  .tj{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;border-top:3px solid var(--c-prof)}
+  .tj .ty{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+  .tj .tn{font-family:"Newsreader",serif;font-size:31px;font-weight:600;line-height:1;margin:7px 0 3px;color:var(--c-prof)}
+  .tj .tl{font-size:13px;line-height:1.42;color:var(--ink)}
+  .tj.cur{border-top-color:var(--ink);background:var(--paper-2)}
+  .tj.cur .tn{color:var(--ink);font-size:25px}
+  .traj-note{font-size:15.5px;color:var(--muted);margin-top:18px;max-width:74ch;line-height:1.6}
+  .traj-note b{color:var(--ink)}
+
+  /* dores da juventude */
+  .pains{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:760px){.pains{grid-template-columns:1fr}}
+  .pain{border:1px solid var(--line);border-radius:12px;padding:15px 16px;background:#fff;border-top:3px solid var(--accent)}
+  .pain .ph{font-family:"Newsreader",serif;font-size:17px;font-weight:600;line-height:1.15;margin-bottom:6px}
+  .pain .pp{font-size:13.5px;line-height:1.5;color:var(--muted)}
+  .pain .pr{font-size:13.5px;line-height:1.5;margin-top:9px;border-top:1px dashed var(--line);padding-top:9px}
+  .pain .pr b{color:var(--accent)}
+
+  /* ganchos de atualidade */
+  .gks{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  @media(max-width:720px){.gks{grid-template-columns:1fr}}
+  .gk{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;border-left:5px solid var(--gc)}
+  .gk .gkofull{grid-column:1/-1}
+  .gk .gktop{display:flex;align-items:center;gap:9px;margin-bottom:9px;flex-wrap:wrap}
+  .gk .gkby{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--gc);border-radius:6px;padding:3px 8px}
+  .gk .gkhot{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .gk h3{font-size:20px;margin:0 0 6px}
+  .gk p{font-size:14.5px;line-height:1.55;margin:0 0 9px}
+  .gk .gkline{font-family:"Newsreader",serif;font-style:italic;font-size:15px;line-height:1.4;color:#34302a;border-top:1px dashed var(--line);padding-top:9px}
+  .gk .gkwarn{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#8a5320;background:#f5e9d8;border-radius:7px;padding:7px 10px;margin-top:10px;line-height:1.45}
+
+  /* data insights */
+  .keys{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:11px 26px}
+  @media(max-width:640px){.keys{grid-template-columns:1fr}}
+  .keys li{font-size:14.5px;line-height:1.52;padding-left:22px;position:relative}
+  .keys li::before{content:"◆";position:absolute;left:0;top:2px;color:var(--c-prof);font-size:10px}
+  .keys li b{font-weight:600}
+  .keys .k-cult::before{color:var(--c-cult)} .keys .k-cons::before{color:var(--c-cons)} .keys .k-def::before{color:var(--c-def)}
+
+  @media print{
+    .nav{display:none}.hero,.foot{background:#fff;color:#000;border:none}
+    .hero .eyebrow,.hero-meta,.foot p{color:#444}.persona{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-brand">PELLIZZARI <b>40004</b> · personas</span>
+    <a class="cmp" href="#comparativo">Comparativo</a>
+    <a href="#p1"><span class="dot d1"></span><span>Professor</span></a>
+    <a href="#p2"><span class="dot d2"></span><span>Cultura</span></a>
+    <a href="#p3"><span class="dot d3"></span><span>Construtor</span></a>
+    <a href="#p4"><span class="dot d4"></span><span>Defensor</span></a>
+    <a class="cmp" href="#ganchos">Ganchos</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Dossiê de Comunicação · Guia de Personas</div>
+    <h1>Quatro vozes,<br>um <span class="u">professor<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 8 Q 50 2 100 7 T 198 6" fill="none" stroke="#EBD9A0" stroke-width="3" stroke-linecap="round"/></svg></span>.</h1>
+    <p class="lede">Como o Renato modula a mesma identidade — “O Professor” — em quatro personas, cada uma falando com um público, sem nunca trair a marca.</p>
+    <div class="hero-meta">
+      <span>Renato Pellizzari</span>
+      <span>Dep. Estadual · RJ · PSB</span>
+      <span>1º turno 04/10/2026</span>
+      <span>Documento de trabalho</span>
+    </div>
+    <div class="chalknote">da lousa pra timeline: um mesmo giz, quatro matérias</div>
+  </div>
+</header>
+
+<!-- INTRO + TREE -->
+<section class="intro">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Como ler este guia</span></div>
+    <h2 class="sec-title">Uma marca, quatro ramificações</h2>
+    <p class="sec-sub">As personas não são quatro candidatos diferentes — são quatro formas de o mesmo Renato falar. <b>O Professor</b> é o tronco: a voz-base de credibilidade que sustenta tudo. As outras três são ramos que esticam a mensagem para públicos e territórios que o tronco, sozinho, não alcança. Use a cor de cada persona para reconhecer qual voz está no ar em cada post.</p>
+
+    <div class="tree">
+      <div class="node trunk">
+        <div class="nlab">Tronco · voz-base</div>
+        <div class="nname">1 · O Professor-Gestor</div>
+        <div class="ndesc">Credibilidade e base-mãe. Educação + gestão pública. Tudo nasce daqui.</div>
+      </div>
+      <div class="stem"></div>
+      <div class="branchrow">
+        <div class="node b1">
+          <div class="nlab">Ramo · identidade</div>
+          <div class="nname">2 · Cultura</div>
+          <div class="ndesc">Diferenciação. Economia criativa, juventude, periferia.</div>
+        </div>
+        <div class="node b2">
+          <div class="nlab">Ramo · expansão</div>
+          <div class="nname">3 · Construtor</div>
+          <div class="ndesc">Abre o anel metropolitano. Jovem, trabalho, futuro.</div>
+        </div>
+        <div class="node b3">
+          <div class="nlab">Ramo · aprofundamento</div>
+          <div class="nname">4 · Defensor</div>
+          <div class="ndesc">Energiza a base. Direitos, justiça social, segurança.</div>
+        </div>
+      </div>
+      <div class="tree-note">Construtor e Defensor são os dois polos da decisão: expandir pro centro vs. aprofundar a base.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAJETÓRIA / VIABILIDADE -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Por que ele é competitivo</span></div>
+    <h2 class="sec-title">A base já existe — e cresce</h2>
+    <p class="sec-sub">Renato não parte do zero. Nunca se elegeu — foi suplente em 2020, 2022 e 2024 —, mas tem uma base eleitoral leal na capital e, hoje, um cargo de gestão de visibilidade na cidade. A comunicação deve transmitir essa solidez: não a de um estreante, mas a de quem já tem voto fiel e <b>entrega comprovada</b>, mirando a cadeira na ALERJ.</p>
+    <div class="traj">
+      <div class="tj">
+        <div class="ty">2020 · Vereador (capital)</div>
+        <div class="tn">7.400+</div>
+        <div class="tl">votos — o vereador mais votado do PSB-RJ.</div>
+      </div>
+      <div class="tj">
+        <div class="ty">2022 · Dep. Estadual</div>
+        <div class="tn">19.434</div>
+        <div class="tl">votos (suplente) — 13.704 na capital, ~70%.</div>
+      </div>
+      <div class="tj">
+        <div class="ty">2024 · Vereador (capital)</div>
+        <div class="tn">6.783</div>
+        <div class="tl">votos — base leal mantida; Tijuca firme em 1º.</div>
+      </div>
+      <div class="tj cur">
+        <div class="ty">2025 · Gestão</div>
+        <div class="tn">Planetário</div>
+        <div class="tl">Presidente da Fundação — gestor público em evidência.</div>
+      </div>
+    </div>
+    <p class="traj-note"><b>A leitura honesta dos números:</b> Renato ainda não se elegeu — foi suplente nas três disputas (2020, 2022 e 2024). Mas tem o que poucos estreantes têm: uma base leal de ~7 mil votos na capital, ancorada na Tijuca, e que, quando disputou o estado inteiro (2022), virou <b>19.434</b> — 77% deles na capital. A cadeira está em <b>somar a essa base fiel o anel metropolitano</b>, hoje quase virgem (Baixada 10,6%; São Gonçalo 393 votos). E a entrega que faltava ao currículo já veio pela gestão: os R$ 30 milhões captados (Lei de Incentivo) para a reforma do Planetário, ao lado do Paes. Meta do painel para 2026: <b>65.000 votos</b>. A mensagem não é "sou novo nisso" — é "já provei que entrego; agora falta a cadeira pra fazer em lei o que já faço na gestão".</p>
+
+    <div class="sec-head" style="margin-top:38px"><span class="eyebrow">O que os dados reais refinam</span></div>
+    <p class="sec-sub" style="margin-top:8px">Cruzando a votação real por bairro (TSE / Data.Rio, via o painel da campanha) com as quatro personas:</p>
+    <ul class="keys">
+      <li><b>Fortaleza (Professor):</b> a Grande Tijuca é o coração — Tijuca é o bairro nº 1 em toda eleição (8,6% em 2022; 12,2% em 2024), com Vila Isabel, Grajaú, Maracanã, Andaraí e o eixo Méier no entorno.</li>
+      <li class="k-cons"><b>A surpresa (Construtor):</b> a Zona Oeste popular já é base real — Campo Grande foi o 2º bairro em 2022; Bangu, o 2º em 2024 — somando o cinturão de Jacarepaguá (Taquara, Freguesia, Praça Seca). Aqui ele pisa em chão firme, não em aposta.</li>
+      <li class="k-cons"><b>A fronteira (Construtor):</b> o anel metropolitano é quase virgem — São Gonçalo 393, Niterói 452, Nova Iguaçu 602 em 2022. É onde há espaço pra crescer e onde o painel projeta os maiores ganhos de 2026.</li>
+      <li class="k-def"><b>Zona Sul + subúrbio (Defensor):</b> Botafogo, Laranjeiras e Flamengo (progressistas) ao lado de Penha, Ramos e do subúrbio do Méier sustentam a voz dos direitos.</li>
+      <li><b>Consistência:</b> os mesmos bairros se repetem entre 2022 e 2024 — não é voto de ocasião, é base leal, que dá pra construir em cima.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- COMPARATIVO -->
+<section id="comparativo">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Visão geral</span></div>
+    <h2 class="sec-title">Quadro comparativo</h2>
+    <p class="sec-sub">As quatro personas lado a lado. Para o detalhamento de cada uma — tom de voz, vocabulário, do's &amp; don'ts e exemplos no calendário — role até as seções coloridas abaixo.</p>
+
+    <div class="cmp-scroll">
+      <div class="cmp">
+        <!-- header row -->
+        <div class="corner"></div>
+        <div class="phead col-prof"><div class="pnum">01</div><div class="pname">O Professor-Gestor</div><div class="ptag">a autoridade que explica e entrega</div></div>
+        <div class="phead col-cult"><div class="pnum">02</div><div class="pname">O Fomentador da Cultura</div><div class="ptag">o animador da economia criativa</div></div>
+        <div class="phead col-cons"><div class="pnum">03</div><div class="pname">O Construtor de Oportunidades</div><div class="ptag">o otimista do futuro do Rio</div></div>
+        <div class="phead col-def"><div class="pnum">04</div><div class="pname">O Defensor de Direitos</div><div class="ptag">a voz de quem é deixado de lado</div></div>
+
+        <!-- Público -->
+        <div class="rl">Público</div>
+        <div class="cell">Base-mãe: professores, profissionais da educação, famílias da rede, estudantes. Eixo professoral da Zona Norte (Tijuca, Vila Isabel, Grajaú, Méier, Praça da Bandeira).</div>
+        <div class="cell">Artistas e produtores (pequenos, pessoa física), economia criativa, turismo, juventude periférica e cultura de rua (grafite, rap, dança, circo, cineclube).</div>
+        <div class="cell">Juventude e trabalhadores +40 em requalificação, pequenos empreendedores. Base real na Zona Oeste popular (Campo Grande, Bangu) + fronteira no anel metropolitano (Baixada, São Gonçalo, Niterói) — inclusive o menos ideológico.</div>
+        <div class="cell">Base progressista convicta; população preta e periferia; mulheres, juventude, LGBTQIA+, PcD, indígenas e quilombolas; famílias em vulnerabilidade (fome, violência).</div>
+
+        <!-- Promessa -->
+        <div class="rl">Promessa</div>
+        <div class="cell q">Quem conhece a sala de aula por dentro precisa ter voz nas decisões sobre educação.</div>
+        <div class="cell q">Cultura é direito básico — e é economia: emprego, renda e identidade, sem o sufoco da burocracia.</div>
+        <div class="cell q">O Rio pode voltar a oferecer futuro: emprego qualificado, tecnologia e oportunidade pra quem é daqui.</div>
+        <div class="cell q">Dignidade e direitos não se negociam. O mandato protege quem o Estado abandona.</div>
+
+        <!-- Tom -->
+        <div class="rl">Tom</div>
+        <div class="cell">Didático, sereno, propositivo — com lastro de gestor. Ele <i>ensina</i>: dado → causa → solução.</div>
+        <div class="cell">Vibrante, afetivo, identitário, orgulhoso do Rio. Número que impressiona + emoção.</div>
+        <div class="cell">Otimista, pragmático, mão na massa, virado pro amanhã. Menos doutrina, mais "resolver".</div>
+        <div class="cell">Firme, solidário, combativo quando preciso. Contraste com o problema, nunca com a pessoa.</div>
+
+        <!-- Pilares -->
+        <div class="rl">Pilares de conteúdo</div>
+        <div class="cell">Educação (40%) + trajetória/vida pessoal (15%) + gestão (Planetário).</div>
+        <div class="cell">História e cultura (20%) + viés econômico.</div>
+        <div class="cell">Problemas do RJ (25%) + ponte educação→tecnologia.</div>
+        <div class="cell">Problemas do RJ (25%) + direitos e segurança inteligente.</div>
+
+        <!-- Bordões -->
+        <div class="rl">Bordões</div>
+        <div class="cell q">"Antes de tudo, professor." · "A sala de aula na Assembleia."</div>
+        <div class="cell q">"Cultura na cesta básica." · "De cada R$1, R$13 voltam."</div>
+        <div class="cell q">"O Rio que dá futuro." · "Conhecimento vira emprego."</div>
+        <div class="cell q">"Direito não se pede, se garante." · "Escola é lugar de aula."</div>
+
+        <!-- Riscos -->
+        <div class="rl">Risco a vigiar</div>
+        <div class="cell risk">Pode soar corporativo e de nicho; sozinho, não expande para fora da educação.</div>
+        <div class="cell risk">Mobiliza menos voto bruto; sem o enquadramento econômico, soa elitista.</div>
+        <div class="cell risk">Terreno genérico e disputado; precisa se ancorar no diferencial "professor".</div>
+        <div class="cell risk">Polariza: quanto mais avança, mais difícil conversar com o centro do metrô.</div>
+      </div>
+    </div>
+    <div class="cmp-hint">→ arraste para o lado para ver as quatro colunas</div>
+  </div>
+</section>
+
+<!-- ============ PERSONA 1 · PROFESSOR ============ -->
+<article class="persona" id="p1" style="--accent:var(--c-prof);--soft:var(--c-prof-soft)">
+  <div class="wrap">
+    <div class="p-hero">
+      <div class="p-kicker"><span class="p-num col-prof">01</span><span class="p-role">Tronco · voz-base</span></div>
+      <h2 class="p-name col-prof">O Professor-Gestor</h2>
+      <div class="p-tag">a autoridade que explica — e entrega</div>
+
+      <div class="p-lead">
+        <div>
+          <div class="li-lab">Público-alvo</div>
+          <div class="li-val">Professores e profissionais da educação, famílias com filhos na rede pública, estudantes — e o eixo "professoral" da Zona Norte (Tijuca — o bairro nº 1 dele em toda eleição —, Vila Isabel, Grajaú, Maracanã, Andaraí, Méier e Praça da Bandeira). É a base-mãe da candidatura.</div>
+        </div>
+        <div>
+          <div class="li-lab">Promessa central</div>
+          <div class="li-val promise">"Quem conhece a sala de aula por dentro precisa ter voz nas decisões sobre educação." Vende competência e vivência — não promessa.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-prof)">A</span><h3>Guia de tom de voz</h3></div>
+      <p class="voice">Sereno, confiante e <b>didático</b>. O Professor não debate — ele ensina. A estrutura mental é sempre a mesma: <b>dado → causa → solução concreta</b>. Ele fala como quem está na frente da turma: abre com uma pergunta, dá um exemplo do cotidiano da escola e fecha com um encaminhamento. Usa a primeira pessoa e a vivência ("nos meus 20 anos de sala de aula", "todo professor sabe que…") como prova viva. Traduz o tecnês de gestão para a linguagem da mãe que leva o filho à escola. A autoridade vem da experiência, nunca da arrogância — ele corrige com a paciência de quem dá plantão de dúvidas.</p>
+      <p class="voice" style="margin-top:14px">Mas ele não fala só da escola. Como <b>Presidente da Fundação Planetário do Rio</b> (desde 2025) e gestor escolar, tem o lastro de quem administra de verdade: foi quem viabilizou os <b>R$ 30 milhões da maior reforma da história do Planetário</b>, via Lei de Incentivo à Cultura, ao lado de Eduardo Paes. Esse é o pulo do gato da persona — ele <b>explica como professor e entrega como gestor</b>. Quando o tema for "fazer acontecer", é o gestor que fala.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-prof)">B</span><h3>Vocabulário</h3></div>
+      <div class="twocol">
+        <div class="vbox good">
+          <h4><span class="mk">▸</span> Fala assim</h4>
+          <div class="chips">
+            <span class="chip">sala de aula</span><span class="chip">rede estadual</span><span class="chip">professor valorizado</span><span class="chip">piso do magistério</span><span class="chip">1/3 de planejamento</span><span class="chip">merenda</span><span class="chip">evasão</span><span class="chip">UERJ · UENF · FAETEC</span><span class="chip">plano de carreira</span><span class="chip">Planetário · ciência</span><span class="chip">gestão que entrega</span><span class="chip">"dá pra fazer já"</span><span class="chip">"na prática"</span>
+          </div>
+        </div>
+        <div class="vbox bad">
+          <h4><span class="mk">▸</span> Evita</h4>
+          <div class="chips">
+            <span class="chip">"ativos pedagógicos"</span><span class="chip">"stakeholders"</span><span class="chip">siglas sem explicar</span><span class="chip">"vou lutar por tudo"</span><span class="chip">tom professoral-arrogante</span><span class="chip">promessa vaga</span><span class="chip">jargão sindical fechado</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-prof)">C</span><h3>Do's &amp; Don'ts</h3></div>
+      <div class="twocol">
+        <ul class="dlist do">
+          <li>Ancorar todo post num dado real + uma solução objetiva do eixo educação.</li>
+          <li>Usar a trajetória como prova: 20 anos de sala, meio milhão de alunos, mais votado do PSB em 2020 — e a presidência do Planetário.</li>
+          <li>Mostrar entrega concreta de gestor (a reforma de R$ 30 mi do Planetário) quando o tema for "fazer acontecer", não só propor.</li>
+          <li>Transformar cada proposta em "1 problema + 1 solução" por peça.</li>
+          <li>Responder dúvidas nos comentários como quem corrige prova: com calma.</li>
+        </ul>
+        <ul class="dlist dont">
+          <li>Soar corporativo/sindical a ponto de afastar quem não é da educação.</li>
+          <li>Empilhar siglas e números sem traduzir o impacto na vida real.</li>
+          <li>Prometer o impossível — a credibilidade é o ativo, não queime.</li>
+          <li>Brigar nos comentários: o Professor mantém a compostura sempre.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-prof)">D</span><h3>Tipos de post</h3></div>
+      <div class="formats">
+        <div class="fmt"><span class="ft">Reel · 30–45s</span><div class="fd"><b>"Aula de 30 segundos":</b> pergunta-gancho → dado → 1 causa + 1 solução. O principal ativo de alcance.</div></div>
+        <div class="fmt"><span class="ft">Carrossel</span><div class="fd"><b>"Matéria da semana":</b> "3 coisas que dá pra fazer já pela escola estadual". Conteúdo que salva e compartilha.</div></div>
+        <div class="fmt"><span class="ft">Stories</span><div class="fd"><b>"Plantão de dúvidas":</b> enquete + responder seguidores como quem tira dúvida de aluno.</div></div>
+        <div class="fmt"><span class="ft">Live · quinzenal</span><div class="fd">Aprofundar um tema com convidado da educação; cortar os melhores trechos para Reels.</div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-prof)">E</span><h3>Exemplos no calendário editorial</h3></div>
+      <div class="cal">
+        <div class="cal-card">
+          <div class="cal-day"><div class="dd">SEG</div><div class="df">Reel · Educação</div></div>
+          <div class="cal-body"><div class="ctag">Pré-campanha · sem pedir voto</div><div class="ctxt">"Você sabe quanto o Rio perde quando um aluno larga a escola?" Renato na porta de uma escola estadual: dá o dado da evasão, aponta <b>1 causa</b> (transporte/merenda) e <b>1 solução</b> do eixo. CTA: "acompanha essa pauta no canal".</div></div>
+        </div>
+        <div class="cal-card">
+          <div class="cal-day"><div class="dd">TER</div><div class="df">Carrossel · Proposta</div></div>
+          <div class="cal-body"><div class="ctag">Conteúdo que salva</div><div class="ctxt">"<b>1/3 da carga horária pra planejar</b>: por que isso melhora a escola do seu filho" — 6 telas, do problema ao impacto concreto na sala de aula.</div></div>
+        </div>
+        <div class="cal-card">
+          <div class="cal-day"><div class="dd">QUI</div><div class="df">Reel-âncora</div></div>
+          <div class="cal-body"><div class="ctag">Fase Conversão (Set) <span class="phase">vote 40004</span></div><div class="ctxt">"Por que um professor precisa estar na ALERJ" — síntese da trajetória + pedido de voto explícito com o nº <b>40004</b>.</div></div>
+        </div>
+      </div>
+      <div class="marginnote">o Professor é o tronco — quando em dúvida, volte pra ele.</div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-prof)">F</span><h3>Bordões</h3></div>
+      <div class="bordoes">
+        <div class="bordao">"Antes de tudo, professor."</div>
+        <div class="bordao">"A sala de aula na Assembleia."</div>
+        <div class="bordao">"Professor pra explicar; gestor pra entregar."</div>
+        <div class="bordao">"Educação não é promessa — é o trabalho da minha vida."</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ PERSONA 2 · CULTURA ============ -->
+<article class="persona" id="p2" style="--accent:var(--c-cult);--soft:var(--c-cult-soft)">
+  <div class="wrap">
+    <div class="p-hero">
+      <div class="p-kicker"><span class="p-num col-cult">02</span><span class="p-role">Ramo · identidade &amp; diferenciação</span></div>
+      <h2 class="p-name col-cult">O Fomentador da Cultura</h2>
+      <div class="p-tag">o animador da economia criativa</div>
+
+      <div class="p-lead">
+        <div>
+          <div class="li-lab">Público-alvo</div>
+          <div class="li-val">Artistas e produtores culturais — sobretudo os pequenos, pessoa física — trabalhadores da economia criativa e do turismo, juventude periférica e movimentos de rua: grafite, batalha de rap, dança, circo, cineclube.</div>
+        </div>
+        <div>
+          <div class="li-lab">Promessa central</div>
+          <div class="li-val promise">Cultura é direito básico <i>e</i> é economia — gera emprego, renda e identidade. E o mandato tira o artista do sufoco da burocracia.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-cult)">A</span><h3>Guia de tom de voz</h3></div>
+      <p class="voice">Vibrante, afetivo e orgulhoso do Rio. Casa o <b>número que impressiona</b> (de cada R$1 investido, R$13 voltam aos cofres; 68 atividades impactadas) com <b>emoção e identidade</b> ("a gente não quer só comida"). Celebra a cena e dá palco aos artistas — cita coletivos, faz regram, mostra rosto e território. Fala <i>com</i> a classe artística, não <i>sobre</i> ela. E nunca esquece o enquadramento econômico: é o que impede o discurso de soar como "perfumaria".</p>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-cult)">B</span><h3>Vocabulário</h3></div>
+      <div class="twocol">
+        <div class="vbox good">
+          <h4><span class="mk">▸</span> Fala assim</h4>
+          <div class="chips">
+            <span class="chip">economia criativa</span><span class="chip">emprego e renda</span><span class="chip">edital desburocratizado</span><span class="chip">pessoa física (sem CNPJ/MEI)</span><span class="chip">prestação de contas simples</span><span class="chip">FUNARJ · INEPAC</span><span class="chip">fomento</span><span class="chip">equipamento cultural</span><span class="chip">lona cultural</span><span class="chip">roda de samba</span><span class="chip">"cultura na cesta básica"</span><span class="chip">"diversidade é riqueza"</span>
+          </div>
+        </div>
+        <div class="vbox bad">
+          <h4><span class="mk">▸</span> Evita</h4>
+          <div class="chips">
+            <span class="chip">cultura como "perfumaria"</span><span class="chip">falar só de "alta cultura"</span><span class="chip">tom institucional frio</span><span class="chip">esquecer o emprego/renda</span><span class="chip">postura de "patrono das artes"</span><span class="chip">ignorar a periferia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-cult)">C</span><h3>Do's &amp; Don'ts</h3></div>
+      <div class="twocol">
+        <ul class="dlist do">
+          <li>Amarrar cultura a emprego e renda em toda peça — é a chave que a torna popular.</li>
+          <li>Provar que não é discurso: ele já captou R$ 30 mi via Lei de Incentivo à Cultura (reforma do Planetário). Cultura que vira investimento, na prática.</li>
+          <li>Dar visibilidade a artistas reais do território (regram, entrevista, palco).</li>
+          <li>Explicar o mecanismo: edital para pessoa física, defesa em vídeo, prestação simplificada.</li>
+          <li>Usar a riqueza dos 92 municípios e a marca de professor de História.</li>
+        </ul>
+        <ul class="dlist dont">
+          <li>Soar elitista ou como "mecenas" distante da favela.</li>
+          <li>Prometer fomento sem mostrar como a desburocratização muda a vida de quem produz.</li>
+          <li>Tratar cultura como lazer supérfluo — é justamente o que ele combate.</li>
+          <li>Deixar a cultura de rua de fora (grafite, rap, circo, cineclube).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-cult)">D</span><h3>Tipos de post</h3></div>
+      <div class="formats">
+        <div class="fmt"><span class="ft">Reel</span><div class="fd"><b>"A cultura que dá emprego":</b> dado econômico + o rosto de um artista local que vive disso.</div></div>
+        <div class="fmt"><span class="ft">Carrossel</span><div class="fd"><b>"Como o edital vai mudar":</b> passo a passo da desburocratização — PF sem CNPJ, defesa em vídeo, prestação simples.</div></div>
+        <div class="fmt"><span class="ft">Stories</span><div class="fd"><b>"Cena fluminense":</b> regram de coletivos, batalhas de rap, grafite e circo. Dar palco gera reciprocidade.</div></div>
+        <div class="fmt"><span class="ft">Live</span><div class="fd">Conversa com produtor ou artista convidado sobre como viver de cultura no Rio.</div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-cult)">E</span><h3>Exemplos no calendário editorial</h3></div>
+      <div class="cal">
+        <div class="cal-card">
+          <div class="cal-day"><div class="dd">QUI</div><div class="df">Stories · Cultura</div></div>
+          <div class="cal-body"><div class="ctag">Pilar história e cultura (20%)</div><div class="ctxt">"Você sabia que…?" — curiosidade da cultura fluminense contada pelo professor de História, emendando em "<b>cultura também é trabalho</b>".</div></div>
+        </div>
+        <div class="cal-card">
+          <div class="cal-day"><div class="dd">SÁB</div><div class="df">Carrossel/Reel leve</div></div>
+          <div class="cal-body"><div class="ctag">Gancho sazonal · festa junina</div><div class="ctxt">Origem das festas juninas no Rio (marca de professor) → ponte para "<b>cada arraiá move a economia do bairro</b>": comida, música, artesão.</div></div>
+        </div>
+        <div class="cal-card">
+          <div class="cal-day"><div class="dd">TER</div><div class="df">Carrossel · Proposta</div></div>
+          <div class="cal-body"><div class="ctag">Fase Lançamento (Ago)</div><div class="ctxt">"<b>Editais sem burocracia</b>: o que muda pra quem faz arte na comunidade" — série "Cultura é trabalho" com 3 artistas de 3 territórios.</div></div>
+        </div>
+      </div>
+      <div class="marginnote">sem o "emprego e renda", vira perfumaria — não esquece o número.</div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-cult)">F</span><h3>Bordões</h3></div>
+      <div class="bordoes">
+        <div class="bordao">"Cultura na cesta básica."</div>
+        <div class="bordao">"De cada R$1 em cultura, R$13 voltam."</div>
+        <div class="bordao">"A cultura que dá emprego."</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ PERSONA 3 · CONSTRUTOR ============ -->
+<article class="persona" id="p3" style="--accent:var(--c-cons);--soft:var(--c-cons-soft)">
+  <div class="wrap">
+    <div class="p-hero">
+      <div class="p-kicker"><span class="p-num col-cons">03</span><span class="p-role">Ramo · expansão (Frente B)</span></div>
+      <h2 class="p-name col-cons">O Construtor de Oportunidades</h2>
+      <div class="p-tag">o otimista do futuro do Rio</div>
+
+      <div class="p-lead">
+        <div>
+          <div class="li-lab">Público-alvo</div>
+          <div class="li-val">Juventude em busca de trabalho e formação, trabalhadores em requalificação (sobretudo acima dos 40) e pequenos empreendedores. Territorialmente, ele <b>já é forte na Zona Oeste popular</b> (Campo Grande, Bangu, Realengo, Santa Cruz) e no cinturão de Jacarepaguá (Taquara, Freguesia, Praça Seca) — e tem como fronteira o anel metropolitano (Baixada, São Gonçalo, Niterói), incluindo o eleitor menos ideológico.</div>
+        </div>
+        <div>
+          <div class="li-lab">Promessa central</div>
+          <div class="li-val promise">O Rio pode voltar a oferecer futuro: emprego qualificado, tecnologia e oportunidade pra quem é daqui.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-cons)">A</span><h3>Guia de tom de voz</h3></div>
+      <p class="voice">Otimista, pragmático, "mão na massa" e virado pro amanhã. Menos doutrinário que as outras vozes, mais <b>"resolver e abrir portas"</b>. Fala de futuro <b>concreto</b>, não de utopia: tecnologia vira emprego de verdade, formação vira renda. É a persona da Frente B do plano — a que sai do casulo educação/cultura e conversa com o jovem do metrô. Mas se ancora sempre no diferencial do Renato (o professor), senão vira promessa genérica como a de qualquer candidato.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-cons)">B</span><h3>Vocabulário</h3></div>
+      <div class="twocol">
+        <div class="vbox good">
+          <h4><span class="mk">▸</span> Fala assim</h4>
+          <div class="chips">
+            <span class="chip">oportunidade</span><span class="chip">futuro</span><span class="chip">emprego qualificado</span><span class="chip">primeiro emprego</span><span class="chip">requalificação (+40)</span><span class="chip">Games · Robótica</span><span class="chip">IoT · Big Data</span><span class="chip">startup</span><span class="chip">polo tecnológico</span><span class="chip">banda larga · Wi-Fi</span><span class="chip">"conhecimento vira emprego"</span>
+          </div>
+        </div>
+        <div class="vbox bad">
+          <h4><span class="mk">▸</span> Evita</h4>
+          <div class="chips">
+            <span class="chip">jargão militante</span><span class="chip">pessimismo</span><span class="chip">promessa genérica</span><span class="chip">"tecnês" que afasta o leigo</span><span class="chip">abstração sem emprego concreto</span><span class="chip">tom tecnocrata</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-cons)">C</span><h3>Do's &amp; Don'ts</h3></div>
+      <div class="twocol">
+        <ul class="dlist do">
+          <li>Conectar sempre futuro ↔ educação — é o que diferencia o Renato dos demais.</li>
+          <li>Falar de tecnologia como oportunidade ("seu filho pode trabalhar com games").</li>
+          <li>Usar as visitas ao metrô como conteúdo regionalizado (Baixada, SG, Niterói).</li>
+          <li>Acionar a credencial de gestor eficiente, sem desperdício.</li>
+        </ul>
+        <ul class="dlist dont">
+          <li>Virar promessa vazia — sempre amarrar no professor/educação.</li>
+          <li>Soar tecnocrata ou distante do dia a dia de quem busca emprego.</li>
+          <li>Falar de tecnologia no abstrato; o público do metrô quer renda concreta.</li>
+          <li>Importar o tom de causa do Defensor para esse público mais de centro.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-cons)">D</span><h3>Tipos de post</h3></div>
+      <div class="formats">
+        <div class="fmt"><span class="ft">Reel</span><div class="fd"><b>"O trabalho que vem aí":</b> Renato numa escola técnica/polo falando de games e robótica como emprego real.</div></div>
+        <div class="fmt"><span class="ft">Carrossel</span><div class="fd"><b>"Do game ao salário":</b> como a formação técnica vira renda — caminho concreto, passo a passo.</div></div>
+        <div class="fmt"><span class="ft">Reel regional</span><div class="fd">Cortes das visitas ao metrô: o problema da cidade + a oportunidade que falta. Conteúdo da Frente B.</div></div>
+        <div class="fmt"><span class="ft">Stories · enquete</span><div class="fd">"Qual o maior problema da sua cidade?" — transporte / saúde / emprego, para gerar pauta regionalizada.</div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-cons)">E</span><h3>As 3 dores da juventude que ele atende</h3></div>
+      <div class="pains">
+        <div class="pain">
+          <div class="ph">O paradoxo da experiência</div>
+          <div class="pp">Toda vaga pede a experiência que o primeiro emprego não deixa ter. O jovem se forma e trava na porta do mercado.</div>
+          <div class="pr"><b>Linha do Renato:</b> estágio estadual socialmente referenciado + ponte com o setor de tecnologia e economia criativa pra absorver quem está começando.</div>
+        </div>
+        <div class="pain">
+          <div class="ph">Trabalhar ou estudar?</div>
+          <div class="pp">A faculdade vira luxo quando transporte, comida e material pesam mais que a renda que precisa entrar em casa hoje.</div>
+          <div class="pr"><b>Linha do Renato:</b> permanência estudantil de verdade — passe livre universitário, restaurante universitário, bolsas (Faperj). "Acesso sem permanência é porta que abre e fecha na cara do jovem."</div>
+        </div>
+        <div class="pain">
+          <div class="ph">O trabalho-fantasma</div>
+          <div class="pp">A única renda à vista é o app — entrega, corrida — sem direito, férias ou segurança. O medo de estudar anos e acabar sem nada.</div>
+          <div class="pr"><b>Linha do Renato:</b> polos de inovação e qualificação no estado (programação, design, economia verde) pra tirar o jovem da precarização e abrir profissões com autonomia.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-cons)">F</span><h3>Exemplos no calendário editorial</h3></div>
+      <div class="cal">
+        <div class="cal-card">
+          <div class="cal-day"><div class="dd">QUA</div><div class="df">Reel · Problemas do RJ</div></div>
+          <div class="cal-body"><div class="ctag">Conteúdo regionalizado · Frente B</div><div class="ctxt">Em São Gonçalo ou Caxias: "Esse problema tem solução." Mostra a falta de oportunidade pro jovem + proposta objetiva (<b>polo técnico, requalificação +40</b>).</div></div>
+        </div>
+        <div class="cal-card">
+          <div class="cal-day"><div class="dd">SEG</div><div class="df">Reel · Educação</div></div>
+          <div class="cal-body"><div class="ctag">Ponte educação → futuro</div><div class="ctxt">"<b>Games, robótica, IoT</b>: a escola que prepara pro emprego que já existe." Aqui o Construtor encosta no Professor.</div></div>
+        </div>
+        <div class="cal-card">
+          <div class="cal-day"><div class="dd">SET</div><div class="df">Reel · pedido de voto</div></div>
+          <div class="cal-body"><div class="ctag">Fase Conversão <span class="phase">vote 40004</span></div><div class="ctxt">"<b>O Rio que dá futuro</b> — 40004" — leva o jovem do metrô da audiência à urna, com a carona do "time do Paes" — que, agora candidato do PSD ao governo, lidera a corrida e puxa capital + metrô.</div></div>
+        </div>
+      </div>
+      <div class="marginnote">é o polo da expansão: vai pro centro e pro metrô.</div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-cons)">G</span><h3>Bordões</h3></div>
+      <div class="bordoes">
+        <div class="bordao">"O Rio que dá futuro."</div>
+        <div class="bordao">"Conhecimento vira emprego."</div>
+        <div class="bordao">"Do game à robótica: o trabalho que vem aí."</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ============ PERSONA 4 · DEFENSOR ============ -->
+<article class="persona" id="p4" style="--accent:var(--c-def);--soft:var(--c-def-soft)">
+  <div class="wrap">
+    <div class="p-hero">
+      <div class="p-kicker"><span class="p-num col-def">04</span><span class="p-role">Ramo · aprofundamento da base</span></div>
+      <h2 class="p-name col-def">O Defensor de Direitos</h2>
+      <div class="p-tag">a voz de quem é deixado de lado</div>
+
+      <div class="p-lead">
+        <div>
+          <div class="li-lab">Público-alvo</div>
+          <div class="li-val">O eleitorado progressista convicto e os grupos sub-representados: população preta e moradores de periferia, mulheres, juventude, LGBTQIA+, pessoas com deficiência, indígenas e quilombolas. Também as famílias em vulnerabilidade atingidas pela fome e pela violência. Ancora o campo (a geografia do Freixo). Na capital, conversa tanto com a Zona Sul progressista (Botafogo, Laranjeiras, Flamengo) quanto com o subúrbio popular (Penha, Ramos, Méier).</div>
+        </div>
+        <div>
+          <div class="li-lab">Promessa central</div>
+          <div class="li-val promise">Dignidade e direitos não se negociam. O mandato existe para proteger quem o Estado costuma abandonar e enfrentar a desigualdade de frente.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-def)">A</span><h3>Guia de tom de voz</h3></div>
+      <p class="voice">Firme, solidário e <b>combativo quando preciso</b>. Diferente do Professor (que explica) e do Construtor (que abre portas), aqui o registro é o da <b>defesa e do enfrentamento</b>: nomeia o problema com clareza e se posiciona sem meio-termo. Mas segue a regra de ouro do plano — <b>o contraste é com o problema, não com a pessoa</b>. É indignação com causa, nunca ódio. E nunca para na denúncia: todo enfrentamento vem seguido de uma proposta concreta.</p>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-def)">B</span><h3>Vocabulário</h3></div>
+      <div class="twocol">
+        <div class="vbox good">
+          <h4><span class="mk">▸</span> Fala assim</h4>
+          <div class="chips">
+            <span class="chip">direito · dignidade</span><span class="chip">justiça · igualdade</span><span class="chip">periferia</span><span class="chip">morro e asfalto</span><span class="chip">população preta</span><span class="chip">mulheres</span><span class="chip">LGBTQIA+</span><span class="chip">acessibilidade</span><span class="chip">fome · renda básica</span><span class="chip">violência de gênero</span><span class="chip">antirracista</span><span class="chip">"escola é lugar de aula"</span>
+          </div>
+        </div>
+        <div class="vbox bad">
+          <h4><span class="mk">▸</span> Evita</h4>
+          <div class="chips">
+            <span class="chip">ataque pessoal</span><span class="chip">discurso de ódio</span><span class="chip">vitimismo sem proposta</span><span class="chip">jargão acadêmico</span><span class="chip">polarização gratuita</span><span class="chip">bandeira identitária vazia</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-def)">C</span><h3>Do's &amp; Don'ts</h3></div>
+      <div class="twocol">
+        <ul class="dlist do">
+          <li>Sempre problema → proposta. Nunca só a denúncia, sempre o encaminhamento.</li>
+          <li>Sustentar com dado real (2,8 mi passando fome no RJ; Lei 11.645/08; câmeras na PM).</li>
+          <li>Dar voz a quem é afetado — firmeza com empatia.</li>
+          <li>Dosar por território: forte na base e na capital, contido no centro do metrô.</li>
+        </ul>
+        <ul class="dlist dont">
+          <li>Transformar o contraste em ataque pessoal.</li>
+          <li>Ficar só na denúncia sem oferecer solução tangível.</li>
+          <li>Usar pauta identitária como slogan vazio, sem proposta por trás.</li>
+          <li>Esquecer que cada avanço aqui polariza — calibrar a dose.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-def)">D</span><h3>Tipos de post</h3></div>
+      <div class="formats">
+        <div class="fmt"><span class="ft">Reel</span><div class="fd"><b>"Isso não pode ser normal":</b> o problema (fome, operação em horário escolar) + a proposta concreta.</div></div>
+        <div class="fmt"><span class="ft">Carrossel</span><div class="fd"><b>"O que diz a lei":</b> ex. a Lei 11.645/08 (história afro e indígena obrigatória), explicada com didatismo — onde Professor e Defensor se encontram.</div></div>
+        <div class="fmt"><span class="ft">Stories</span><div class="fd">Conteúdo de causa + regram de movimentos sociais e coletivos.</div></div>
+        <div class="fmt"><span class="ft">Live</span><div class="fd">Conversa de causa com convidado: educação antirracista, direitos da mulher, segurança inteligente.</div></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-def)">E</span><h3>Exemplos no calendário editorial</h3></div>
+      <div class="cal">
+        <div class="cal-card">
+          <div class="cal-day"><div class="dd">QUA</div><div class="df">Reel · Problemas do RJ</div></div>
+          <div class="cal-body"><div class="ctag">Problema → proposta</div><div class="ctxt">"<b>Escola é lugar de aula, não de operação</b>" — defende a segurança inteligente que barra operação policial em horário escolar; fecha com proposta (câmeras na PM, planos regionais).</div></div>
+        </div>
+        <div class="cal-card">
+          <div class="cal-day"><div class="dd">QUI</div><div class="df">Stories · História/Cultura</div></div>
+          <div class="cal-body"><div class="ctag">Ponte com o Professor</div><div class="ctxt">"Por que a <b>história afro-brasileira</b> é obrigatória na escola (Lei 11.645/08)" — causa ensinada com o didatismo do professor.</div></div>
+        </div>
+        <div class="cal-card">
+          <div class="cal-day"><div class="dd">JUN</div><div class="df">Série de causa</div></div>
+          <div class="cal-body"><div class="ctag">Fase Pré-campanha · sem pedir voto</div><div class="ctxt">"<b>Ninguém passa fome num estado rico</b>" — série com o dado das 2,8 milhões de pessoas, defendendo renda básica. Causa, não voto.</div></div>
+        </div>
+      </div>
+      <div class="marginnote">no anel de centro, dose baixa: ali quem fala é o Construtor.</div>
+    </div>
+
+    <div class="block">
+      <div class="block-lab"><span class="bl-no" style="background:var(--c-def)">F</span><h3>Bordões</h3></div>
+      <div class="bordoes">
+        <div class="bordao">"Direito não se pede, se garante."</div>
+        <div class="bordao">"Ninguém passa fome num estado rico."</div>
+        <div class="bordao">"Escola é lugar de aula, não de operação."</div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- GANCHOS DE ATUALIDADE -->
+<section id="ganchos" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Para começar a postar</span></div>
+    <h2 class="sec-title">Ganchos de atualidade</h2>
+    <p class="sec-sub">Temas quentes do debate público que a campanha pode surfar agora — cada um conduzido pela persona que melhor o carrega (a cor indica qual voz lidera). A pauta do momento entra como porta de entrada; o diferencial do Renato entra como resposta.</p>
+
+    <div class="gks">
+      <div class="gk" style="--gc:var(--c-prof)">
+        <div class="gktop"><span class="gkby">Professor-Gestor</span><span class="gkhot">↗ verão sem fim · ondas de calor</span></div>
+        <h3>Calor extremo nas escolas</h3>
+        <p>O Rio fervendo vira pauta de desigualdade e de infraestrutura. Aqui o <b>gestor</b> brilha: traz solução técnica — climatização, o Selo de Qualidade das escolas, plano de adaptação climática para os espaços públicos.</p>
+        <div class="gkline">"Estudar e trabalhar em 40°C sem climatização não é desconforto: é sabotar o aprendizado."</div>
+        <div class="gkwarn">⚠ Pauta de pico no verão (dez–mar). Em pleno inverno carioca, usar agora pelo ângulo de planejamento/orçamento da climatização — e guardar a versão "sala a 40°C" para a próxima onda de calor.</div>
+      </div>
+
+      <div class="gk" style="--gc:var(--c-prof)">
+        <div class="gktop"><span class="gkby">Professor-Gestor</span><span class="gkhot">↗ pós-pandemia · saúde mental</span></div>
+        <h3>Saúde emocional na escola</h3>
+        <p>Burnout de professor e ansiedade de aluno estão no centro do debate educacional. Tema humano, de altíssimo engajamento orgânico, e que já está nas propostas do mandato (suporte psicológico nas escolas).</p>
+        <div class="gkline">"Não dá pra cobrar nota de quem está adoecendo — nem do aluno, nem do professor."</div>
+      </div>
+
+      <div class="gk" style="--gc:var(--c-cons)">
+        <div class="gktop"><span class="gkby">Construtor</span><span class="gkhot">↗ fim da escala 6x1</span></div>
+        <h3>O tempo do jovem pra estudar</h3>
+        <p>O fim da escala 6x1 — recém-aprovado na Câmara (461×19) e agora no Senado — está no auge do debate. O Renato entra pelo viés do <b>futuro da juventude</b>: quem mais sofre é o jovem de periferia que trabalha o dia todo e tenta estudar à noite.</p>
+        <div class="gkline">"Como o jovem se qualifica pro futuro se passa seis dias exausto e só sobra o domingo?"</div>
+        <div class="gkwarn">⚠ Enquadrar como <b>posicionamento</b>, não como entrega: 6x1 é pauta federal/trabalhista. O deputado estadual apoia o debate pelo ângulo do tempo de estudo — não promete "aprovar a lei".</div>
+      </div>
+
+      <div class="gk" style="--gc:var(--c-def)">
+        <div class="gktop"><span class="gkby">Defensor</span><span class="gkhot">↗ Copa do Mundo 2026</span></div>
+        <h3>Copa 2026 e o esporte de base</h3>
+        <p>Com o engajamento esportivo no auge, o futebol vira metáfora de inclusão. Visitas a projetos sociais de futebol nas comunidades durante os jogos — esporte de base como prevenção social e turno integral.</p>
+        <div class="gkline">"A gente vibra com a Seleção, mas o futuro se molda nos campos de terra batida do Rio."</div>
+      </div>
+
+      <div class="gk gkofull" style="--gc:var(--c-cult)">
+        <div class="gktop"><span class="gkby">Cultura</span><span class="gkhot">↗ pertencimento · orgulho local</span></div>
+        <h3>As histórias dos bairros do Rio</h3>
+        <p>O professor de História conta a história invisibilizada dos bairros suburbanos e periféricos — ligando isso à necessidade de editais de cultura locais para rodas de samba, lonas e centros de memória. Atrai a classe cultural e gera orgulho de quem é do bairro. É o gancho que melhor mostra o "Rio que não é só a Zona Sul".</p>
+        <div class="gkline">"O Rio não é só a Zona Sul — cada bairro tem uma história que merece palco (e edital)."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="eyebrow" style="color:#9FC4B4">A decisão estratégica</div>
+    <h2>Quatro vozes, um só Professor-Gestor.</h2>
+    <p>O Professor segura a base e a Cultura dá identidade — essas duas são quase sempre seguras. A tensão real está entre as outras duas: elas são os dois polos de uma mesma escolha. Mais Construtor = crescer pra fora, em direção ao centro e ao metrô. Mais Defensor = aprofundar e energizar a base. A campanha não precisa escolher uma só — precisa <b>dosar por território e por fase</b>.</p>
+
+    <div class="tension">
+      <div class="tcard t-cons">
+        <div class="th">▸ Mais Construtor</div>
+        <p>Expandir para o anel metropolitano e o eleitor de centro. Topo do funil, Frente B.</p>
+      </div>
+      <div class="tvs">— ou —</div>
+      <div class="tcard t-def">
+        <div class="th">Mais Defensor ◂</div>
+        <p>Aprofundar a base progressista e a capital. Engajamento e voto convicto.</p>
+      </div>
+    </div>
+
+    <div class="foot-tag">Guia de personas · Renato Pellizzari 40004 · construído a partir dos eixos (Educação, Cultura, Outros Eixos), do panfleto, dos 40 motivos e do Plano de Comunicação, com ganchos do comitê, dados eleitorais reais (TSE/Data.Rio, via o painel da campanha) e registros públicos (presidência da Fundação Planetário) · documento de trabalho da campanha</div>
+  </div>
+</footer>
+
+<script>
+  // active nav highlight (reduced-motion safe, no storage)
+  (function(){
+    var ids=["comparativo","p1","p2","p3","p4","ganchos"];
+    var links={};
+    document.querySelectorAll(".nav a").forEach(function(a){
+      var h=a.getAttribute("href").slice(1); links[h]=a;
+    });
+    if(!("IntersectionObserver" in window))return;
+    var obs=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          Object.values(links).forEach(function(l){l.classList.remove("on")});
+          var l=links[e.target.id]; if(l)l.classList.add("on");
+        }
+      });
+    },{rootMargin:"-45% 0px -50% 0px"});
+    ids.forEach(function(id){var el=document.getElementById(id); if(el)obs.observe(el)});
+  })();
+</script>
+</body>
+</html>

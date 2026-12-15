@@ -1,0 +1,254 @@
+/* =============================================================================
+   DESIGN SYSTEM · PRÉ-CAMPANHA PELLIZZARI
+   Fonte da verdade — tokens de marca para sites e landing pages.
+
+   Uso (Tailwind v4):
+     @import "tailwindcss";
+     @import "./pellizzari-tokens.css";
+   → habilita utilitários como  bg-laranja  text-marrom  border-creme-deep
+     bg-amarelo  bg-laranja-600  text-marrom/70  rounded-pill  shadow-sticker
+
+   Uso (CSS puro, sem Tailwind):
+     as variáveis --pz-* ficam disponíveis em :root e podem ser usadas
+     diretamente:  color: var(--pz-marrom);  background: var(--pz-creme);
+
+   Identidade oficial:
+     laranja #FF6B2D · marrom #4C241A · amarelo #FAC730 · creme #F8E8C5
+   ========================================================================== */
+
+:root {
+  /* ---- Cores núcleo da marca ------------------------------------------- */
+  --pz-laranja: #ff6b2d;   /* primária — energia, CTAs, destaque de ação   */
+  --pz-marrom:  #4c241a;   /* tinta — texto, fundos escuros, contraste     */
+  --pz-amarelo: #fac730;   /* secundária — realces, sol, selos             */
+  --pz-creme:   #f8e8c5;   /* papel — fundo padrão das páginas             */
+
+  /* ---- Escala LARANJA (primária) -------------------------------------- */
+  --pz-laranja-50:  #fff2ea;
+  --pz-laranja-100: #ffe1d0;
+  --pz-laranja-200: #ffc3a1;
+  --pz-laranja-300: #ff9f6b;
+  --pz-laranja-400: #ff854a;
+  --pz-laranja-500: #ff6b2d; /* base */
+  --pz-laranja-600: #f0561a; /* hover */
+  --pz-laranja-700: #c6430f; /* pressed / texto sobre creme */
+  --pz-laranja-800: #9c360e;
+  --pz-laranja-900: #7a2d10;
+
+  /* ---- Escala AMARELO (secundária) ------------------------------------ */
+  --pz-amarelo-50:  #fef8e4;
+  --pz-amarelo-100: #fdefbe;
+  --pz-amarelo-200: #fce185;
+  --pz-amarelo-300: #fbd558;
+  --pz-amarelo-400: #fac730; /* base */
+  --pz-amarelo-500: #edb417;
+  --pz-amarelo-600: #ce9810; /* texto amarelo legível sobre creme */
+  --pz-amarelo-700: #a5790f;
+  --pz-amarelo-800: #7e5d10;
+  --pz-amarelo-900: #684c12;
+
+  /* ---- Escala MARROM (tinta / neutro escuro) -------------------------- */
+  --pz-marrom-50:  #f6ede9;
+  --pz-marrom-100: #e9d5cc;
+  --pz-marrom-200: #d0aa99;
+  --pz-marrom-300: #b37e67;
+  --pz-marrom-400: #8a503b;
+  --pz-marrom-500: #6b3626;
+  --pz-marrom-600: #5a2c1f;
+  --pz-marrom-700: #4c241a; /* base — tinta */
+  --pz-marrom-800: #3b1b13;
+  --pz-marrom-900: #2a130d; /* quase-preto quente */
+
+  /* ---- Escala CREME (papel / neutros claros) -------------------------- */
+  --pz-creme-100: #fffdf7; /* superfície elevada mais clara */
+  --pz-creme-200: #fcf3dd; /* cartão sobre creme */
+  --pz-creme-300: #f8e8c5; /* base — fundo de página */
+  --pz-creme-400: #f0dbb0; /* creme fundo alternado */
+  --pz-creme-500: #e7d4a8; /* linha / borda sobre creme */
+  --pz-creme-600: #d8c08a; /* borda mais forte */
+
+  /* ---- Cores semânticas (separadas do acento de marca) --------------- */
+  --pz-sucesso: #2f8f57;
+  --pz-sucesso-bg: #e4f2e8;
+  --pz-atencao: #e08a1e;   /* âmbar distinto do amarelo de marca */
+  --pz-atencao-bg: #fdeecf;
+  --pz-erro: #c6402b;      /* vermelho quente, harmoniza com laranja */
+  --pz-erro-bg: #fae1db;
+  --pz-info: #5a2c1f;      /* marrom para avisos neutros */
+  --pz-info-bg: #f0dbb0;
+
+  /* ---- Tokens semânticos de superfície/texto (tema claro) ------------ */
+  --pz-bg:            var(--pz-creme-300); /* fundo da página              */
+  --pz-bg-alt:        var(--pz-creme-400); /* seção alternada              */
+  --pz-surface:       var(--pz-creme-100); /* cartão / superfície elevada  */
+  --pz-surface-2:     var(--pz-creme-200); /* cartão secundário            */
+  --pz-text:          var(--pz-marrom-700);/* texto principal              */
+  --pz-text-muted:    var(--pz-marrom-500);/* texto secundário             */
+  --pz-text-subtle:   var(--pz-marrom-400);/* legendas, metadados          */
+  --pz-text-on-dark:  var(--pz-creme-300); /* texto sobre marrom/laranja   */
+  --pz-line:          var(--pz-creme-500); /* bordas / divisores           */
+  --pz-line-strong:   var(--pz-creme-600);
+  --pz-accent:        var(--pz-laranja-500);
+  --pz-accent-strong: var(--pz-laranja-700);
+  --pz-focus:         var(--pz-laranja-500);
+
+  /* ---- Tipografia ----------------------------------------------------- */
+  /* Fontes oficiais auto-hospedadas (woff2 subset PT-BR) — declaradas em
+     design-system/fonts.css (importe-o ANTES deste arquivo). Fallbacks livres
+     mantidos por segurança. Intro Rust/Aileron: licença livre. TT Backwards
+     Script: arquivos TRIAL — licenciar antes de publicar. Ver README.         */
+  --pz-font-display: "Intro Rust", "Fredoka", "Baloo 2", ui-rounded,
+                     "Segoe UI", system-ui, sans-serif;
+  --pz-font-body:    "Aileron", "Mulish", system-ui, -apple-system,
+                     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --pz-font-script:  "TT Backwards Script", "Pacifico", "Brush Script MT", cursive;
+  --pz-font-display-ui: "Intro Head", var(--pz-font-display); /* alt. leve p/ títulos menores */
+
+  /* Escala tipográfica (modular ~1.22, base 16px) */
+  --pz-text-eyebrow: 0.75rem;   /* rótulos maiúsculos              */
+  --pz-text-xs:   0.75rem;
+  --pz-text-sm:   0.875rem;
+  --pz-text-base: 1rem;
+  --pz-text-lead: 1.25rem;      /* subtítulo / intro               */
+  --pz-text-h3:   1.375rem;
+  --pz-text-h2:   1.75rem;
+  --pz-text-h1:   2.25rem;
+  --pz-display-lg: 2.75rem;
+  --pz-display-xl: 3.5rem;
+  --pz-display-2xl: 4.5rem;     /* hero de landing page            */
+
+  --pz-leading-tight: 1.05;     /* títulos display                 */
+  --pz-leading-snug: 1.2;       /* headings                        */
+  --pz-leading-normal: 1.6;     /* corpo                           */
+  --pz-tracking-eyebrow: 0.12em;
+  --pz-tracking-display: -0.01em;
+  --pz-weight-display: 800;
+  --pz-weight-body: 400;
+  --pz-weight-bold: 700;
+
+  /* ---- Raio (marca arredondada / chunky) ------------------------------ */
+  --pz-radius-sm: 8px;
+  --pz-radius-md: 12px;
+  --pz-radius-lg: 18px;
+  --pz-radius-xl: 28px;
+  --pz-radius-pill: 999px;
+
+  /* ---- Sombras (quentes + "sticker" de cartaz) ----------------------- */
+  --pz-shadow-sm: 0 1px 2px rgba(74, 36, 26, 0.08);
+  --pz-shadow-md: 0 6px 18px rgba(74, 36, 26, 0.12);
+  --pz-shadow-lg: 0 18px 44px rgba(74, 36, 26, 0.16);
+  --pz-shadow-sticker: 4px 4px 0 var(--pz-marrom-700); /* deslocamento sólido */
+  --pz-shadow-sticker-amarelo: 4px 4px 0 var(--pz-amarelo-400);
+
+  /* ---- Espaçamento / layout ------------------------------------------ */
+  --pz-container: 1200px;       /* largura máx. de conteúdo            */
+  --pz-container-narrow: 760px; /* coluna de leitura (~65 caracteres)  */
+  --pz-gutter: clamp(1rem, 4vw, 2.5rem);
+  --pz-section-y: clamp(3rem, 8vw, 6rem);
+
+  --pz-focus-ring: 3px solid var(--pz-focus);
+  --pz-focus-offset: 2px;
+}
+
+/* =============================================================================
+   TEMA ESCURO — fundo marrom, texto creme, laranja permanece o acento.
+   Mantém o mundo visual da marca (não é uma simples inversão).
+   Ativação: prefers-color-scheme  OU  [data-theme="dark"] no <html>.
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --pz-bg:          var(--pz-marrom-900);
+    --pz-bg-alt:      var(--pz-marrom-800);
+    --pz-surface:     var(--pz-marrom-800);
+    --pz-surface-2:   var(--pz-marrom-700);
+    --pz-text:        var(--pz-creme-300);
+    --pz-text-muted:  #cbb08f;
+    --pz-text-subtle: #a98d70;
+    --pz-text-on-dark: var(--pz-creme-300);
+    --pz-line:        #5a3a2c;
+    --pz-line-strong: #6e4838;
+    --pz-accent:      var(--pz-laranja-500);
+    --pz-accent-strong: var(--pz-laranja-400);
+    --pz-focus:       var(--pz-laranja-400);
+  }
+}
+:root[data-theme="dark"] {
+  --pz-bg:          var(--pz-marrom-900);
+  --pz-bg-alt:      var(--pz-marrom-800);
+  --pz-surface:     var(--pz-marrom-800);
+  --pz-surface-2:   var(--pz-marrom-700);
+  --pz-text:        var(--pz-creme-300);
+  --pz-text-muted:  #cbb08f;
+  --pz-text-subtle: #a98d70;
+  --pz-text-on-dark: var(--pz-creme-300);
+  --pz-line:        #5a3a2c;
+  --pz-line-strong: #6e4838;
+  --pz-accent:      var(--pz-laranja-500);
+  --pz-accent-strong: var(--pz-laranja-400);
+  --pz-focus:       var(--pz-laranja-400);
+}
+
+/* =============================================================================
+   TAILWIND v4 — expõe os tokens como utilitários.
+   Requer que este arquivo seja importado APÓS  @import "tailwindcss";
+   Gera: bg-laranja, text-marrom, bg-amarelo-400, border-creme-500,
+         rounded-pill, shadow-sticker, font-display, etc.
+   Se você NÃO usa Tailwind, pode remover este bloco @theme com segurança.
+   ========================================================================== */
+@theme {
+  --color-laranja: #ff6b2d;
+  --color-laranja-50:  #fff2ea;
+  --color-laranja-100: #ffe1d0;
+  --color-laranja-200: #ffc3a1;
+  --color-laranja-300: #ff9f6b;
+  --color-laranja-400: #ff854a;
+  --color-laranja-500: #ff6b2d;
+  --color-laranja-600: #f0561a;
+  --color-laranja-700: #c6430f;
+  --color-laranja-800: #9c360e;
+  --color-laranja-900: #7a2d10;
+
+  --color-amarelo: #fac730;
+  --color-amarelo-50:  #fef8e4;
+  --color-amarelo-100: #fdefbe;
+  --color-amarelo-200: #fce185;
+  --color-amarelo-300: #fbd558;
+  --color-amarelo-400: #fac730;
+  --color-amarelo-500: #edb417;
+  --color-amarelo-600: #ce9810;
+  --color-amarelo-700: #a5790f;
+  --color-amarelo-800: #7e5d10;
+  --color-amarelo-900: #684c12;
+
+  --color-marrom: #4c241a;
+  --color-marrom-50:  #f6ede9;
+  --color-marrom-100: #e9d5cc;
+  --color-marrom-200: #d0aa99;
+  --color-marrom-300: #b37e67;
+  --color-marrom-400: #8a503b;
+  --color-marrom-500: #6b3626;
+  --color-marrom-600: #5a2c1f;
+  --color-marrom-700: #4c241a;
+  --color-marrom-800: #3b1b13;
+  --color-marrom-900: #2a130d;
+
+  --color-creme: #f8e8c5;
+  --color-creme-100: #fffdf7;
+  --color-creme-200: #fcf3dd;
+  --color-creme-300: #f8e8c5;
+  --color-creme-400: #f0dbb0;
+  --color-creme-500: #e7d4a8;
+  --color-creme-600: #d8c08a;
+
+  --color-sucesso: #2f8f57;
+  --color-atencao: #e08a1e;
+  --color-erro: #c6402b;
+
+  --font-display: "Intro Rust", "Fredoka", "Baloo 2", ui-rounded, system-ui, sans-serif;
+  --font-body: "Aileron", "Mulish", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-script: "TT Backwards Script", "Pacifico", cursive;
+
+  --radius-pill: 999px;
+
+  --shadow-sticker: 4px 4px 0 #4c241a;
+}

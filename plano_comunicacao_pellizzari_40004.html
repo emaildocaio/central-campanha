@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Redes (IG/FB) · Pellizzari 40004</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F1E8; --paper-2:#ECE8DC; --board:#15302A; --board-2:#1E3F36;
+    --ink:#211E18; --muted:#6C675C; --line:#D9D3C5; --chalk:#F2F0E3;
+    /* personas */
+    --prof:#1E5A45; --cultp:#C2335C; --cons:#13899C; --def:#A82D2D;
+    /* pilares do mix */
+    --edu:#1D4E6F; --prob:#C2701C; --cult:#9A3B7A; --vida:#4F7A4A;
+    /* fases */
+    --f1:#3E7A53; --f2:#1F6F8B; --f3:#BE8A2C; --f4:#A82D2D;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase}
+  h1,h2,h3{font-family:"Newsreader",serif;font-weight:600;line-height:1.08;letter-spacing:-.01em}
+
+  /* nav */
+  .nav{position:sticky;top:0;z-index:40;background:rgba(244,241,232,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:10px 28px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:12px}
+  .nav-brand{font-weight:600;letter-spacing:.04em;margin-right:auto}
+  .nav-brand b{color:var(--prof)}
+  .nav a{text-decoration:none;color:var(--muted);padding:5px 10px;border-radius:999px;border:1px solid transparent;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+  .nav a:hover,.nav a.on{color:var(--ink);border-color:var(--line);background:var(--paper-2)}
+  .nav .sq{width:9px;height:9px;border-radius:2px;display:inline-block}
+  @media(max-width:760px){.nav a span{display:none}.nav a{padding:6px}.nav-brand{font-size:11px}}
+
+  /* hero */
+  .hero{background:var(--board);color:var(--chalk);border-bottom:6px solid #0E211C;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 80% 0%,rgba(255,255,255,.05),transparent 60%),radial-gradient(60% 50% at 10% 100%,rgba(255,255,255,.04),transparent 70%);mix-blend-mode:screen}
+  .hero-inner{max-width:var(--maxw);margin:0 auto;padding:64px 28px 56px;position:relative;z-index:1}
+  .hero .eyebrow{color:#9FC4B4}
+  .hero h1{font-size:clamp(34px,5.6vw,66px);margin:16px 0 0;color:#F3F1E3}
+  .hero .lede{font-family:"Newsreader",serif;font-style:italic;font-weight:400;font-size:clamp(18px,2.3vw,24px);color:#CFE0D7;max-width:48ch;margin:20px 0 0;line-height:1.4}
+  .hero-meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 16px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.06em;color:#9FC4B4}
+  .hero-meta span{display:inline-flex;align-items:center;gap:8px}
+  .hero-meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:#5C8576}
+  .chalknote{font-family:"Caveat",cursive;font-size:26px;color:#EBD9A0;transform:rotate(-2deg);margin-top:26px;display:inline-block}
+  .chalknote::before{content:"↳ "}
+
+  section{padding:54px 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:4px}
+  .sec-head .eyebrow{color:var(--muted)}
+  h2.sec-title{font-size:clamp(26px,3.8vw,38px);margin:6px 0 0}
+  .sec-sub{color:var(--muted);max-width:68ch;margin:13px 0 0;font-size:15.5px}
+
+  /* intro: mix + legendas */
+  .intro{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .mixbar{display:flex;border-radius:10px;overflow:hidden;margin-top:24px;border:1px solid var(--line);height:54px;font-family:"IBM Plex Mono",monospace}
+  .mixbar div{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:11px;letter-spacing:.04em;text-align:center;padding:0 4px}
+  .mixbar .m-edu{background:var(--edu);flex:40} .mixbar .m-prob{background:var(--prob);flex:25}
+  .mixbar .m-cult{background:var(--cult);flex:20} .mixbar .m-vida{background:var(--vida);flex:15}
+  .mixbar b{font-size:15px;font-family:"Newsreader",serif}
+  .legends{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:13px;color:var(--muted)}
+  .legends .lg{display:inline-flex;align-items:center;gap:8px} .legends .sq{width:11px;height:11px;border-radius:3px;display:inline-block}
+  .legends .dt{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .howto{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+  @media(max-width:680px){.howto{grid-template-columns:1fr}}
+  .htc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+  .htc h4{margin:0 0 6px;font-size:13px;font-family:"IBM Plex Sans";letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+  .htc p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+
+  /* phase section */
+  .phase{border-top:1px solid var(--line)}
+  .ph-band{padding:30px 0 0}
+  .ph-tag{display:inline-flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--fc);padding:5px 12px;border-radius:999px}
+  .ph-title{font-size:clamp(27px,4vw,42px);margin:14px 0 0;color:var(--fc)}
+  .ph-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  @media(max-width:760px){.ph-meta{grid-template-columns:1fr 1fr}}
+  @media(max-width:440px){.ph-meta{grid-template-columns:1fr}}
+  .phm{background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px 15px;border-top:3px solid var(--fc)}
+  .phm .k{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .phm .v{font-size:14px;line-height:1.4;margin-top:4px}
+  .phm .v b{color:var(--fc)}
+  .tse{background:#f5e9d8;border:1px solid #e7d4b6;border-radius:10px;padding:12px 16px;margin-top:18px;font-size:13.5px;line-height:1.5;color:#7a5320}
+  .tse b{color:#7a5320}
+
+  /* day + pieces */
+  .week{margin-top:26px;display:flex;flex-direction:column;gap:16px}
+  .day{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+  .day-head{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--paper-2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .day-head .dn{font-family:"Newsreader",serif;font-weight:600;font-size:20px}
+  .day-head .dp{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-left:auto}
+  .day-body{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+
+  .piece{border:1px solid var(--line);border-left:5px solid var(--pc);border-radius:10px;padding:14px 16px;background:#fff}
+  .ptags{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:10px}
+  .ptags .fmt{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;padding:3px 8px;border-radius:5px}
+  .ptags .pill{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--pc);padding:3px 8px;border-radius:5px}
+  .ptags .who{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+  .ptags .who .wd{width:10px;height:10px;border-radius:50%;display:inline-block}
+  .rot{display:flex;flex-direction:column;gap:7px}
+  .rl{display:grid;grid-template-columns:108px 1fr;gap:10px;align-items:start}
+  @media(max-width:540px){.rl{grid-template-columns:1fr}.rl>span{font-size:9.5px}}
+  .rl>span{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+  .rl>p{margin:0;font-size:14.5px;line-height:1.5}
+  .rl>p.q{font-family:"Newsreader",serif;font-style:italic;font-size:15.5px;color:#33302a}
+  .rl>p.cap{color:var(--muted);font-size:13.5px}
+
+  .mini{font-size:13.5px;line-height:1.5;color:var(--ink);padding:9px 12px;border-radius:8px;background:var(--paper-2);border:1px solid var(--line)}
+  .mini .mtag{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--muted);padding:2px 7px;border-radius:5px;margin-right:8px}
+  .mini.wa .mtag{background:#1FA855}
+  .mini b{font-weight:600}
+
+  /* footer */
+  .foot{background:var(--board);color:#CFE0D7;margin-top:30px}
+  .foot-inner{max-width:var(--maxw);margin:0 auto;padding:48px 28px}
+  .foot h2{color:#F3F1E3;font-size:clamp(22px,3.2vw,30px);margin:0 0 12px}
+  .foot p{max-width:66ch;color:#B6CDC2;font-size:15px}
+  .foot-tag{font-family:"IBM Plex Mono",monospace;font-size:11px;color:#7E9C90;letter-spacing:.07em;margin-top:26px;border-top:1px solid #2C5046;padding-top:16px}
+
+  @media print{.nav{display:none}.hero,.foot{background:#fff;color:#000;border:none}.day,.piece{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-brand">REDES IG/FB · PELLIZZARI <b>40004</b></span>
+    <a href="#como"><span>Como usar</span></a>
+    <a href="#f1"><span class="sq" style="background:var(--f1)"></span><span>Pré-campanha</span></a>
+    <a href="#f2"><span class="sq" style="background:var(--f2)"></span><span>Lançamento</span></a>
+    <a href="#f3"><span class="sq" style="background:var(--f3)"></span><span>Conversão</span></a>
+    <a href="#f4"><span class="sq" style="background:var(--f4)"></span><span>GOTV</span></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Plano de Conteúdo · Redes Sociais (IG / Facebook)</div>
+    <h1>Quatro semanas-modelo,<br>peça por peça.</h1>
+    <p class="lede">Uma semana detalhada para cada fase — do primeiro "oi" à véspera da urna —, com o roteiro de cada post de <em>feed (Instagram e Facebook)</em>. As ações de WhatsApp aparecem como pontes; a estratégia completa delas está no <b>Plano de WhatsApp</b>.</p>
+    <div class="hero-meta">
+      <span>Renato Pellizzari · 40004</span>
+      <span>Instagram + Facebook</span>
+      <span>Mix 40/25/20/15</span>
+      <span>15–20 peças/semana (com o WhatsApp)</span>
+    </div>
+    <div class="chalknote">copia, adapta o [colchete] e posta</div>
+  </div>
+</header>
+
+<!-- COMO USAR -->
+<section class="intro" id="como">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Como usar este plano</span></div>
+    <h2 class="sec-title">A régua, o mix e as vozes</h2>
+    <p class="sec-sub">Cada fase tem uma semana-modelo pronta. A estrutura dos dias é fixa (vinda do Plano de Comunicação); o que muda de fase para fase é o <b>tom</b>, o <b>CTA</b> e o que o TSE permite. Toda peça é marcada com seu <b>pilar</b> (a cor da tarja) e a <b>persona</b> que a conduz (a bolinha). Os blocos <b style="color:#137E3D">verdes</b> são <b>pontes para o WhatsApp</b> — detalhadas no Plano de WhatsApp.</p>
+
+    <div class="mixbar">
+      <div class="m-edu"><b>40%</b>Educação</div>
+      <div class="m-prob"><b>25%</b>Problemas do RJ</div>
+      <div class="m-cult"><b>20%</b>História e cultura</div>
+      <div class="m-vida"><b>15%</b>Vida pessoal</div>
+    </div>
+
+    <div class="legends">
+      <span class="lg"><span class="sq" style="background:var(--edu)"></span>Educação</span>
+      <span class="lg"><span class="sq" style="background:var(--prob)"></span>Problemas do RJ</span>
+      <span class="lg"><span class="sq" style="background:var(--cult)"></span>História e cultura</span>
+      <span class="lg"><span class="sq" style="background:var(--vida)"></span>Vida pessoal</span>
+      <span class="lg" style="margin-left:auto"><span class="dt" style="background:var(--prof)"></span>Professor-Gestor</span>
+      <span class="lg"><span class="dt" style="background:var(--cultp)"></span>Cultura</span>
+      <span class="lg"><span class="dt" style="background:var(--cons)"></span>Construtor</span>
+      <span class="lg"><span class="dt" style="background:var(--def)"></span>Defensor</span>
+    </div>
+
+    <div class="howto">
+      <div class="htc"><h4>A semana-base (todas as fases)</h4><p>Seg: Reel educação · Ter: carrossel proposta · Qua: Reel problemas do RJ · Qui: stories história/cultura + disparo · Sex: Reel vida pessoal · Sáb: peça leve + agenda · Dom: story de respiro.</p></div>
+      <div class="htc"><h4>O funil em todo post (rede → WhatsApp)</h4><p>IG/Facebook capturam → a landing leva pra Comunidade → o Canal retém → o WhatsApp pessoal aproxima → a Base amplifica. Todo conteúdo de feed espelha no Status e o melhor da semana vira recado no Canal. <b>A estratégia completa de WhatsApp está no plano dedicado.</b></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FASE 1 · PRÉ-CAMPANHA ===================== -->
+<section class="phase" id="f1" style="--fc:var(--f1)">
+  <div class="wrap">
+    <div class="ph-band">
+      <span class="ph-tag">Fase 1 · Pré-campanha</span>
+      <h2 class="ph-title">Apresentar o Renato e a causa</h2>
+      <div class="ph-meta">
+        <div class="phm"><div class="k">Período</div><div class="v">Junho – Julho</div></div>
+        <div class="phm"><div class="k">Objetivo</div><div class="v">Conhecer o Renato e a <b>causa</b> (educação). Ganhar audiência.</div></div>
+        <div class="phm"><div class="k">CTA padrão</div><div class="v"><b>"Siga o canal / participe"</b> — nunca "vote".</div></div>
+        <div class="phm"><div class="k">Volume</div><div class="v">~15 peças/semana</div></div>
+      </div>
+      <div class="tse">⚠ <b>TSE:</b> antes de 16/08, pedir voto é proibido. Toda a fase é apresentação. Nada de número como pedido de voto, nada de "vote"; o CTA é sempre seguir o canal e participar.</div>
+    </div>
+
+    <div class="week">
+
+      <!-- SEG -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Segunda</span><span class="dp">Reel + stories · Status</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--edu)">
+            <div class="ptags"><span class="fmt">Reel · 30–45s</span><span class="pill">Educação · 40%</span><span class="who"><span class="wd" style="background:var(--prof)"></span>Professor-Gestor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Gancho</span><p class="q">"Você sabe quanto o Rio perde quando um aluno larga a escola?"</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>Renato na porta de uma escola estadual. Dá o dado da evasão, explica <b>uma causa</b> (transporte, fome, falta de sentido) e <b>uma solução</b> concreta (busca ativa + merenda digna). Tom de quem ensina, não de quem promete.</p></div>
+              <div class="rl"><span>CTA</span><p>"Acompanha essa pauta comigo no canal — link na bio."</p></div>
+              <div class="rl"><span>Legenda</span><p class="cap">Educação não é promessa de campanha — é o trabalho da minha vida. Vem acompanhar. #educação #riodejaneiro #professor #escolapública</p></div>
+            </div>
+          </div>
+          <div class="mini"><span class="mtag">Stories (3)</span> Bastidor da gravação · enquete "Você estudou em escola pública?" · um print de mensagem de ex-aluno.</div>
+          <div class="mini wa"><span class="mtag">WhatsApp</span> Status espelha o Reel.</div>
+        </div>
+      </div>
+
+      <!-- TER -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Terça</span><span class="dp">Carrossel · Canal</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--edu)">
+            <div class="ptags"><span class="fmt">Carrossel · 6 telas</span><span class="pill">Educação · 40%</span><span class="who"><span class="wd" style="background:var(--prof)"></span>Professor-Gestor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Tela 1</span><p class="q">"3 coisas que dá pra fazer JÁ pela escola estadual"</p></div>
+              <div class="rl"><span>Telas 2–4</span><p>Uma ideia por tela, com exemplo do dia a dia: (1) 1/3 da carga horária pra planejar; (2) merenda digna; (3) climatização + Selo de Qualidade das escolas.</p></div>
+              <div class="rl"><span>Telas 5–6</span><p>O impacto na sala do seu filho + convite pro canal.</p></div>
+              <div class="rl"><span>Legenda</span><p class="cap">Salva e me conta nos comentários: qual das 3 você faria primeiro? #educação #riodejaneiro</p></div>
+            </div>
+          </div>
+          <div class="mini wa"><span class="mtag">Canal</span> "Essa semana tô falando de educação por aqui também. Olha o carrossel e me responde: qual ideia é a mais urgente pra você?"</div>
+        </div>
+      </div>
+
+      <!-- QUA -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Quarta</span><span class="dp">Reel + stories · Status</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--prob)">
+            <div class="ptags"><span class="fmt">Reel · 30s</span><span class="pill">Problemas do RJ · 25%</span><span class="who"><span class="wd" style="background:var(--cons)"></span>Construtor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Gancho</span><p class="q">"Esse problema aqui tem solução — e é mais simples do que parece."</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>Renato no local (uma estação lotada, um jovem sem vaga de estágio). Mostra o problema + uma proposta objetiva (requalificação, ponte com o setor de tecnologia). Conteúdo regionalizável (Zona Oeste / metrô).</p></div>
+              <div class="rl"><span>CTA</span><p>"Qual o maior problema da sua cidade? Me conta no canal."</p></div>
+              <div class="rl"><span>Legenda</span><p class="cap">O Rio não pode se acostumar com o que não funciona. 👇</p></div>
+            </div>
+          </div>
+          <div class="mini"><span class="mtag">Stories</span> Enquete "Maior problema da sua cidade?" — Transporte / Saúde / Segurança / Emprego.</div>
+        </div>
+      </div>
+
+      <!-- QUI -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Quinta</span><span class="dp">Stories · 1:1 · Disparo da Base</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--cult)">
+            <div class="ptags"><span class="fmt">Stories · série</span><span class="pill">História e cultura · 20%</span><span class="who"><span class="wd" style="background:var(--cultp)"></span>Cultura</span></div>
+            <div class="rot">
+              <div class="rl"><span>Gancho</span><p class="q">"Você sabia que o seu bairro tem mais história do que parece?"</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>O professor de História conta uma curiosidade de um bairro suburbano do Rio, liga passado → presente e emenda: cultura local também é trabalho — precisa de roda de samba, lona, centro de memória.</p></div>
+              <div class="rl"><span>CTA</span><p>"Tem uma história do seu bairro? Manda no canal que eu conto aqui."</p></div>
+            </div>
+          </div>
+          <div class="mini wa"><span class="mtag">WhatsApp 1:1</span> Rodada com lideranças: enviar o conteúdo da semana para reenvio.</div>
+          <div class="mini wa"><span class="mtag">Disparo da Base</span> 1×/semana: apresentação do Renato + convite pro Canal. Sempre com opt-out ("responda SAIR").</div>
+        </div>
+      </div>
+
+      <!-- SEX -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Sexta</span><span class="dp">Reel · Canal</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--vida)">
+            <div class="ptags"><span class="fmt">Reel · leve</span><span class="pill">Vida pessoal · 15%</span><span class="who"><span class="wd" style="background:var(--prof)"></span>Professor-Gestor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Gancho</span><p class="q">"Um dia na minha vida: da sala de aula pra rua."</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>Trajetória leve e humana — professor, pai (Matteus e Betânia) e gestor (bastidor no Planetário). Sem peso, só verdade.</p></div>
+              <div class="rl"><span>CTA</span><p>"Antes de tudo, professor. Bom fim de semana! 💚"</p></div>
+              <div class="rl"><span>Legenda</span><p class="cap">É isso que me move. 💚</p></div>
+            </div>
+          </div>
+          <div class="mini wa"><span class="mtag">Canal</span> "Resumo da semana" + melhor conteúdo + convite pra chamar um amigo pro canal.</div>
+        </div>
+      </div>
+
+      <!-- SAB -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Sábado</span><span class="dp">Reel/Carrossel leve · Status</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--cult)">
+            <div class="ptags"><span class="fmt">Reel leve / Carrossel</span><span class="pill">História e cultura · 20%</span><span class="who"><span class="wd" style="background:var(--cultp)"></span>Cultura</span></div>
+            <div class="rot">
+              <div class="rl"><span>Gancho</span><p>Gancho sazonal (em junho: festa junina; depois: o que estiver no calendário fluminense).</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>Origem da tradição (marca de professor de História) → "cada festa move a economia do bairro": comida, música, artesão. Cultura que gera renda.</p></div>
+              <div class="rl"><span>Legenda</span><p class="cap">Cultura não é gasto — é emprego, renda e identidade. 🎉</p></div>
+            </div>
+          </div>
+          <div class="mini"><span class="mtag">Stories</span> Agenda / visita do fim de semana, se houver.</div>
+        </div>
+      </div>
+
+      <!-- DOM -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Domingo</span><span class="dp">Story de respiro</span></div>
+        <div class="day-body">
+          <div class="mini"><span class="mtag">Stories (1–2)</span> Pessoal e leve: família / inverno carioca / cultura. Domingo é dia de respirar — sem feed pesado.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FASE 2 · LANÇAMENTO ===================== -->
+<section class="phase" id="f2" style="--fc:var(--f2)">
+  <div class="wrap">
+    <div class="ph-band">
+      <span class="ph-tag">Fase 2 · Lançamento</span>
+      <h2 class="ph-title">Virar audiência em apoio</h2>
+      <div class="ph-meta">
+        <div class="phm"><div class="k">Período</div><div class="v">Agosto (propaganda a partir de 16/08)</div></div>
+        <div class="phm"><div class="k">Objetivo</div><div class="v">Apresentar a <b>candidatura</b> e as propostas; converter seguidor em apoiador.</div></div>
+        <div class="phm"><div class="k">CTA padrão</div><div class="v"><b>"Conheça a candidatura + confirme presença"</b>; já com o nº 40004.</div></div>
+        <div class="phm"><div class="k">Volume</div><div class="v">~17 peças/semana</div></div>
+      </div>
+      <div class="tse">⚠ <b>TSE:</b> esta semana-modelo assume período <b>após 16/08</b>, quando a propaganda é liberada. Na 1ª quinzena de agosto, ainda sem pedido de voto explícito. Convenção 20/07–05/08; registro até 15/08.</div>
+    </div>
+
+    <div class="week">
+
+      <!-- SEG -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Segunda</span><span class="dp">Reel · Status</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--edu)">
+            <div class="ptags"><span class="fmt">Reel · 45s</span><span class="pill">Educação · 40%</span><span class="who"><span class="wd" style="background:var(--prof)"></span>Professor-Gestor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Gancho</span><p class="q">"Agora é oficial: sou candidato a deputado estadual. Deixa eu te contar por quê."</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>O lançamento pelo viés da educação: 20 anos de sala, presidente do Planetário, e a convicção de que quem conhece a escola por dentro precisa decidir sobre ela. Apresenta a bandeira.</p></div>
+              <div class="rl"><span>CTA</span><p>"Conhece minhas propostas — link na bio. Bora juntos. 40004."</p></div>
+              <div class="rl"><span>Legenda</span><p class="cap">A sala de aula chegando na Assembleia. Vem comigo. #40004 #educação #riodejaneiro</p></div>
+            </div>
+          </div>
+          <div class="mini wa"><span class="mtag">WhatsApp</span> Status espelha o Reel + recado: "saiu a candidatura, me ajuda a espalhar?"</div>
+        </div>
+      </div>
+
+      <!-- TER -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Terça</span><span class="dp">Carrossel · Canal</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--edu)">
+            <div class="ptags"><span class="fmt">Carrossel · 7 telas</span><span class="pill">Educação · 40%</span><span class="who"><span class="wd" style="background:var(--prof)"></span>Professor-Gestor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Tela 1</span><p class="q">"Minhas 5 prioridades pra educação do Rio"</p></div>
+              <div class="rl"><span>Telas 2–6</span><p>Piso do magistério · 1/3 de planejamento · merenda · infraestrutura e climatização · UERJ/UENF/FAETEC.</p></div>
+              <div class="rl"><span>Tela 7</span><p>"É disso que vou cuidar na ALERJ. 40004."</p></div>
+              <div class="rl"><span>Legenda</span><p class="cap">Salva e compartilha com um professor. Qual é a mais urgente pra você? #40004</p></div>
+            </div>
+          </div>
+          <div class="mini wa"><span class="mtag">Canal</span> "Lancei minhas prioridades pra educação. Olha o carrossel e me diz qual eu defendo primeiro."</div>
+        </div>
+      </div>
+
+      <!-- QUA -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Quarta</span><span class="dp">Reel regional · Status</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--prob)">
+            <div class="ptags"><span class="fmt">Reel · regional</span><span class="pill">Problemas do RJ · 25%</span><span class="who"><span class="wd" style="background:var(--cons)"></span>Construtor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Gancho</span><p class="q">"Fui até [São Gonçalo / Caxias] ver de perto o que trava o jovem daqui."</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>Visita ao anel metropolitano (Frente B), de preferência ao lado de um parceiro (Ferreirinha em SG, Reimont na Baixada). Mostra a falta de oportunidade + a proposta: polo técnico, estágio, requalificação +40.</p></div>
+              <div class="rl"><span>CTA</span><p>"O Rio que dá futuro começa aqui. Me acompanha — 40004."</p></div>
+              <div class="rl"><span>Legenda</span><p class="cap">Oportunidade não pode ter CEP. #40004 #baixadafluminense #saogonçalo</p></div>
+            </div>
+          </div>
+          <div class="mini"><span class="mtag">Stories</span> Bastidor da visita + marcação do parceiro + enquete "o que falta na sua cidade?".</div>
+        </div>
+      </div>
+
+      <!-- QUI -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Quinta</span><span class="dp">Carrossel/Stories · Disparo</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--cult)">
+            <div class="ptags"><span class="fmt">Carrossel</span><span class="pill">História e cultura · 20%</span><span class="who"><span class="wd" style="background:var(--cultp)"></span>Cultura</span></div>
+            <div class="rot">
+              <div class="rl"><span>Tela 1</span><p class="q">"Cultura é trabalho — e eu já provei isso."</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>Apresenta a proposta de editais desburocratizados (pessoa física, sem CNPJ). Prova real: como presidente do Planetário, captou R$ 30 milhões pela Lei de Incentivo pra maior reforma da casa.</p></div>
+              <div class="rl"><span>Última tela</span><p>"Quero fazer isso pela cultura de todo o estado. 40004."</p></div>
+              <div class="rl"><span>Legenda</span><p class="cap">De cada R$1 em cultura, R$13 voltam. Cultura é emprego. #40004 #culturarj</p></div>
+            </div>
+          </div>
+          <div class="mini wa"><span class="mtag">Disparo da Base</span> Candidatura + propostas + agenda de eventos por município. CTA: seguir o Canal + confirmar presença.</div>
+        </div>
+      </div>
+
+      <!-- SEX -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Sexta</span><span class="dp">Reel · Canal</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--vida)">
+            <div class="ptags"><span class="fmt">Reel · bastidor</span><span class="pill">Vida pessoal · 15%</span><span class="who"><span class="wd" style="background:var(--prof)"></span>Professor-Gestor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Gancho</span><p class="q">"Por que um professor resolve entrar nessa briga?"</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>Bastidor da campanha recém-lançada; a família; a motivação real. Leve, humano, conecta a decisão à história de vida.</p></div>
+              <div class="rl"><span>CTA</span><p>"Tô nessa de verdade. Bora juntos. 40004."</p></div>
+            </div>
+          </div>
+          <div class="mini wa"><span class="mtag">Canal</span> Melhor da semana + convite pro próximo evento (data e local).</div>
+        </div>
+      </div>
+
+      <!-- SAB -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Sábado</span><span class="dp">Agenda / corpo a corpo · Status</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--prob)">
+            <div class="ptags"><span class="fmt">Reel / cobertura</span><span class="pill">Problemas do RJ · 25%</span><span class="who"><span class="wd" style="background:var(--def)"></span>Defensor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Gancho</span><p>Caminhada / evento no território (capital ou metrô), com pauta de direitos ou serviço público.</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>Corpo a corpo + escuta. Um problema da comunidade ganha rosto e proposta. Firmeza com empatia.</p></div>
+              <div class="rl"><span>Legenda</span><p class="cap">É na rua que a política faz sentido. #40004</p></div>
+            </div>
+          </div>
+          <div class="mini"><span class="mtag">Stories</span> Cobertura ao vivo da agenda + regram de apoiadores.</div>
+        </div>
+      </div>
+
+      <!-- DOM -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Domingo</span><span class="dp">Story de respiro</span></div>
+        <div class="day-body">
+          <div class="mini"><span class="mtag">Stories (1–2)</span> Família / cultura / um agradecimento leve a quem está chegando na campanha.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FASE 3 · CONVERSÃO ===================== -->
+<section class="phase" id="f3" style="--fc:var(--f3)">
+  <div class="wrap">
+    <div class="ph-band">
+      <span class="ph-tag">Fase 3 · Conversão</span>
+      <h2 class="ph-title">Pedir o voto, com urgência</h2>
+      <div class="ph-meta">
+        <div class="phm"><div class="k">Período</div><div class="v">Setembro</div></div>
+        <div class="phm"><div class="k">Objetivo</div><div class="v">Pedido de voto <b>explícito</b>, comparação e urgência. Fixar o 40004.</div></div>
+        <div class="phm"><div class="k">CTA padrão</div><div class="v"><b>"Vote 40004"</b> + leve um amigo.</div></div>
+        <div class="phm"><div class="k">Volume</div><div class="v">~20 peças/semana</div></div>
+      </div>
+      <div class="tse">⚠ <b>TSE:</b> propaganda eleitoral plena e horário eleitoral no ar. Pedido de voto liberado. Contraste sempre com o problema, nunca ataque pessoal; sem desinformação.</div>
+    </div>
+
+    <div class="week">
+
+      <!-- SEG -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Segunda</span><span class="dp">Reel-âncora · Status</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--edu)">
+            <div class="ptags"><span class="fmt">Reel · 45s</span><span class="pill">Educação · 40%</span><span class="who"><span class="wd" style="background:var(--prof)"></span>Professor-Gestor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Gancho</span><p class="q">"Faltam poucos dias. E eu preciso te explicar por que um professor precisa estar na ALERJ."</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>Síntese da trajetória + a entrega que comprova (Planetário, R$ 30 mi) + a bandeira da educação. Pedido de voto direto e sereno.</p></div>
+              <div class="rl"><span>CTA</span><p>"Dia 4 de outubro, vote 40004. A sala de aula na Assembleia."</p></div>
+              <div class="rl"><span>Legenda</span><p class="cap">40004. Pra educação ter quem entende dela lá dentro. #vote40004</p></div>
+            </div>
+          </div>
+          <div class="mini wa"><span class="mtag">WhatsApp</span> Status com o Reel + "me ajuda? manda esse vídeo pra 3 pessoas."</div>
+        </div>
+      </div>
+
+      <!-- TER -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Terça</span><span class="dp">Carrossel prova · Canal</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--edu)">
+            <div class="ptags"><span class="fmt">Carrossel · prova social</span><span class="pill">Educação · 40%</span><span class="who"><span class="wd" style="background:var(--prof)"></span>Professor-Gestor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Tela 1</span><p class="q">"O que muda na sua escola com um professor na Assembleia"</p></div>
+              <div class="rl"><span>Telas 2–5</span><p>Propostas concretas viram benefício palpável (mais planejamento = melhor aula; merenda = criança aprende). Inclui o apoio de quem tem credibilidade (ex.: Alessandro Molon).</p></div>
+              <div class="rl"><span>Tela 6</span><p>"40004 — leve essa ideia pra frente."</p></div>
+              <div class="rl"><span>Legenda</span><p class="cap">Compartilha com quem ama a escola pública. #vote40004</p></div>
+            </div>
+          </div>
+          <div class="mini wa"><span class="mtag">Canal</span> Pedido de voto + prova social + "chama 2 amigos que se importam com educação".</div>
+        </div>
+      </div>
+
+      <!-- QUA -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Quarta</span><span class="dp">Reel atualidade · Status</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--prob)">
+            <div class="ptags"><span class="fmt">Reel · 30s</span><span class="pill">Problemas do RJ · 25%</span><span class="who"><span class="wd" style="background:var(--cons)"></span>Construtor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Gancho</span><p class="q">"Como o jovem carioca vai se qualificar pro futuro se vive exausto no trabalho?"</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>Surfa o debate da escala 6x1 pelo ângulo do <b>tempo do jovem estudar</b>. Conecta com a proposta de polos de inovação e qualificação no estado.</p></div>
+              <div class="rl"><span>CTA</span><p>"Eu defendo o futuro de quem trabalha e estuda. Vote 40004."</p></div>
+              <div class="rl"><span>Legenda</span><p class="cap">Tempo pra estudar é direito a um futuro melhor. #vote40004</p></div>
+            </div>
+          </div>
+          <div class="mini"><span class="mtag">Stories</span> Enquete "você trabalha e estuda?" + depoimento curto de um jovem.</div>
+        </div>
+      </div>
+
+      <!-- QUI -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Quinta</span><span class="dp">Stories causa · Disparo</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--cult)">
+            <div class="ptags"><span class="fmt">Stories / Reel curto</span><span class="pill">História e cultura · 20%</span><span class="who"><span class="wd" style="background:var(--cultp)"></span>Cultura</span></div>
+            <div class="rot">
+              <div class="rl"><span>Gancho</span><p class="q">"A cultura do Rio dá emprego pra muita gente. E precisa de quem a defenda."</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>Fala direto com a classe cultural: editais desburocratizados, pessoa física, fomento. Pedido de voto da cena (roda de samba, grafite, circo).</p></div>
+              <div class="rl"><span>CTA</span><p>"Pela cultura que gera renda: 40004."</p></div>
+            </div>
+          </div>
+          <div class="mini wa"><span class="mtag">Disparo da Base</span> 1–2×/sem: pedido de voto, nº 40004, comparação e prova social. Sempre identificado e com opt-out.</div>
+        </div>
+      </div>
+
+      <!-- SEX -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Sexta</span><span class="dp">Reel emocional · Canal</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--vida)">
+            <div class="ptags"><span class="fmt">Reel · emocional</span><span class="pill">Vida pessoal · 15%</span><span class="who"><span class="wd" style="background:var(--prof)"></span>Professor-Gestor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Gancho</span><p class="q">"Já perdi eleição. E mesmo assim eu voltei. Quer saber por quê?"</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>Honestidade sobre a trajetória (suplente, persistência), a família, a convicção. Conecta a teimosia dele com a causa. Emocional sem ser piegas.</p></div>
+              <div class="rl"><span>CTA</span><p>"Dessa vez, com você, a gente chega. Vote 40004."</p></div>
+            </div>
+          </div>
+          <div class="mini wa"><span class="mtag">Canal</span> Reta final + "leve um amigo pra votar 40004" + onde encontrar o Renato no fim de semana.</div>
+        </div>
+      </div>
+
+      <!-- SAB -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Sábado</span><span class="dp">Reel/Carrossel urgência · Status</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--prob)">
+            <div class="ptags"><span class="fmt">Reel / Carrossel</span><span class="pill">Problemas do RJ · 25%</span><span class="who"><span class="wd" style="background:var(--def)"></span>Defensor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Gancho</span><p class="q">"Escola é lugar de aula, não de operação."</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>Pauta de direitos com proposta (segurança inteligente, fim de operação em horário escolar). Firmeza e urgência da reta final.</p></div>
+              <div class="rl"><span>CTA</span><p>"Por uma escola segura: 40004."</p></div>
+            </div>
+          </div>
+          <div class="mini"><span class="mtag">Stories</span> Corpo a corpo do fim de semana + contagem regressiva ("faltam X dias").</div>
+        </div>
+      </div>
+
+      <!-- DOM -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Domingo</span><span class="dp">Mobilização leve</span></div>
+        <div class="day-body">
+          <div class="mini"><span class="mtag">Stories</span> Story leve + lembrete amigável: "tá chegando a hora. 40004, anota aí." Família/cultura pra humanizar.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FASE 4 · GOTV ===================== -->
+<section class="phase" id="f4" style="--fc:var(--f4)">
+  <div class="wrap">
+    <div class="ph-band">
+      <span class="ph-tag">Fase 4 · GOTV</span>
+      <h2 class="ph-title">Levar à urna</h2>
+      <div class="ph-meta">
+        <div class="phm"><div class="k">Período</div><div class="v">28/set – 04/out (reta final)</div></div>
+        <div class="phm"><div class="k">Objetivo</div><div class="v">Mobilização total. Lembrar o número e <b>levar à urna</b>.</div></div>
+        <div class="phm"><div class="k">CTA padrão</div><div class="v"><b>"Hoje é dia — 40004"</b>; instruções de como votar.</div></div>
+        <div class="phm"><div class="k">Volume</div><div class="v">~20 peças/semana · diário, stories-pesado</div></div>
+      </div>
+      <div class="tse">⚠ <b>TSE:</b> no <b>dia da eleição (04/10)</b>, boca de urna é crime e propaganda tem fortes restrições. Conteúdo de mobilização ("vá votar", "leve documento") é mais seguro que pedido de voto na porta da urna. Alinhar tudo com o Jurídico.</div>
+    </div>
+
+    <div class="week">
+
+      <!-- SEG-QUA -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Seg → Qua</span><span class="dp">Reels curtos diários · Status diário</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--edu)">
+            <div class="ptags"><span class="fmt">Reel · 15–20s</span><span class="pill">Educação · 40%</span><span class="who"><span class="wd" style="background:var(--prof)"></span>Professor-Gestor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Gancho</span><p class="q">"Em uma frase: por que 40004?"</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>Cortes rápidos, um motivo por dia (educação, cultura, oportunidade, direitos — girando as 4 personas). Direto, repetindo o número.</p></div>
+              <div class="rl"><span>CTA</span><p>"Anota na mão: 4-0-0-0-4. Domingo, vote 40004."</p></div>
+            </div>
+          </div>
+          <div class="mini"><span class="mtag">Stories (1–2/dia)</span> Depoimentos de apoiadores ("eu voto 40004 porque…") + tutorial "como digitar 40004 na urna".</div>
+          <div class="mini wa"><span class="mtag">Disparo / Canal</span> Recado diário de alto valor: motivo do dia + número. Crescendo até domingo.</div>
+        </div>
+      </div>
+
+      <!-- QUI-SEX -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Qui → Sex</span><span class="dp">Prova social · Reels</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--prob)">
+            <div class="ptags"><span class="fmt">Reel · prova social</span><span class="pill">Problemas do RJ · 25%</span><span class="who"><span class="wd" style="background:var(--cons)"></span>Construtor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Gancho</span><p class="q">"Falta pouco — e a virada depende de cada voto."</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>Mosaico de apoiadores e territórios (capital + metrô), reforçando que o voto não se perde: 40004 tem chance real. Energia de reta final.</p></div>
+              <div class="rl"><span>CTA</span><p>"Leve dois amigos com você. Domingo, 40004."</p></div>
+            </div>
+          </div>
+          <div class="mini"><span class="mtag">Stories</span> Contagem regressiva + "marca quem você vai levar pra votar".</div>
+        </div>
+      </div>
+
+      <!-- SAB -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Sábado · 03/10</span><span class="dp">Véspera · Status</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--vida)">
+            <div class="ptags"><span class="fmt">Reel · véspera</span><span class="pill">Vida pessoal · 15%</span><span class="who"><span class="wd" style="background:var(--prof)"></span>Professor-Gestor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Gancho</span><p class="q">"Amanhã é o dia. E eu só tenho uma coisa pra te pedir."</p></div>
+              <div class="rl"><span>Desenvolvimento</span><p>Mensagem pessoal, olho no olho, agradecendo a caminhada. Lembra o número e as instruções (levar documento com foto, conferir o local de voto).</p></div>
+              <div class="rl"><span>CTA</span><p>"Amanhã, leve seu documento e vote 40004. Conto com você."</p></div>
+              <div class="rl"><span>Legenda</span><p class="cap">4-0-0-0-4. A sala de aula na Assembleia depende de você. 💚 #vote40004</p></div>
+            </div>
+          </div>
+          <div class="mini"><span class="mtag">Stories</span> Card fixo com o número 40004 + "confira seu local de voto" (link do TSE).</div>
+        </div>
+      </div>
+
+      <!-- DOM -->
+      <div class="day">
+        <div class="day-head"><span class="dn">Domingo · 04/10 — ELEIÇÃO</span><span class="dp">Stories ao longo do dia</span></div>
+        <div class="day-body">
+          <div class="piece" style="--pc:var(--vida)">
+            <div class="ptags"><span class="fmt">Stories · dia D</span><span class="pill">Mobilização</span><span class="who"><span class="wd" style="background:var(--prof)"></span>Professor-Gestor</span></div>
+            <div class="rot">
+              <div class="rl"><span>Manhã</span><p>"Bom dia! Hoje é dia de decidir o Rio. Vá votar — leve seu documento." (mobilização, sem boca de urna)</p></div>
+              <div class="rl"><span>Tarde</span><p>"Já votou? Então chama dois amigos pra votar também." Registro do Renato votando.</p></div>
+              <div class="rl"><span>Noite</span><p>Agradecimento sincero a quem caminhou junto — independentemente do resultado.</p></div>
+            </div>
+          </div>
+          <div class="tse" style="margin-top:0">⚠ No dia, priorizar "vá votar / leve documento" (mobilização) e <b>evitar pedido de voto e número perto das urnas</b> (boca de urna é crime). Validar cada peça com o Jurídico.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div class="eyebrow" style="color:#9FC4B4">Em uma frase</div>
+    <h2>Uma estrutura fixa, quatro tons, um número: 40004.</h2>
+    <p>A semana-base nunca muda — o que evolui é a intenção: apresentar (pré), apoiar (lançamento), pedir voto (conversão) e mobilizar (GOTV). Cada roteiro é um ponto de partida: troque o [colchete] pelo dado real, adapte ao que performa e mantenha a voz da persona marcada. Quem decide o que vai na arte e o que vai na legenda é a dupla redes + design.</p>
+    <div class="foot-tag">Plano de Comunicação · Renato Pellizzari 40004 · semanas-modelo por fase, mix 40/25/20/15, 15–20 peças/semana · derivado do Plano de Comunicação, do guia de personas, do BSC, dos eixos e dos dados eleitorais reais · documento de trabalho da campanha</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var ids=["como","f1","f2","f3","f4"],links={};
+    document.querySelectorAll(".nav a").forEach(function(a){links[a.getAttribute("href").slice(1)]=a});
+    if(!("IntersectionObserver" in window))return;
+    var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.values(links).forEach(function(l){l.classList.remove("on")});var l=links[e.target.id];if(l)l.classList.add("on")}})},{rootMargin:"-45% 0px -50% 0px"});
+    ids.forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el)});
+  })();
+</script>
+</body>
+</html>

@@ -56,6 +56,9 @@ const CANDIDATOS = [
     2022: { sq: "190001645410", cargo: "Deputado Federal", partido: "PSB" },
     2024: { sq: "190002266175", cargo: "Vereador", partido: "PSB" },
   } },
+  { slug: "lindbergh-farias", nome: "Lindbergh Farias", anos: {
+    2022: { sq: "190001619207", cargo: "Deputado Federal", partido: "PT" },
+  } },
   { slug: "heloisa-helena", nome: "Heloísa Helena", anos: {
     2022: { sq: "190001600476", cargo: "Deputado Federal", partido: "REDE" },
     2024: { sq: "190002142528", cargo: "Vereador", partido: "REDE" },
@@ -70,6 +73,7 @@ const ESPERADO = {
   "190001600476": 38161, "190001645410": 30764, "190001654227": 61767,
   "190001639149": 19434, "190002266175": 16957, "190002142528": 11971,
   "190002266214": 6783,
+  "190001619207": 152219,
 };
 
 // --- Município (normalizado) -> região (mesmo de processar-tse.mjs) ------

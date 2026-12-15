@@ -17,6 +17,16 @@ const nextConfig: NextConfig = ghPages
       images: { unoptimized: true }, // Pages não tem o otimizador de imagem do Next
       trailingSlash: true, // /rota/ -> /rota/index.html (evita 404 ao recarregar no Pages)
     }
-  : {};
+  : {
+      experimental: {
+        // Desliga o cache em disco do Turbopack no dev. Ligado por padrão no
+        // Next 16, ele grava um banco em .next/ que corrompe quando o servidor
+        // é morto abruptamente (comum no preview + SSD externo), causando
+        // "Failed to open database / invalid digit found in string" no boot.
+        // Sem cache persistente não há banco para corromper; custa só um
+        // rebuild a frio um pouco mais lento.
+        turbopackFileSystemCacheForDev: false,
+      },
+    };
 
 export default nextConfig;

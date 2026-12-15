@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins-Medium.ttf') format('truetype');font-weight:400 500}
+@font-face{font-family:'Poppins';src:url('assets/fonts/Poppins-Bold.ttf') format('truetype');font-weight:600 700}
+@font-face{font-family:'Shelton';src:url('assets/fonts/Shelton.otf') format('opentype')}
+@font-face{font-family:'BRAKED';src:url('assets/fonts/BRAKED.otf') format('opentype')}
+@font-face{font-family:'Monument';src:url('assets/fonts/MonumentExtended-Regular.otf') format('opentype')}
+@font-face{font-family:'Block';src:url('assets/fonts/blockberthold.otf') format('opentype')}
+body{margin:0;background:#FFFFFF;font-family:'Poppins',sans-serif;color:#2B2B2B;line-height:1.55}
+a{color:#D4472A}a:hover{color:#2D5659}
+input::placeholder,textarea::placeholder{color:#8a7a3f;opacity:.75}
+</style>
+</helmet>
+
+<main style="min-height:100vh;background:#FFFFFF;display:flex;flex-direction:column;align-items:center;overflow-x:hidden">
+  <div style="width:100%;max-width:440px;display:flex;flex-direction:column;gap:18px;padding:22px 20px 30px;box-sizing:border-box">
+
+    <img src="assets/logo-lockup.png" alt="Pellizzari 40004 — Deputado Estadual" style="width:100%;display:block">
+
+    <h1 style="font-family:'Block','Poppins',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.8rem,8vw,2.3rem);line-height:1.08;margin:0;color:#2D5659">Peça seu <span style="position:relative;display:inline-block;color:#D4472A">material<img src="img/rabisco.png" alt="" aria-hidden="true" style="position:absolute;left:0;bottom:-11px;width:100%;height:11px;object-fit:fill"></span> de campanha</h1>
+    <p style="margin:0;color:#5a5a50;font-size:1rem;max-width:38ch">Quer espalhar a campanha 40004 no seu bairro? Diga o que você precisa e a nossa equipe entra em contato para combinar a entrega.</p>
+
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+    <div style="background:#FEFCF3;border:1px solid #EFD98B;border-radius:24px;box-shadow:0 16px 38px rgba(45,86,89,.18);padding:1.7rem 1.4rem;position:relative">
+      <img src="img/faisca.png" alt="" aria-hidden="true" style="position:absolute;top:-20px;right:22px;height:46px">
+      <form onSubmit="{{ submitForm }}" style="display:flex;flex-direction:column;gap:1rem">
+        <label style="display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.9rem;color:#2B2B2B">Nome
+          <input name="nome" required="required" placeholder="Seu nome" autoComplete="name" maxLength="120" style="font-family:'Poppins',sans-serif;font-size:1rem;color:#2B2B2B;background:#EFD98B;border:none;border-radius:14px;padding:.9rem 1rem;width:100%;box-sizing:border-box">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.9rem;color:#2B2B2B">WhatsApp
+          <input name="whatsapp" required="required" type="tel" placeholder="(21) 99999-9999" inputMode="numeric" autoComplete="tel" onInput="{{ onTelInput }}" value="{{ telValue }}" style="font-family:'Poppins',sans-serif;font-size:1rem;color:#2B2B2B;background:#EFD98B;border:none;border-radius:14px;padding:.9rem 1rem;width:100%;box-sizing:border-box">
+          <sc-if value="{{ telError }}" hint-placeholder-val="{{ false }}"><span style="color:#D4472A;font-size:.82rem;font-weight:600">Digite um WhatsApp válido com DDD.</span></sc-if>
+        </label>
+        <label style="display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.9rem;color:#2B2B2B">E-mail <span style="font-weight:400;color:#8a8a80">(opcional)</span>
+          <input name="email" type="email" placeholder="voce@exemplo.com" autoComplete="email" style="font-family:'Poppins',sans-serif;font-size:1rem;color:#2B2B2B;background:#EFD98B;border:none;border-radius:14px;padding:.9rem 1rem;width:100%;box-sizing:border-box">
+        </label>
+        <label style="display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.9rem;color:#2B2B2B">Município
+          <select name="municipio" required="required" onChange="{{ onMunicipioChange }}" style="font-family:'Poppins',sans-serif;font-size:1rem;color:#2B2B2B;background:#EFD98B;border:none;border-radius:14px;padding:.9rem 2.6rem .9rem 1rem;width:100%;appearance:none;-webkit-appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%228%22 viewBox=%220 0 12 8%22><path d=%22M1 1.5 6 6.5 11 1.5%22 stroke=%22%232B2B2B%22 stroke-width=%222%22 fill=%22none%22 stroke-linecap=%22round%22/></svg>');background-repeat:no-repeat;background-position:right 16px center">
+            <option value="">Selecione seu município</option>
+            <sc-for list="{{ municipios }}" as="m" hint-placeholder-count="0"><option value="{{ m }}">{{ m }}</option></sc-for>
+          </select>
+        </label>
+        <sc-if value="{{ showBairro }}" hint-placeholder-val="{{ false }}">
+        <label style="display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.9rem;color:#2B2B2B">Bairro
+          <select name="bairro" required="required" style="font-family:'Poppins',sans-serif;font-size:1rem;color:#2B2B2B;background:#EFD98B;border:none;border-radius:14px;padding:.9rem 2.6rem .9rem 1rem;width:100%;appearance:none;-webkit-appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%228%22 viewBox=%220 0 12 8%22><path d=%22M1 1.5 6 6.5 11 1.5%22 stroke=%22%232B2B2B%22 stroke-width=%222%22 fill=%22none%22 stroke-linecap=%22round%22/></svg>');background-repeat:no-repeat;background-position:right 16px center">
+            <option value="">Selecione seu bairro</option>
+            <sc-for list="{{ bairros }}" as="b" hint-placeholder-count="0"><option value="{{ b }}">{{ b }}</option></sc-for>
+          </select>
+        </label>
+        </sc-if>
+        <label style="display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.9rem;color:#2B2B2B">Endereço para entrega <span style="font-weight:400;color:#8a8a80">(opcional)</span>
+          <input name="endereco" placeholder="Rua, número e referência" maxLength="300" style="font-family:'Poppins',sans-serif;font-size:1rem;color:#2B2B2B;background:#EFD98B;border:none;border-radius:14px;padding:.9rem 1rem;width:100%;box-sizing:border-box">
+        </label>
+        <fieldset style="border:2px solid #EFD98B;border-radius:18px;padding:1rem 1rem .9rem;margin:0;display:flex;flex-direction:column;gap:.55rem">
+          <legend style="font-weight:600;font-size:.9rem;color:#2B2B2B;padding:0 .4rem">Qual material você quer? *</legend>
+          <sc-for list="{{ materiais }}" as="mat" hint-placeholder-count="4">
+            <label style="display:flex;gap:.65rem;align-items:center;font-size:.92rem;color:#5a5a50;cursor:pointer;padding:.15rem 0">
+              <input type="checkbox" name="material" value="{{ mat }}" style="width:20px;height:20px;accentColor:#D4472A;flexShrink:0"><span>{{ mat }}</span>
+            </label>
+          </sc-for>
+          <sc-if value="{{ matError }}" hint-placeholder-val="{{ false }}"><span style="color:#D4472A;font-size:.82rem;font-weight:600">Escolha pelo menos um material.</span></sc-if>
+        </fieldset>
+        <label style="display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.9rem;color:#2B2B2B">Observação <span style="font-weight:400;color:#8a8a80">(opcional)</span>
+          <textarea name="observacao" rows="3" placeholder="Quantidades, ponto de retirada, evento…" maxLength="500" style="font-family:'Poppins',sans-serif;font-size:1rem;color:#2B2B2B;background:#EFD98B;border:none;border-radius:14px;padding:.9rem 1rem;width:100%;box-sizing:border-box;resize:vertical"></textarea>
+        </label>
+        <label style="display:flex;gap:.7rem;align-items:flex-start;font-size:.85rem;color:#5a5a50;cursor:pointer">
+          <input type="checkbox" name="consent" required="required" style="width:22px;height:22px;marginTop:1px;accentColor:#D4472A;flexShrink:0">
+          <span>Autorizo a equipe do Pelli a falar comigo pelo WhatsApp e concordo com a <a href="https://renatopellizzari.com.br/privacidade/" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+        </label>
+        <sc-if value="{{ sendError }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#D4472A;color:#FEFCF3;border-radius:12px;padding:10px 16px;font-size:.85rem">Não consegui enviar agora. Tente de novo.</div>
+        </sc-if>
+        <button type="submit" style="font-family:'Monument','Poppins',sans-serif;font-size:.95rem;letter-spacing:1.5px;text-transform:uppercase;color:#FEFCF3;background:#829255;border:none;border-radius:999px;padding:1.1rem 1.2rem;width:100%;min-height:60px;cursor:pointer" style-hover="background:#6f7d47">{{ submitLabel }}</button>
+        <p style="margin:0;font-size:.78rem;color:#8a8a80;text-align:center">Material gratuito. A entrega é combinada pelo WhatsApp.</p>
+      </form>
+    </div>
+    </sc-if>
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#FEFCF3;border:1px solid #EFD98B;border-radius:24px;box-shadow:0 16px 38px rgba(45,86,89,.18);padding:2rem 1.4rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.9rem">
+      <div style="width:64px;height:64px;border-radius:999px;background:#829255;display:flex;align-items:center;justify-content:center">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FEFCF3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"></path></svg>
+      </div>
+      <h2 style="font-family:'Block','Poppins',sans-serif;font-weight:400;text-transform:uppercase;font-size:1.6rem;line-height:1.06;margin:0;color:#D4472A">Pedido recebido!</h2>
+      <p style="margin:0;color:#5a5a50;max-width:36ch;font-size:.95rem">Valeu, {{ okName }}! A equipe vai te chamar no WhatsApp pra combinar a entrega do material.</p>
+      <a href="{{ whatsappLink }}" target="_blank" style="font-family:'Monument','Poppins',sans-serif;font-size:.9rem;letter-spacing:2px;text-transform:uppercase;background:#EFB14A;color:#2B2B2B;border-radius:999px;padding:1rem 1.7rem;text-decoration:none;display:inline-flex;align-items:center;justify-content:center">Entrar na Comunidade</a>
+    </div>
+    </sc-if>
+
+    <img src="assets/pelli-mosaico.png" alt="Renato Pellizzari sobre mosaico de ícones do Rio de Janeiro" style="width:100%;display:block;border-radius:16px">
+    <p style="margin:0;color:#8a8a80;font-size:.78rem;text-align:center">ELEIÇÃO 2026 RENATO DA COSTA PELLIZZARI DEPUTADO ESTADUAL · CNPJ 68.415.449/0001-54</p>
+  </div>
+</main>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#2D5659"/><text x="50" y="58" font-family="sans-serif" font-size="22" font-weight="bold" fill="#EFB14A" text-anchor="middle">40004</text></svg></template>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;whatsappLink&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;https://chat.whatsapp.com/GhcEBOG2gbYBqSLrL5Hl3r&quot;, &quot;tsType&quot;: &quot;string&quot;}, &quot;$preview&quot;: {&quot;width&quot;: 440}}">
+class Component extends DCLogic {
+  state = { tel: '', telError: false, matError: false, municipio: '', sent: false, sending: false, sendError: false, okName: '' };
+  materiais = ["Adesivo","Bandeira","Santinho","Colante de carro","Camisa","Material digital (artes pra redes)"];
+  municipios = ["Angra dos Reis","Aperibé","Araruama","Areal","Armação dos Búzios","Arraial do Cabo","Barra do Piraí","Barra Mansa","Belford Roxo","Bom Jardim","Bom Jesus do Itabapoana","Cabo Frio","Cachoeiras de Macacu","Cambuci","Campos dos Goytacazes","Cantagalo","Carapebus","Cardoso Moreira","Carmo","Casimiro de Abreu","Comendador Levy Gasparian","Conceição de Macabu","Cordeiro","Duas Barras","Duque de Caxias","Engenheiro Paulo de Frontin","Guapimirim","Iguaba Grande","Itaboraí","Itaguaí","Italva","Itaocara","Itaperuna","Itatiaia","Japeri","Laje do Muriaé","Macaé","Macuco","Magé","Mangaratiba","Maricá","Mendes","Mesquita","Miguel Pereira","Miracema","Natividade","Nilópolis","Niterói","Nova Friburgo","Nova Iguaçu","Paracambi","Paraíba do Sul","Paraty","Paty do Alferes","Petrópolis","Pinheiral","Piraí","Porciúncula","Porto Real","Quatis","Queimados","Quissamã","Resende","Rio Bonito","Rio Claro","Rio das Flores","Rio das Ostras","Rio de Janeiro","Santa Maria Madalena","Santo Antônio de Pádua","São Fidélis","São Francisco de Itabapoana","São Gonçalo","São João da Barra","São João de Meriti","São José de Ubá","São José do Vale do Rio Preto","São Pedro da Aldeia","São Sebastião do Alto","Sapucaia","Saquarema","Seropédica","Silva Jardim","Sumidouro","Tanguá","Teresópolis","Trajano de Moraes","Três Rios","Valença","Varre-Sai","Vassouras","Volta Redonda"];
+  bairros = ["Abolição","Acari","Água Santa","Alto da Boa Vista","Anchieta","Andaraí","Anil","Bancários","Bangu","Barra da Tijuca","Barra de Guaratiba","Barros Filho","Benfica","Bento Ribeiro","Bonsucesso","Botafogo","Brás de Pina","Cachambi","Cacuia","Caju","Camorim","Campinho","Campo dos Afonsos","Campo Grande","Cascadura","Catete","Catumbi","Cavalcanti","Centro","Cidade de Deus","Cidade Nova","Cidade Universitária","Cocotá","Coelho Neto","Colégio","Complexo do Alemão","Copacabana","Cordovil","Cosme Velho","Cosmos","Costa Barros","Curicica","Del Castilho","Deodoro","Encantado","Engenheiro Leal","Engenho da Rainha","Engenho de Dentro","Engenho Novo","Estácio","Flamengo","Freguesia (Ilha do Governador)","Freguesia (Jacarepaguá)","Galeão","Gamboa","Gardênia Azul","Gávea","Gericinó","Glória","Grajaú","Grumari","Guadalupe","Guaratiba","Higienópolis","Honório Gurgel","Humaitá","Inhaúma","Inhoaíba","Ipanema","Irajá","Itanhangá","Jacaré","Jacarepaguá","Jacarezinho","Jardim América","Jardim Botânico","Jardim Carioca","Jardim Guanabara","Jardim Sulacap","Joá","Lagoa","Lapa","Laranjeiras","Leblon","Leme","Lins de Vasconcelos","Madureira","Magalhães Bastos","Mangueira","Manguinhos","Maracanã","Maré","Marechal Hermes","Maria da Graça","Méier","Moneró","Olaria","Oswaldo Cruz","Paciência","Padre Miguel","Paquetá","Parada de Lucas","Parque Anchieta","Parque Columbia","Pavuna","Pechincha","Pedra de Guaratiba","Penha","Penha Circular","Piedade","Pilares","Pitangueiras","Portuguesa","Praça da Bandeira","Praça Seca","Praia da Bandeira","Quintino Bocaiúva","Ramos","Realengo","Recreio dos Bandeirantes","Riachuelo","Ribeira","Ricardo de Albuquerque","Rio Comprido","Rocha","Rocha Miranda","Rocinha","Sampaio","Santa Cruz","Santa Teresa","Santíssimo","Santo Cristo","São Conrado","São Cristóvão","São Francisco Xavier","Saúde","Senador Camará","Senador Vasconcelos","Sepetiba","Tanque","Taquara","Tauá","Tijuca","Todos os Santos","Tomás Coelho","Turiaçu","Urca","Vargem Grande","Vargem Pequena","Vaz Lobo","Vicente de Carvalho","Vidigal","Vigário Geral","Vila da Penha","Vila Isabel","Vila Kosmos","Vila Militar","Vila Valqueire","Vista Alegre","Zumbi"];
+  mask(raw) {
+    let v = raw.replace(/\D/g, '');
+    if (v.length > 11 && v.startsWith('55')) v = v.slice(2);
+    v = v.slice(0, 11);
+    if (v.length > 6) return `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+    if (v.length > 2) return `(${v.slice(0,2)}) ${v.slice(2)}`;
+    return v.length ? `(${v}` : '';
+  }
+  renderVals() {
+    return {
+      notSent: !this.state.sent,
+      sent: this.state.sent,
+      okName: this.state.okName,
+      telValue: this.state.tel,
+      telError: this.state.telError,
+      matError: this.state.matError,
+      sendError: this.state.sendError,
+      materiais: this.materiais,
+      municipios: this.municipios,
+      bairros: this.bairros,
+      showBairro: this.state.municipio === 'Rio de Janeiro',
+      submitLabel: this.state.sending ? 'Enviando…' : 'Pedir material',
+      whatsappLink: this.props.whatsappLink ?? 'https://chat.whatsapp.com/GhcEBOG2gbYBqSLrL5Hl3r',
+      onTelInput: (e) => this.setState({ tel: this.mask(e.target.value), telError: false }),
+      onMunicipioChange: (e) => this.setState({ municipio: e.target.value }),
+      submitForm: async (e) => {
+        e.preventDefault();
+        if (this.state.sending) return;
+        const f = e.target;
+        const d = this.state.tel.replace(/\D/g, '');
+        if (d.length < 10 || d.length > 11) { this.setState({ telError: true }); return; }
+        const mats = [...f.querySelectorAll('input[name="material"]:checked')].map(c => c.value);
+        if (!mats.length) { this.setState({ matError: true }); return; }
+        const payload = {
+          nome: f.nome.value.trim(), telefone: d,
+          email: f.email.value.trim(), municipio: f.municipio.value,
+          bairro: f.municipio.value === 'Rio de Janeiro' && f.bairro ? f.bairro.value : '',
+          endereco: f.endereco.value.trim(), materiais: mats,
+          observacao: f.observacao.value.trim(), origem: 'lp-pedir-material', website: ''
+        };
+        this.setState({ sending: true, sendError: false, matError: false });
+        try {
+          const key = 'sb_publishable_wOd0D1ghQK35MpXXIpiPxQ_pS_3J-lO';
+          const r = await fetch('https://puihfdsshfpianxbjneg.supabase.co/functions/v1/pedir-material', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'apikey': key, 'Authorization': 'Bearer ' + key },
+            body: JSON.stringify(payload)
+          });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || !j.ok) throw new Error('falha');
+          this.setState({ sent: true, sending: false, okName: payload.nome.split(' ')[0] });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          this.setState({ sending: false, sendError: true });
+        }
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -64,3 +64,12 @@ next-env.d.ts
 
 # Projeto separado (tem repositório git próprio) — não faz parte do dashboard
 /pellizzari-participar/
+
+# Segredos do agente de publicação no Instagram (webhook + chave) — NÃO versionar
+/scripts/ig-publish.config.json
+
+# Dados pessoais (LGPD) — nao versionar
+drive-download-*.zip
+_grupos_tmp/
+Contatos- Planilha *.pdf
+ALUNOS - Planilha *.pdf

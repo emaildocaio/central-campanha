@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Participe · Pellizzari — pré-campanha</title>
+<link rel="stylesheet" href="styles.css">
+<script src="dc-compat.js" defer></script>
+</head>
+<body>
+<main lang="pt-BR" style="overflow-x:hidden">
+
+  <header class="site-header">
+    <div class="sh-inner">
+      <a href="index.html" class="sh-logo" aria-label="Página inicial Pellizzari"><img src="img/logo-principal.png" alt="Pellizzari"></a>
+      <nav class="sh-nav" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="quem-e.html">Quem é</a>
+        <a href="propostas.html">Propostas</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="participe.html" class="active">Participe</a>
+      </nav>
+      <a href="participe.html" class="sh-cta">Quero participar</a>
+      <button type="button" class="sh-burger" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+    <nav class="sh-mobile" aria-label="Menu móvel">
+      <a href="index.html">Início</a>
+      <a href="quem-e.html">Quem é</a>
+      <a href="propostas.html">Propostas</a>
+      <a href="agenda.html">Agenda</a>
+      <a href="participe.html" class="active">Participe</a>
+    </nav>
+  </header>
+
+  <!-- COMUNIDADE -->
+  <section style="background:#f8e8c5;padding:64px 22px 48px;position:relative;overflow:hidden">
+    <img src="img/sunburst-amarelo.png" alt="" aria-hidden="true" style="position:absolute;left:clamp(-220px,-18vw,-120px);top:-140px;width:clamp(280px,42vw,520px);opacity:.55;pointer-events:none;transform:rotate(-8deg)">
+    <div style="max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:44px;position:relative;z-index:1">
+      <div style="flex:1 1 380px;min-width:280px">
+        <span style="font-weight:800;font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:#c6430f">Participe</span>
+        <h1 style="font-family:'Intro Rust',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.03;margin:.3rem 0 1rem;color:#4c241a">A Comunidade do Pelli</h1>
+        <p style="margin:0 0 14px;color:#6b3626;max-width:56ch">É no WhatsApp que essa caminhada se organiza. Funciona assim:</p>
+        <ul style="margin:0 0 20px;padding:0;list-style:none;display:flex;flex-direction:column;gap:.7rem;color:#4c241a;max-width:56ch">
+          <li style="display:flex;gap:.6rem"><span style="color:#ff6b2d;font-weight:800">→</span><span><strong>Canal oficial:</strong> notícia da pré-campanha em primeira mão, direto do Pelli.</span></li>
+          <li style="display:flex;gap:.6rem"><span style="color:#ff6b2d;font-weight:800">→</span><span><strong>Grupos por tema:</strong> você escolhe onde quer construir junto.</span></li>
+        </ul>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <span style="font-weight:700;font-size:.85rem;border-radius:999px;padding:.4rem 1rem;background:#ffe1d0;color:#c6430f">✎ Educação</span>
+          <span style="font-weight:700;font-size:.85rem;border-radius:999px;padding:.4rem 1rem;background:#fce185;color:#4c241a">♪ Cultura</span>
+          <span style="font-weight:700;font-size:.85rem;border-radius:999px;padding:.4rem 1rem;background:#ffe1d0;color:#c6430f">➜ Oportunidades</span>
+          <span style="font-weight:700;font-size:.85rem;border-radius:999px;padding:.4rem 1rem;background:#fce185;color:#4c241a">✊ Direitos</span>
+        </div>
+      </div>
+      <div style="flex:0 1 300px;min-width:220px;margin:0 auto;display:flex;justify-content:center">
+        <img src="img/rosto-close.png" alt="Rosto de Renato Pellizzari em close" style="width:min(100%,280px);display:block">
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULÁRIO -->
+  <section id="participar" style="background:#fcf3dd;border-top:1px solid #e7d4a8;padding:64px 22px 80px">
+    <div style="max-width:560px;margin:0 auto;background:#fffdf7;border:1px solid #e7d4a8;border-radius:28px;box-shadow:0 14px 34px rgba(74,36,26,.16);padding:clamp(1.6rem,5vw,2.6rem);position:relative">
+      <img src="img/grafismo-faisca.png" alt="" style="position:absolute;top:-22px;right:26px;height:52px">
+
+      <div id="formBox">
+        <span style="font-weight:800;font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;color:#c6430f">Comunidade do Pelli</span>
+        <h2 style="font-family:'Intro Rust',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.05;margin:.3rem 0 .6rem;color:#4c241a">Quero participar</h2>
+        <p style="margin:0 0 1.4rem;color:#6b3626;font-size:.95rem">Deixe seu nome e WhatsApp. A gente te chama pra Comunidade do Pelli — o grupo que constrói essa caminhada.</p>
+        <form id="form" style="display:flex;flex-direction:column;gap:1rem" novalidate>
+          <div style="display:flex;flex-direction:column;gap:.35rem">
+            <label for="nome" style="font-weight:700;font-size:.9rem;color:#4c241a">Nome</label>
+            <input id="nome" name="nome" type="text" placeholder="Como você quer ser chamado" autocomplete="name" autocapitalize="words" style="font-family:'Aileron',sans-serif;font-size:1rem;color:#4c241a;background:#fcf3dd;border:2px solid #e7d4a8;border-radius:14px;padding:.85rem 1rem" style-focus="border-color:#ff6b2d;background:#fffdf7">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.35rem">
+            <label for="tel" style="font-weight:700;font-size:.9rem;color:#4c241a">WhatsApp</label>
+            <input id="tel" name="whatsapp" type="tel" placeholder="(21) 99999-9999" inputmode="numeric" autocomplete="tel" style="font-family:'Aileron',sans-serif;font-size:1rem;color:#4c241a;background:#fcf3dd;border:2px solid #e7d4a8;border-radius:14px;padding:.85rem 1rem" style-focus="border-color:#ff6b2d;background:#fffdf7">
+            <p id="errTel" style="display:none;color:#c0392b;font-size:.8rem;font-weight:600;margin:.2rem 0 0">Digite um número válido com DDD.</p>
+          </div>
+          <label style="display:flex;gap:.7rem;align-items:flex-start;font-size:.88rem;color:#6b3626;cursor:pointer">
+            <input type="checkbox" id="consent" style="width:20px;height:20px;margin-top:2px;accent-color:#ff6b2d;flex-shrink:0">
+            <span>Autorizo receber mensagens da campanha e posso sair quando quiser.</span>
+          </label>
+          <input type="text" id="hp" name="hp_url" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+          <button type="submit" id="btn" disabled style="font-family:'Intro Rust',sans-serif;font-weight:700;font-size:1.15rem;background:#ff6b2d;color:#fffdf7;border:none;border-radius:999px;padding:.95rem 1.9rem;cursor:pointer;box-shadow:4px 4px 0 #4c241a;margin-top:.3rem" style-hover="background:#f0561a" style-active="transform:translate(2px,2px);box-shadow:2px 2px 0 #4c241a">Entrar na comunidade</button>
+          <p style="margin:.2rem 0 0;font-size:.8rem;color:#8a503b;text-align:center">Sem spam. Você escolhe seus temas e sai quando quiser.</p>
+        </form>
+      </div>
+
+      <div id="successBox" style="display:none">
+        <div style="text-align:center;padding:1.5rem 0;display:flex;flex-direction:column;align-items:center;gap:.8rem">
+          <img src="img/grafismo-seta.png" alt="" style="height:44px;transform:rotate(90deg)">
+          <h2 style="font-family:'Intro Rust',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(1.6rem,5vw,2.1rem);line-height:1.05;margin:0;color:#c6430f">Bem-vindo ao movimento! 🧡</h2>
+          <p style="margin:0;color:#6b3626;max-width:38ch">Recebemos seu contato, <span id="okName">vizinho</span>. Em breve o convite da Comunidade do Pelli chega no seu WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="sf-inner">
+      <img src="img/logo-pellizzari-creme.png" alt="Pellizzari">
+      <nav class="sf-nav" aria-label="Menu do rodapé">
+        <a href="index.html">Início</a>
+        <a href="quem-e.html">Quem é</a>
+        <a href="propostas.html">Propostas</a>
+        <a href="agenda.html">Agenda</a>
+        <a href="participe.html">Participe</a>
+      </nav>
+      <div class="sf-social">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="TikTok">TT</a>
+        <a href="#" aria-label="YouTube">YT</a>
+      </div>
+      <p class="sf-legal">Renato Pellizzari · pré-candidato a Deputado Estadual · RJ · 40004</p>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // ===== CAPTAÇÃO (mesma lógica das landings) =====
+  var WEBHOOK_URL = "https://puihfdsshfpianxbjneg.supabase.co/functions/v1/participar";
+  var $ = function(id){ return document.getElementById(id); };
+  var nome=$('nome'), tel=$('tel'), consent=$('consent'), btn=$('btn'), errTel=$('errTel'), hp=$('hp'), form=$('form');
+  var digitos = function(s){ return s.replace(/\D/g,''); };
+  var telValido = function(){ return [10,11].indexOf(digitos(tel.value).length) !== -1; };
+
+  tel.addEventListener('input', function(){
+    var v = tel.value.replace(/\D/g,'');
+    if(v.length>11 && v.indexOf('55')===0) v=v.slice(2);
+    v=v.slice(0,11);
+    if(v.length>6) v='('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);
+    else if(v.length>2) v='('+v.slice(0,2)+') '+v.slice(2);
+    else if(v.length>0) v='('+v;
+    tel.value=v; validar();
+  });
+  nome.addEventListener('input', validar);
+  consent.addEventListener('change', validar);
+
+  function validar(){
+    btn.disabled = !(nome.value.trim().length>=2 && telValido() && consent.checked);
+    errTel.style.display = (tel.value.length>0 && !telValido()) ? 'block' : 'none';
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(btn.disabled) return;
+    var dataHora = new Date().toLocaleString('pt-BR');
+    if(WEBHOOK_URL){
+      try{
+        fetch(WEBHOOK_URL, { method:'POST', headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ nome:nome.value.trim(), telefone:digitos(tel.value),
+            consentimento:true, data_hora:dataHora, origem:'site-participe', website: hp?hp.value:'' }) });
+      }catch(err){}
+    }
+    $('okName').textContent = nome.value.trim().split(' ')[0] || 'vizinho';
+    $('formBox').style.display='none';
+    $('successBox').style.display='block';
+    document.getElementById('participar').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+</script>
+</body>
+</html>
